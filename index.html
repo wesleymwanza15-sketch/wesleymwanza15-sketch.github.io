@@ -1833,6 +1833,75 @@
       .est-input-row { grid-template-columns: 1fr; }
       .press-credential-banner { grid-template-columns: 1fr; }
     }
+
+    /* ViewBug Staff Favorite Award Addition */
+    .pvm-award-showcase {
+      max-width: 820px;
+      margin: 28px auto 0;
+    }
+    .pvm-award-card {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .pvm-award-card:hover {
+      border-color: var(--card-border-hover);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 24px var(--accent-gold-glow);
+      transform: translateY(-4px);
+    }
+    .pvm-award-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+    }
+    .pvm-award-badge {
+      display: inline-block;
+      background: rgba(197, 160, 89, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      color: var(--accent-gold-light);
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+    }
+    .pvm-award-details h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.35rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .pvm-award-meta {
+      font-size: 0.82rem;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+    .pvm-award-copy {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin: 0;
+    }
+    @media (max-width: 720px) {
+      .pvm-award-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
   </style>
 
   <noscript>
@@ -2022,6 +2091,31 @@
         </div>
       </div>
     </div>
+
+
+    <!-- ViewBug Staff Favorite Award Certificate -->
+    <div class="pvm-award-showcase reveal" aria-label="ViewBug Staff Favorite Award Recognition">
+      <article class="pvm-award-card">
+        <div class="pvm-award-media">
+          <img
+            src="images/benmwanza_Award_Certificate.png"
+            alt="ViewBug Staff Favorite Award certificate for benmwanza, dated December 2, 2026"
+            class="expandable"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="pvm-award-details">
+          <span class="pvm-award-badge">Community Recognition</span>
+          <h3>Staff Favorite Award — ViewBug</h3>
+          <p class="pvm-award-meta">Awarded December 2, 2026 &bull; Profile: <code>benmwanza</code></p>
+          <p class="pvm-award-copy">
+            Recognized in the ViewBug photography community with the Staff Favorite Award.
+          </p>
+        </div>
+      </article>
+    </div>
+
 
     <!-- Professional Accolades Banner -->
     <div class="accolades-banner reveal">
