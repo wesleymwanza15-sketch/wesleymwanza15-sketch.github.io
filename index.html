@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+
   <!-- Google Search Console -->
   <meta name="google-site-verification" content="JyXSaaWSG6hu7IIQswfRuYDiZdcndnIPDrgWVcC2_sM" />
 
@@ -117,6 +117,22 @@
     }
     img { max-width: 100%; height: auto; display: block; }
     button { font-family: inherit; cursor: pointer; }
+
+    /* Clean email spacing and mobile wrapping */
+    .contact-email-chip {
+      display: inline-block;
+      margin: 2px 4px;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: rgba(197, 160, 89, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.32);
+      color: var(--accent-gold-light);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      text-decoration: none;
+    }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -232,35 +248,44 @@
       .header-nav { display: none; }
     }
 
-    /* Mobile Sticky Quick-Jump Pill Bar */
+    /* Mobile Sticky Quick-Jump Pill Bar (Unclipped Pills) */
     .mobile-quick-nav {
       display: none;
       position: fixed;
-      top: 80px;
+      top: 76px;
       left: 0; right: 0;
-      background: rgba(10, 10, 14, 0.9);
+      background: rgba(10, 10, 14, 0.92);
       backdrop-filter: var(--glass-blur);
       border-bottom: 1px solid rgba(197, 160, 89, 0.25);
-      padding: 10px 16px;
+      padding: 10px 14px;
       z-index: 998;
       overflow-x: auto;
-      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .mobile-quick-nav::-webkit-scrollbar { display: none; }
     .mobile-quick-nav-track {
-      display: inline-flex;
-      gap: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: max-content;
+      padding-right: 12px;
     }
     .mobile-nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      white-space: nowrap;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--card-border);
       color: var(--text-muted);
       padding: 6px 14px;
       border-radius: 20px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
+      line-height: 1.2;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-decoration: none;
       transition: var(--transition);
     }
@@ -318,7 +343,7 @@
       background: linear-gradient(to bottom, var(--hero-overlay-1), var(--hero-overlay-2));
       z-index: 2;
     }
-    
+
     #hero-atmosphere-canvas {
       position: absolute;
       top: 0; left: 0;
@@ -597,6 +622,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       transition: var(--transition);
+      white-space: nowrap;
     }
     .discipline-btn:hover, .discipline-btn.active,
     .filter-btn:hover, .filter-btn.active,
@@ -659,7 +685,7 @@
       border-color: var(--card-border-hover);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 24px var(--accent-gold-glow);
     }
-    
+
     .portfolio-card {
       position: relative;
       cursor: crosshair;
@@ -1189,7 +1215,7 @@
       text-decoration: underline;
     }
 
-    /* ===== RATE CARD, MEDIA KIT, PATRONS WORKFLOW & FIELD MOU STYLES ===== */
+    /* ===== RATE CARD, TIER COMPARISON, WATCH-OUTS, MEDIA KIT, PATRONS & MOU ===== */
     .commercial-suite-section {
       padding: 64px 0;
       border-top: 1px solid var(--card-border);
@@ -1237,6 +1263,83 @@
       margin-top: 4px;
       font-size: 0.75rem;
     }
+
+    /* Low vs. High Tier Comparison Table */
+    .tier-comparison-panel {
+      background: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 24px;
+    }
+    .tier-comparison-header {
+      margin-bottom: 18px;
+    }
+    .tier-comparison-header h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .tier-comparison-table-wrap {
+      overflow-x: auto;
+    }
+    .tier-comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 620px;
+    }
+    .tier-comparison-table th,
+    .tier-comparison-table td {
+      padding: 12px 14px;
+      border: 1px solid var(--card-border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .tier-comparison-table th {
+      background: rgba(197, 160, 89, 0.12);
+      color: var(--accent-gold-light);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .tier-comparison-table td {
+      color: var(--text-muted);
+    }
+    .tier-comparison-table td strong {
+      color: var(--text-main);
+    }
+
+    /* Watch-Outs Grid for Local & International Clients */
+    .watchouts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .watchout-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .watchout-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      font-weight: 400;
+      color: var(--accent-gold-light);
+      margin-bottom: 8px;
+    }
+    .watchout-card p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin: 0;
+    }
+
     .media-kit-toolbar {
       background: var(--card-bg);
       border: 1px solid rgba(197, 160, 89, 0.35);
@@ -1812,7 +1915,7 @@
     }
     footer p { margin-bottom: 10px; }
     .footer-links { display: flex; justify-content: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
-    .footer-link { color: var(--accent-gold); text-decoration: none; letter-spacing: 0.04em; background: none; border: none; font-size: inherit; }
+    .footer-link { color: var(--accent-gold); text-decoration: none; letter-spacing: 0.04em; background: none; border: none; font-size: inherit; overflow-wrap: anywhere; }
 
     /* Reveal */
     .reveal {
@@ -1821,7 +1924,7 @@
       transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1), transform 0.75s cubic-bezier(0.16,1,0.3,1);
     }
     .reveal.active { opacity: 1; transform: translateY(0); }
-    
+
     @media (max-width: 768px) {
       .story-container { grid-template-columns: 1fr; gap: 20px; }
       .canva-hero { min-height: 520px; }
@@ -1832,6 +1935,7 @@
       .estimator-card { padding: 24px 18px; }
       .est-input-row { grid-template-columns: 1fr; }
       .press-credential-banner { grid-template-columns: 1fr; }
+      .tier-comparison-panel { padding: 18px 14px; }
     }
 
     /* ViewBug Staff Favorite Award Addition */
@@ -1901,7 +2005,6 @@
         grid-template-columns: 1fr;
       }
     }
-
   </style>
 
   <noscript>
@@ -1983,7 +2086,7 @@
       <div class="slide" style="background-image: url('images/20260107_064814 (1).jpeg');"></div>
     </div>
     <div class="hero-overlay"></div>
-    
+
     <!-- ADVANCED ATMOSPHERIC PARTICLE & LIGHT FIELD ENGINE -->
     <canvas id="hero-atmosphere-canvas" aria-hidden="true"></canvas>
 
@@ -2092,7 +2195,6 @@
       </div>
     </div>
 
-
     <!-- ViewBug Staff Favorite Award Certificate -->
     <div class="pvm-award-showcase reveal" aria-label="ViewBug Staff Favorite Award Recognition">
       <article class="pvm-award-card">
@@ -2115,7 +2217,6 @@
         </div>
       </article>
     </div>
-
 
     <!-- Professional Accolades Banner -->
     <div class="accolades-banner reveal">
@@ -2146,7 +2247,7 @@
         <div class="story-right reveal">
           <p>My name is Ben Wesley Mwanza—though around here, you might know me as <strong>phoenix_view_bwm</strong>, or simply <em>the passing photographer</em>.</p>
           <p>I am a traveler, a writer, a software architect, and a visual storyteller. Recognized as a nominee for <strong>Best Documentary Photography at the 2026 Creative Media Awards (CMA Zambia)</strong>, I operate at the intersection of creative lens production and hard-coded digital infrastructure.</p>
-          
+
           <div style="border-left: 2px solid var(--accent-gold); padding: 14px 20px; margin: 26px 0; background: rgba(197, 160, 89, 0.04); border-radius: 0 6px 6px 0;">
             <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.14em;">Someone once told me;</p>
             <p style="font-family: var(--font-serif); font-style: italic; color: var(--accent-gold-light); font-size: 1.15rem; margin: 0;">"The version of you today isn't the version you will be tomorrow."</p>
@@ -2176,7 +2277,7 @@
         <h2>Fine Art & Documentary Photography</h2>
         <p>Macro environmental documentation, urban perspective, and Zambian wilderness series.</p>
       </div>
-      
+
       <div class="portfolio-filters reveal">
         <button class="filter-btn active" data-filter="all">All Work</button>
         <button class="filter-btn" data-filter="road">Road & Journey Series</button>
@@ -3193,36 +3294,36 @@
       <div class="pvm-sponsor-footer reveal">
         <p>
           <strong>Licensing &amp; Media Kit:</strong> Sponsored deliverables include non-exclusive digital, website,
-          and organic social media usage rights with photographer credit (commercial print or paid ad licensing available on request).
+          and organic social media usage rights with photographer credit (paid commercial campaigns, packaging, or exclusive buyouts are scoped separately).
           For full media kits or custom commissions, reach out directly at
-          <a href="mailto:benmwanza15@gmail.com">benmwanza15@gmail.com</a>.
+          <a href="mailto:benmwanza15@gmail.com" class="contact-email-chip">benmwanza15@gmail.com</a>.
         </p>
       </div>
     </section>
     <!-- ===== END PARTNERSHIPS SECTION ===== -->
 
-    <!-- ===== RATE CARD & MEDIA KIT SECTION ===== -->
+    <!-- ===== RATE CARD, LOW VS HIGH TIER COMPARISON & WATCH-OUTS SECTION ===== -->
     <section id="rate-card-section" class="commercial-suite-section">
       <div class="section-header reveal">
         <span class="showcase-tag">Commercial Rate Card &amp; Media Kit</span>
-        <h2>Transparent Rates &amp; Media Dossier</h2>
-        <p>Indicative rates for photography licensing, editorial lookbooks, documentary production, and custom web builds. Final quotes adjust to travel, scope, and commercial usage rights.</p>
+        <h2>Transparent Rates, Tier Comparison &amp; Scope Guardrails</h2>
+        <p>Structured for both local Zambian brands/lodges and international agencies, NGOs, and editorial clients. Travel/field logistics and paid commercial buyouts are itemized clearly.</p>
       </div>
 
       <div class="rate-grid">
         <div class="rate-card reveal">
           <div>
             <span class="showcase-tag">Editorial &amp; Still Licensing</span>
-            <h3>Photography &amp; Lookbook Suite</h3>
+            <h3>A. Photography &amp; Lookbook Suite</h3>
             <div class="rate-price">$150 – $650 <span style="font-size:0.85rem;color:var(--text-muted);">USD</span></div>
-            <div class="rate-sub">Indicative per shoot or curated image bundle</div>
+            <div class="rate-sub">Low Tier ($150–$275) vs. High Tier ($450–$650) for local &amp; international clients</div>
             <ul class="rate-list">
-              <li><i class="fas fa-check"></i> High-resolution color-graded archival plates</li>
-              <li><i class="fas fa-check"></i> Digital, editorial &amp; organic social media rights</li>
-              <li><i class="fas fa-check"></i> Optional magazine/lookbook layout spread</li>
+              <li><i class="fas fa-check"></i> <strong>Low Tier ($150–$275):</strong> 10–15 curated edited stills, web &amp; organic social rights, local Lusaka/near-city session or archive plates</li>
+              <li><i class="fas fa-check"></i> <strong>High Tier ($450–$650):</strong> 30–45+ full-res color-graded stills, custom editorial lookbook layout (PDF/web), multi-channel campaign rights</li>
+              <li><i class="fas fa-check"></i> Remote/bush travel, permits &amp; paid ad buyouts billed separately</li>
             </ul>
           </div>
-          <button type="button" class="action-btn" onclick="openEstimatorModal('lodge', 'Rate Card: Photography & Lookbook Suite')"><i class="fas fa-calculator"></i> Estimate Package</button>
+          <button type="button" class="action-btn" onclick="openEstimatorModal('lodge', 'Rate Card: Photography & Lookbook Suite ($150 – $650 USD)')"><i class="fas fa-calculator"></i> Estimate Suite</button>
         </div>
 
         <div class="rate-card reveal">
@@ -3230,14 +3331,14 @@
             <span class="showcase-tag">Film &amp; Field Storytelling</span>
             <h3>Documentary &amp; Expedition Reel</h3>
             <div class="rate-price">$450 – $1,500+ <span style="font-size:0.85rem;color:var(--text-muted);">USD</span></div>
-            <div class="rate-sub">Short-form reels, series pitches &amp; field coverage</div>
+            <div class="rate-sub">Low Tier ($450–$750) vs. High Tier ($1,000–$1,500+)</div>
             <ul class="rate-list">
-              <li><i class="fas fa-check"></i> On-location documentary capture &amp; narrative script</li>
-              <li><i class="fas fa-check"></i> Vertical reels &amp; archival stills package</li>
-              <li><i class="fas fa-check"></i> Co-directed cross-border options available</li>
+              <li><i class="fas fa-check"></i> <strong>Low Tier ($450–$750):</strong> 1–2 short vertical/social reels + 15 stills, organic &amp; brand showcase rights</li>
+              <li><i class="fas fa-check"></i> <strong>High Tier ($1,000–$1,500+):</strong> Multi-scene documentary featurette/pitch reel, narrative script, archival stills &amp; broader promo rights</li>
+              <li><i class="fas fa-check"></i> Co-directed cross-border options with Khangelani Dhlamini</li>
             </ul>
           </div>
-          <button type="button" class="action-btn" onclick="openEstimatorModal('lodge', 'Rate Card: Documentary & Expedition Reel')"><i class="fas fa-calculator"></i> Estimate Production</button>
+          <button type="button" class="action-btn" onclick="openEstimatorModal('lodge', 'Rate Card: Documentary & Expedition Reel ($450 – $1,500+ USD)')"><i class="fas fa-calculator"></i> Estimate Production</button>
         </div>
 
         <div class="rate-card reveal">
@@ -3245,21 +3346,88 @@
             <span class="showcase-tag">Software &amp; Digital Books</span>
             <h3>Web Architecture &amp; Interactive Hub</h3>
             <div class="rate-price">$400 – $1,200+ <span style="font-size:0.85rem;color:var(--text-muted);">USD</span></div>
-            <div class="rate-sub">Portfolios, interactive web books &amp; archive portals</div>
+            <div class="rate-sub">Low Tier ($400–$650) vs. High Tier ($800–$1,200+) • Up to 2 revision rounds</div>
             <ul class="rate-list">
-              <li><i class="fas fa-check"></i> Responsive vanilla HTML/CSS/JS &amp; Three.js accents</li>
-              <li><i class="fas fa-check"></i> Google Sheets / Apps Script form &amp; ledger hooks</li>
-              <li><i class="fas fa-check"></i> Fast static hosting setup &amp; SEO metadata</li>
+              <li><i class="fas fa-check"></i> <strong>Low Tier ($400–$650):</strong> Responsive vanilla HTML/CSS/JS landing/portfolio site, form hook &amp; up to 1–2 revision rounds</li>
+              <li><i class="fas fa-check"></i> <strong>High Tier ($800–$1,200+):</strong> Multi-section interactive hub/web book, Three.js 3D accents, Google Sheets/Apps Script workflow &amp; up to 2 revision rounds</li>
+              <li><i class="fas fa-check"></i> Mid-build scope expansions quoted as change orders</li>
             </ul>
           </div>
-          <button type="button" class="action-btn" onclick="openEstimatorModal('web', 'Rate Card: Web Architecture & Interactive Hub')"><i class="fas fa-calculator"></i> Estimate Web Build</button>
+          <button type="button" class="action-btn" onclick="openEstimatorModal('web', 'Rate Card: Web Architecture & Interactive Hub ($400 – $1,200+ USD)')"><i class="fas fa-calculator"></i> Estimate Web Build</button>
+        </div>
+      </div>
+
+      <!-- 2. Low vs. High Tier Comparison Table (Photography & Lookbook Suite $150 - $650 USD) -->
+      <div class="tier-comparison-panel reveal">
+        <div class="tier-comparison-header">
+          <span class="showcase-tag" style="margin-bottom:6px;">Tier Comparison // Photography &amp; Lookbook Suite ($150 – $650 USD)</span>
+          <h3>Low Tier vs. High Tier Breakdown (Local &amp; International Clients)</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin:0;">Designed to serve local Zambian businesses, creators, and eco-lodges alongside international agencies, brands, and publications.</p>
+        </div>
+        <div class="tier-comparison-table-wrap">
+          <table class="tier-comparison-table">
+            <thead>
+              <tr>
+                <th>Feature / Term</th>
+                <th>Low Tier ($150 – $275 USD)</th>
+                <th>High Tier ($450 – $650 USD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Best For</strong></td>
+                <td>Local small businesses, emerging creators, single-property promos, or archive plate bundles</td>
+                <td>International brands/agencies, tourism lodges, fashion/editorial campaigns &amp; multi-asset launches</td>
+              </tr>
+              <tr>
+                <td><strong>Deliverables</strong></td>
+                <td>10–15 high-res edited photos (web + print-ready export) or curated archive license pack</td>
+                <td>30–45+ full-res color-graded photos + custom editorial lookbook layout (digital PDF / showcase deck)</td>
+              </tr>
+              <tr>
+                <td><strong>Usage Rights</strong></td>
+                <td>Non-exclusive website, editorial &amp; organic social media usage with photographer credit</td>
+                <td>Extended commercial &amp; brand campaign usage rights (paid ads/packaging scoped via add-on or commercial tier)</td>
+              </tr>
+              <tr>
+                <td><strong>Turnaround &amp; Revisions</strong></td>
+                <td>Standard delivery window with 1 curated selection &amp; 1 color/crop revision round</td>
+                <td>Priority sequencing with 2 structured revision/layout rounds before final master delivery</td>
+              </tr>
+              <tr>
+                <td><strong>Travel &amp; Settlement</strong></td>
+                <td>Lusaka local/standard scope; outer-city/bush travel billed separately; 50% deposit to book, 50% on delivery</td>
+                <td>Custom field schedule; bush/regional/cross-border travel &amp; transfer fees billed separately; 50% / 50% split</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 1. Watch-Outs When Targeting Both Local & International Clients -->
+      <div class="watchouts-grid reveal">
+        <div class="watchout-card">
+          <h4>1. Usage Rights (Organic/Editorial vs. Paid Commercial)</h4>
+          <p>Base tiers cover editorial, website, and organic social media usage. Paid ads, packaging, global campaigns, and exclusive or long-term buyouts are treated as separate licensing upgrades.</p>
+        </div>
+        <div class="watchout-card">
+          <h4>2. Travel, Bush/Field Logistics &amp; Cross-Border Costs</h4>
+          <p>Off-grid shoots, regional Zambian travel, or cross-border productions carry fuel, vehicle, accommodation, permit, and gear-protection expenses—billed separately or via estimator add-ons rather than absorbed into low quotes.</p>
+        </div>
+        <div class="watchout-card">
+          <h4>3. Scope &amp; Revision Boundaries on Web Builds</h4>
+          <p>Custom vanilla HTML/CSS/JS builds, Three.js effects, and Google Sheets/Apps Script workflows include defined deliverables and a clear revision cap (<strong>1–2 revision rounds</strong> per build tier); new features mid-build are quoted separately.</p>
+        </div>
+        <div class="watchout-card">
+          <h4>4. Payment &amp; Settlement Clarity</h4>
+          <p>Direct transfers coordinated via <a href="mailto:benmwanza15@gmail.com" class="contact-email-chip">benmwanza15@gmail.com</a> and WhatsApp require a <strong>50% deposit</strong> to lock dates/build start and <strong>50% on delivery</strong>, with international wire/transfer fees covered by the sender.</p>
         </div>
       </div>
 
       <div class="media-kit-toolbar reveal">
         <div>
           <span class="est-label" style="margin-bottom:4px;">Media Kit &amp; Credentials Package</span>
-          <p style="font-size:0.88rem;color:var(--text-muted);margin:0;">Includes CMA 2026 Best Documentary Photography nomination facts, bios, rate summary, and direct contact details for <strong>benmwanza15@gmail.com</strong>.</p>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin:0;">Includes CMA 2026 Best Documentary Photography nomination facts, bios, rate summary, and direct contact details at <a href="mailto:benmwanza15@gmail.com" class="contact-email-chip">benmwanza15@gmail.com</a>.</p>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button type="button" class="action-btn" style="margin-top:0;" onclick="openPressModal()"><i class="fas fa-id-card"></i> Preview Media Kit</button>
@@ -3285,7 +3453,7 @@
         <div class="workflow-step-card reveal">
           <span class="step-badge">Step 02 // Transfer</span>
           <h4>Settle via Direct Channel</h4>
-          <p>Coordinate payment details directly with <strong>Ben Wesley Mwanza</strong> via <a href="mailto:benmwanza15@gmail.com" style="color:var(--accent-gold-light);">benmwanza15@gmail.com</a> or WhatsApp (<strong>+260 76 3533205</strong>).</p>
+          <p>Coordinate payment details directly with <strong>Ben Wesley Mwanza</strong> via <a href="mailto:benmwanza15@gmail.com" class="contact-email-chip">benmwanza15@gmail.com</a> or WhatsApp (<strong>+260 76 3533205</strong>). Standard terms: <strong>50% deposit</strong> to lock dates/build start, <strong>50% on delivery</strong>; sender covers international transfer fees.</p>
         </div>
         <div class="workflow-step-card reveal">
           <span class="step-badge">Step 03 // Log Reference</span>
@@ -3389,7 +3557,7 @@
           </div>
           <div class="mou-clause">
             <h4>2. Sponsor Support &amp; Logistics</h4>
-            <p>Support may include hosted accommodation, meals, park/site access, transport/fuel, equipment loans, or direct production funding agreed prior to departure.</p>
+            <p>Support may include hosted accommodation, meals, park/site access, transport/fuel, equipment loans, or direct production funding agreed prior to departure, with field/cross-border logistics and revision caps (1–2 rounds on web builds) clearly defined.</p>
           </div>
           <div class="mou-clause">
             <h4>3. Deliverables &amp; Timeline</h4>
@@ -3397,15 +3565,15 @@
           </div>
           <div class="mou-clause">
             <h4>4. Usage Rights &amp; Attribution</h4>
-            <p>Sponsored assets carry non-exclusive digital, editorial, and organic social media rights for the Sponsor with credit to <strong>Ben Wesley Mwanza / Phoenix View Media</strong>; paid ads or commercial buyouts are scoped separately.</p>
+            <p>Sponsored/base deliverables carry non-exclusive digital, editorial, and organic social media rights with credit to <strong>Ben Wesley Mwanza / Phoenix View Media</strong>; paid ads, packaging, commercial campaigns, or exclusive buyouts are scoped separately.</p>
           </div>
           <div class="mou-clause">
             <h4>5. Editorial Independence &amp; Safety</h4>
             <p>Phoenix View Media retains creative authorship and authentic documentary integrity, while both parties coordinate safe field schedules, permits, and weather/transit contingencies.</p>
           </div>
           <div class="mou-clause">
-            <h4>6. Execution &amp; Contact</h4>
-            <p>This summary forms the basis of a written or email-confirmed Field Sponsorship MOU prior to travel. Contact <strong>benmwanza15@gmail.com</strong> or <strong>+260 76 3533205</strong> to finalize dates and terms.</p>
+            <h4>6. Settlement, Execution &amp; Contact</h4>
+            <p>Standard commissions use a 50% deposit to lock dates/build start and 50% on delivery, with sender-covered international transfer fees where applicable. Contact <a href="mailto:benmwanza15@gmail.com" class="contact-email-chip">benmwanza15@gmail.com</a> or <strong>+260 76 3533205</strong>.</p>
           </div>
         </div>
 
@@ -3468,7 +3636,7 @@
   <footer>
     <p>Let's paint your canvas together.</p>
     <div class="footer-links">
-      <a href="mailto:benmwanza15@gmail.com" class="footer-link">benmwanza15@gmail.com</a>
+      <a href="mailto:benmwanza15@gmail.com" class="footer-link contact-email-chip">benmwanza15@gmail.com</a>
       <span>•</span>
       <a href="https://wa.me/260763533205" target="_blank" rel="noopener" class="footer-link">+260 76 3533205</a>
       <span>•</span>
@@ -3620,11 +3788,11 @@
         <div class="est-options-grid" id="est-service-grid">
           <button type="button" class="est-option-btn active" data-service="web" data-base="450">
             <strong>Custom Web App</strong>
-            <span>Portfolios & interactive platforms</span>
+            <span>Portfolios & interactive platforms (1–2 rev rounds)</span>
           </button>
-          <button type="button" class="est-option-btn" data-service="lodge" data-base="650">
-            <strong>Eco-Lodge Media</strong>
-            <span>Expedition & camp visual suites</span>
+          <button type="button" class="est-option-btn" data-service="lodge" data-base="150">
+            <strong>Photo & Lookbook Suite</strong>
+            <span>$150–$650 Low/High tiers & lodge media</span>
           </button>
           <button type="button" class="est-option-btn" data-service="archive" data-base="550">
             <strong>Archival Portal</strong>
@@ -3638,29 +3806,29 @@
       </div>
 
       <div class="est-group">
-        <label class="est-label">2. Scope & Usage Tier</label>
+        <label class="est-label">2. Scope & Usage Rights Tier (Editorial/Organic vs. Paid Commercial)</label>
         <div class="est-options-grid" id="est-tier-grid">
-          <button type="button" class="est-option-btn active" data-tier="Standard / Editorial" data-mult="1">
-            <strong>Standard Tier</strong>
-            <span>Core delivery or personal print</span>
+          <button type="button" class="est-option-btn active" data-tier="Low / Editorial & Organic" data-mult="1">
+            <strong>Low / Editorial & Organic</strong>
+            <span>Base delivery, web & organic social</span>
           </button>
-          <button type="button" class="est-option-btn" data-tier="Commercial Campaign" data-mult="1.6">
-            <strong>Commercial Tier</strong>
-            <span>Multi-channel regional licensing</span>
+          <button type="button" class="est-option-btn" data-tier="Commercial Campaign / Paid Ads" data-mult="1.6">
+            <strong>Commercial / Paid Ads</strong>
+            <span>Paid media, regional brand campaigns</span>
           </button>
-          <button type="button" class="est-option-btn" data-tier="Enterprise / Exclusive" data-mult="2.3">
-            <strong>Enterprise / Exclusive</strong>
-            <span>Full buyout & custom architecture</span>
+          <button type="button" class="est-option-btn" data-tier="High Tier / Exclusive Buyout" data-mult="2.3">
+            <strong>High Tier / Exclusive Buyout</strong>
+            <span>Extended/exclusive rights & custom build</span>
           </button>
         </div>
       </div>
 
       <div class="est-group">
-        <label class="est-label">3. Production & Technical Add-Ons</label>
+        <label class="est-label">3. Travel, Field Logistics & Technical Add-Ons</label>
         <div class="est-addon-list">
           <label class="est-addon-item">
-            <input type="checkbox" class="est-addon" value="Field Expedition Shoot (+$250)" data-cost="250">
-            <span>On-Location Field Shoot (+$250)</span>
+            <input type="checkbox" class="est-addon" value="Bush/Field & Cross-Border Logistics (+$250)" data-cost="250">
+            <span>Bush/Field & Cross-Border Travel (+$250)</span>
           </label>
           <label class="est-addon-item">
             <input type="checkbox" class="est-addon" value="Interactive 3D WebGL Hero (+$200)" data-cost="200">
@@ -3679,8 +3847,12 @@
 
       <div class="est-input-row">
         <input type="text" id="est-client-name" class="est-input" placeholder="Your Name / Organization">
-        <input type="text" id="est-reference-note" class="est-input" placeholder="Artwork Title or Project Brief (Optional)">
+        <input type="text" id="est-reference-note" class="est-input" placeholder="Artwork Title, Usage Notes or Brief (Optional)">
       </div>
+
+      <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:14px;">
+        <strong>Settlement Terms:</strong> 50% deposit to lock dates/build start, 50% on delivery. International transfer/wire fees are covered by the sender via <a href="mailto:benmwanza15@gmail.com" class="contact-email-chip">benmwanza15@gmail.com</a>.
+      </p>
 
       <div class="est-summary-box">
         <div class="est-price-display">
@@ -3758,7 +3930,7 @@
       <div class="est-summary-box">
         <div>
           <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent-gold); font-weight: 600;">Direct Press & Media Desk</div>
-          <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 3px;">benmwanza15@gmail.com • +260 76 3533205</div>
+          <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 3px;"><a href="mailto:benmwanza15@gmail.com" class="contact-email-chip">benmwanza15@gmail.com</a> • +260 76 3533205</div>
         </div>
         <button type="button" id="download-press-kit-btn" class="press-download-btn">
           <i class="fas fa-download"></i> Download Press Kit (.HTML)
@@ -3807,7 +3979,7 @@
     // 3. 3D Tilt
     function initTilt() {
       if (prefersReducedMotion || window.innerWidth < 900) return;
-      document.querySelectorAll('.portfolio-card, .showcase-card, .strategy-card, .accolade-card, .strip-action-card, .creator-card, .pvm-tier-card, .rate-card, .workflow-step-card').forEach(card => {
+      document.querySelectorAll('.portfolio-card, .showcase-card, .strategy-card, .accolade-card, .strip-action-card, .creator-card, .pvm-tier-card, .rate-card, .workflow-step-card, .watchout-card').forEach(card => {
         card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
           const x = e.clientX - rect.left;
@@ -4405,7 +4577,7 @@
             message: p.note || 'Confirmed patron / sponsor support.'
           }));
         });
-      } catch (e) {}
+      } catch (err) {}
     }
     renderSavedPatrons();
 
@@ -4492,13 +4664,13 @@
   <strong>Location:</strong> Lusaka, Zambia • <strong>Contact:</strong> benmwanza15@gmail.com | +260 76 3533205</p>
   <h2>Media Overview &amp; Credentials</h2>
   <p>${shortBio}</p>
-  <h2>Indicative Rate Card</h2>
+  <h2>Indicative Rate Card &amp; Tiers</h2>
   <table>
-    <thead><tr><th>Service / Package</th><th>Indicative Rate (USD)</th><th>Core Scope</th></tr></thead>
+    <thead><tr><th>Service / Package</th><th>Indicative Rate (USD)</th><th>Core Scope &amp; Terms</th></tr></thead>
     <tbody>
-      <tr><td>Photography &amp; Lookbook Suite</td><td>$150 – $650</td><td>Edited archival stills, digital &amp; editorial rights, optional spread layout</td></tr>
-      <tr><td>Documentary &amp; Expedition Reel</td><td>$450 – $1,500+</td><td>Field documentation, narrative script, vertical reels &amp; stills</td></tr>
-      <tr><td>Web Architecture &amp; Interactive Hub</td><td>$400 – $1,200+</td><td>Responsive front-end apps, interactive books, archive portals</td></tr>
+      <tr><td>Photography &amp; Lookbook Suite</td><td>$150 – $650</td><td>Low Tier ($150–$275) vs. High Tier ($450–$650); organic/editorial base vs. paid commercial/travel upgrades</td></tr>
+      <tr><td>Documentary &amp; Expedition Reel</td><td>$450 – $1,500+</td><td>Field documentation, narrative script, vertical reels &amp; stills; travel &amp; commercial rights scoped separately</td></tr>
+      <tr><td>Web Architecture &amp; Interactive Hub</td><td>$400 – $1,200+</td><td>Responsive front-end apps, Three.js/Apps Script hooks, 1–2 revision rounds per tier; 50% deposit / 50% delivery</td></tr>
     </tbody>
   </table>
 </body>
@@ -4646,131 +4818,142 @@
         <h2>Life's a Beautiful Gift</h2>
         <div class="subtitle">Original Zambian Feature Film // Working Screenplay &amp; Story Development Dossier</div>
         <p><strong>Premise:</strong> Set in contemporary Zambia—primarily Lusaka with a rural journey—28-year-old Nathaniel "Nate" Banda watches ambitions, a close friendship with Patrick Chanda, and his relationship with nurse Natasha Phiri strain under pressure and loss.</p>
-        <p><strong>Arc &amp; Twist:</strong> Through grief, a journey away from home where he meets Brian, and a buried family revelation concerning Mama Ruth and his late adoptive father Daniel, Nate discovers belonging, boundaries, and a renewed purpose helping young people.</p>
-        <p><strong>Current Draft Status:</strong> Working dossier covering project overview, character profiles, three-act structure, scene roadmap, and drafted Scenes 1–8.</p>
+        <p><strong>Arc &amp; Twist:</strong> Through grief, a journey away from home where he meets Brian, and a buried family revelation concerning Mama Ruth Banda and Esther Mulenga, Nate confronts survival, faith, and the cost of truth.</p>
       `,
       "midnight-reflecting-pool": `
         <h2>Midnight at the Reflecting Pool</h2>
-        <div class="subtitle">Script Blueprint &amp; Production Roadmap // Romantic Drama</div>
-        <p><strong>Logline:</strong> Two guarded creatives—Julian and Maya—meet at a late-night art exhibition, talk until dawn beside an outdoor reflecting pool beneath the stars, and wake up late for work to discover that what started as one unforgettable night may be the love they stopped expecting.</p>
-        <p><strong>Current Draft Status:</strong> Full 21-scene feature roadmap (115–120 pages target) alongside drafted opening encounter and Scene 7 dawn wake-up sequence.</p>
+        <div class="subtitle">Original Romantic Drama Screenplay // Full Blueprint</div>
+        <p><strong>Premise:</strong> Following an evening art exhibition opening, Julian and Maya cross paths beside a quiet reflecting pool in a formal garden. Over several hours from late night into dawn, an unguarded conversation shifts from abstract art to unspoken memories, vulnerability, and quiet connection.</p>
+        <p><strong>Tone &amp; Structure:</strong> Intimate, dialogue-driven romantic drama structured around three nocturnal movements—<em>Arrival &amp; Surface</em>, <em>The Confession</em>, and <em>First Light</em>.</p>
       `,
       "three-days-to-forever": `
         <h2>Three Days to Forever</h2>
-        <div class="subtitle">Feature Film Screenplay Draft 01 // Road Romance Drama</div>
-        <p><strong>Premise:</strong> Travelling from Lusaka to Livingstone for her brother Daniel's wedding, 27-year-old Amara Mwansa accepts a ride from travelling photographer Kai Phiri after transport delays, setting off a three-day road journey while a childhood keepsake box slips out of sight.</p>
-        <p><strong>Current Draft Status:</strong> Screenplay Draft 01 (24 November 2026) covering Opening Sequence (Scenes 1–7) and First Stop Sequence (Scenes 8–13).</p>
+        <div class="subtitle">Original Road Romance Screenplay // Full Blueprint</div>
+        <p><strong>Premise:</strong> Amara and Kai—a meticulous planner and a spontaneous creative—share a three-day overland road trip from Lusaka to Livingstone to attend a friend's wedding. Detours, shared playlists, and unvarnished conversations turn a practical trip into a reckoning with what each of them truly wants.</p>
+        <p><strong>Tone &amp; Structure:</strong> Warm, grounded road romance structured across Day 1 (Departure &amp; Friction), Day 2 (The Detour &amp; Vulnerability), and Day 3 (Arrival &amp; Choice).</p>
       `
     };
 
     document.querySelectorAll('.reader-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const docKey = btn.dataset.doc;
-        if (!readerModal || !readerBody) return;
-        readerBody.innerHTML = documentTexts[docKey] || '<p>Document content unavailable.</p>';
-        readerModal.style.display = 'flex';
+        if (documentTexts[docKey] && readerModal && readerBody) {
+          readerBody.innerHTML = documentTexts[docKey];
+          readerModal.style.display = 'flex';
+        }
       });
     });
 
     readerCloseBtn?.addEventListener('click', () => readerModal.style.display = 'none');
     readerModal?.addEventListener('click', (e) => { if (e.target === readerModal) readerModal.style.display = 'none'; });
 
-    // 10B. B2B COMMISSION & PRINT LICENSING ESTIMATOR ENGINE
-    const estimatorModal = document.getElementById('estimator-modal');
-    const estimatorCloseBtn = document.getElementById('estimator-close-btn');
-    const serviceBtns = document.querySelectorAll('#est-service-grid .est-option-btn');
-    const tierBtns = document.querySelectorAll('#est-tier-grid .est-option-btn');
-    const addonCheckboxes = document.querySelectorAll('.est-addon');
-    const usdOutput = document.getElementById('est-usd-output');
-    const zmwOutput = document.getElementById('est-zmw-output');
-    const refInput = document.getElementById('est-reference-note');
-    const clientInput = document.getElementById('est-client-name');
-    const sendWhatsappBtn = document.getElementById('est-send-whatsapp');
+    // 10B. PROJECT & PRINT LICENSING ESTIMATOR MODAL ENGINE
+    const estModal = document.getElementById('estimator-modal');
+    const estCloseBtn = document.getElementById('estimator-close-btn');
+    const estServiceBtns = document.querySelectorAll('#est-service-grid .est-option-btn');
+    const estTierBtns = document.querySelectorAll('#est-tier-grid .est-option-btn');
+    const estAddonInputs = document.querySelectorAll('.est-addon');
+    const estUsdOut = document.getElementById('est-usd-output');
+    const estZmwOut = document.getElementById('est-zmw-output');
+    const estRefInput = document.getElementById('est-reference-note');
 
     let estState = {
-      serviceName: 'Custom Web App',
+      service: 'web',
       basePrice: 450,
-      tierName: 'Standard / Editorial',
-      multiplier: 1.0
+      tierLabel: 'Low / Editorial & Organic',
+      tierMult: 1
     };
 
-    function recalculateEstimate() {
+    const ZMW_RATE = 27;
+
+    function recalcEstimator() {
       let addonsTotal = 0;
-      addonCheckboxes.forEach(cb => {
-        if (cb.checked) addonsTotal += Number(cb.dataset.cost || 0);
+      const selectedAddons = [];
+      estAddonInputs.forEach(cb => {
+        if (cb.checked) {
+          addonsTotal += Number(cb.dataset.cost || 0);
+          selectedAddons.push(cb.value);
+        }
       });
 
-      const minUsd = Math.round((estState.basePrice * estState.multiplier) + addonsTotal);
-      const maxUsd = Math.round(minUsd * 1.25);
-      const zmwRate = 27.0;
-      const minZmw = (minUsd * zmwRate).toLocaleString();
-      const maxZmw = (maxUsd * zmwRate).toLocaleString();
+      const rawEstimate = Math.round(estState.basePrice * estState.tierMult) + addonsTotal;
+      const lowUsd = rawEstimate;
+      const highUsd = Math.round(rawEstimate * 1.24);
+      const lowZmw = (lowUsd * ZMW_RATE).toLocaleString();
+      const highZmw = (highUsd * ZMW_RATE).toLocaleString();
 
-      if (usdOutput) usdOutput.textContent = `$${minUsd.toLocaleString()} – $${maxUsd.toLocaleString()} USD`;
-      if (zmwOutput) zmwOutput.textContent = `≈ K${minZmw} – K${maxZmw} ZMW (Indicative Rate)`;
+      if (estUsdOut) estUsdOut.textContent = `$${lowUsd.toLocaleString()} – $${highUsd.toLocaleString()} USD`;
+      if (estZmwOut) estZmwOut.textContent = `≈ K${lowZmw} – K${highZmw} ZMW (50% Deposit to Lock / 50% Delivery)`;
+      return { lowUsd, highUsd, selectedAddons };
     }
 
-    window.openEstimatorModal = function(presetService = 'web', prefillNote = '') {
-      serviceBtns.forEach(btn => {
-        if (btn.dataset.service === presetService) btn.click();
-      });
-      if (refInput) refInput.value = prefillNote;
-      recalculateEstimate();
-      if (estimatorModal) estimatorModal.style.display = 'flex';
+    window.openEstimatorModal = function(serviceKey = 'web', presetNote = '') {
+      const targetBtn = document.querySelector(`#est-service-grid .est-option-btn[data-service="${serviceKey}"]`);
+      if (targetBtn) {
+        estServiceBtns.forEach(b => b.classList.remove('active'));
+        targetBtn.classList.add('active');
+        estState.service = targetBtn.dataset.service;
+        estState.basePrice = Number(targetBtn.dataset.base || 450);
+      }
+      if (presetNote && estRefInput) {
+        estRefInput.value = presetNote;
+      }
+      recalcEstimator();
+      if (estModal) estModal.style.display = 'flex';
     };
 
-    serviceBtns.forEach(btn => {
+    estServiceBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        serviceBtns.forEach(b => b.classList.remove('active'));
+        estServiceBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        estState.serviceName = btn.querySelector('strong').textContent;
+        estState.service = btn.dataset.service;
         estState.basePrice = Number(btn.dataset.base || 450);
-        recalculateEstimate();
+        recalcEstimator();
       });
     });
 
-    tierBtns.forEach(btn => {
+    estTierBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        tierBtns.forEach(b => b.classList.remove('active'));
+        estTierBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        estState.tierName = btn.dataset.tier;
-        estState.multiplier = Number(btn.dataset.mult || 1);
-        recalculateEstimate();
+        estState.tierLabel = btn.dataset.tier;
+        estState.tierMult = Number(btn.dataset.mult || 1);
+        recalcEstimator();
       });
     });
 
-    addonCheckboxes.forEach(cb => cb.addEventListener('change', recalculateEstimate));
+    estAddonInputs.forEach(cb => cb.addEventListener('change', recalcEstimator));
 
-    sendWhatsappBtn?.addEventListener('click', () => {
-      const selectedAddons = Array.from(addonCheckboxes)
-        .filter(cb => cb.checked)
-        .map(cb => cb.value);
+    estCloseBtn?.addEventListener('click', () => estModal.style.display = 'none');
+    estModal?.addEventListener('click', (e) => { if (e.target === estModal) estModal.style.display = 'none'; });
 
-      const clientName = clientInput?.value.trim() || 'Prospective Client';
-      const note = refInput?.value.trim() || 'None specified';
-      const priceText = usdOutput?.textContent || '';
+    document.getElementById('est-send-whatsapp')?.addEventListener('click', () => {
+      const { lowUsd, highUsd, selectedAddons } = recalcEstimator();
+      const clientName = document.getElementById('est-client-name')?.value.trim() || 'Prospective Client';
+      const note = estRefInput?.value.trim() || 'None specified';
+      const serviceText = document.querySelector('#est-service-grid .est-option-btn.active strong')?.textContent || estState.service;
 
-      const message = [
+      const summaryLines = [
         `Hello Ben (Phoenix View Media),`,
-        `I'd like to discuss a project / licensing inquiry:`,
+        `I'd like to request a commission/licensing quote based on your estimator:`,
         `• Client / Org: ${clientName}`,
-        `• Track: ${estState.serviceName}`,
-        `• Scope Tier: ${estState.tierName}`,
+        `• Discipline / Track: ${serviceText}`,
+        `• Scope / Usage Rights Tier: ${estState.tierLabel}`,
         `• Add-Ons: ${selectedAddons.length ? selectedAddons.join(', ') : 'None'}`,
-        `• Reference / Notes: ${note}`,
-        `• Portal Estimate: ${priceText}`
-      ].join('\n');
+        `• Estimated Range: $${lowUsd.toLocaleString()} – $${highUsd.toLocaleString()} USD`,
+        `• Terms: 50% deposit to lock dates/build start, 50% on delivery (sender covers any international transfer fees)`,
+        `• Notes / Artwork: ${note}`
+      ];
 
-      window.open(`https://wa.me/260763533205?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+      const waUrl = `https://wa.me/260763533205?text=${encodeURIComponent(summaryLines.join('\n'))}`;
+      window.open(waUrl, '_blank', 'noopener');
     });
 
-    estimatorCloseBtn?.addEventListener('click', () => estimatorModal.style.display = 'none');
-    estimatorModal?.addEventListener('click', (e) => { if (e.target === estimatorModal) estimatorModal.style.display = 'none'; });
+    recalcEstimator();
 
     // 10C. PRESS KIT & CMA 2026 CREDENTIALS MODAL ENGINE
     const pressModal = document.getElementById('press-modal');
     const pressCloseBtn = document.getElementById('press-close-btn');
-    const downloadPressKitBtn = document.getElementById('download-press-kit-btn');
 
     window.openPressModal = function() {
       if (pressModal) pressModal.style.display = 'flex';
@@ -4781,391 +4964,412 @@
 
     document.querySelectorAll('.copy-bio-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const targetEl = document.getElementById(btn.dataset.copyTarget);
-        if (!targetEl) return;
-        navigator.clipboard?.writeText(targetEl.textContent.trim()).then(() => {
-          showCustomToast('✓ Press Biography Copied to Clipboard');
+        const targetId = btn.dataset.copyTarget;
+        const textEl = document.getElementById(targetId);
+        if (!textEl) return;
+        navigator.clipboard?.writeText(textEl.textContent.trim()).then(() => {
+          showCustomToast('✓ Copied to Clipboard');
         });
       });
     });
 
-    downloadPressKitBtn?.addEventListener('click', () => {
+    document.getElementById('download-press-kit-btn')?.addEventListener('click', () => {
       const shortBio = document.getElementById('short-bio-text')?.textContent.trim() || '';
       const longBio = document.getElementById('long-bio-text')?.textContent.trim() || '';
-
-      const pressHtml = `<!DOCTYPE html>
+      const pressKitHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Press Kit — Ben Wesley Mwanza | Phoenix View Media (2026)</title>
+<title>Official Press Kit — Ben Wesley Mwanza | Phoenix View Media (CMA 2026)</title>
 <style>
-  body { font-family: Georgia, serif; color: #141418; max-width: 820px; margin: 40px auto; padding: 0 24px; line-height: 1.7; }
-  .header { border-bottom: 2px solid #9e7427; padding-bottom: 18px; margin-bottom: 28px; }
-  .tag { font-family: sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #9e7427; font-weight: bold; }
-  h1 { font-size: 32px; margin: 6px 0; font-weight: normal; }
-  h2 { font-size: 18px; text-transform: uppercase; letter-spacing: 0.1em; color: #9e7427; border-bottom: 1px solid #ddd; padding-bottom: 6px; margin-top: 28px; font-family: sans-serif; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-family: sans-serif; font-size: 14px; }
-  .box { background: #f8f7f3; border: 1px solid #e2dfd5; padding: 14px; border-radius: 6px; }
-  .footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; font-family: sans-serif; font-size: 12px; color: #555; }
+  body { font-family: Georgia, serif; color: #141418; max-width: 780px; margin: 40px auto; padding: 0 24px; line-height: 1.7; }
+  h1, h2 { font-family: sans-serif; color: #141418; }
+  h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 0.1em; color: #9e7427; border-bottom: 1px solid #ddd; padding-bottom: 6px; margin-top: 28px; }
+  .badge { display: inline-block; background: #f4efe4; border: 1px solid #c5a059; padding: 4px 10px; font-family: sans-serif; font-size: 12px; font-weight: bold; }
 </style>
 </head>
 <body>
-  <div class="header">
-    <div class="tag">Official Media Dossier &amp; Credentials // 2026</div>
-    <h1>Ben Wesley Mwanza</h1>
-    <div>Visual Archivist &amp; Developer • Founder, Phoenix View Media</div>
-  </div>
+  <div class="badge">OFFICIAL MEDIA DOSSIER • 2026</div>
+  <h1>Ben Wesley Mwanza</h1>
+  <p><strong>Visual Archivist & Developer • Founder, Phoenix View Media</strong><br>
+  Creative Handle: @phoenix_view_bwm • Location: Lusaka, Zambia<br>
+  2026 Creative Media Awards (CMA Zambia) — Shortlisted Nominee: Best Documentary Photography</p>
 
-  <h2>Key Credentials &amp; Fact Sheet</h2>
-  <div class="grid">
-    <div class="box"><strong>Recognition:</strong><br>2026 Creative Media Awards — Shortlisted Nominee (Best Documentary Photography)</div>
-    <div class="box"><strong>Creative Handle &amp; Brand:</strong><br>@phoenix_view_bwm / Phoenix View Media</div>
-    <div class="box"><strong>Base of Operations:</strong><br>Lusaka, Zambia</div>
-    <div class="box"><strong>Direct Media Contact:</strong><br>benmwanza15@gmail.com | +260 76 3533205</div>
-  </div>
-
-  <h2>Short Press Biography (50 Words)</h2>
+  <h2>Short Press Bio (50 Words)</h2>
   <p>${shortBio}</p>
 
-  <h2>Full Editorial &amp; Institutional Profile</h2>
+  <h2>Full Media & Grant Profile</h2>
   <p>${longBio}</p>
 
-  <h2>Selected Works &amp; Slate (2025–2026)</h2>
-  <ul>
-    <li><strong>Documentary Photography Series:</strong> Chipata Forest: A Nature Series, A Painted World Series, Crimson Tones, Zambian Horizons: From Chipata to the Thundering Mist.</li>
-    <li><strong>Documentary Pitch Deck:</strong> The Frontline Keepers: Zambia's Wildlife War (Co-Directed with Khangelani Dhlamini).</li>
-    <li><strong>Feature Screenplays:</strong> Game of Couples; Thunder on the Edge (Victoria Falls).</li>
-    <li><strong>Digital Publications &amp; Systems:</strong> Paths: One’s Conversation With Life (Second Edition), Phoenix View Creative Archive &amp; Collaboration Hub.</li>
-  </ul>
-
-  <div class="footer">
-    &copy; 2026 Phoenix View Media. All photography and written works are 100% original human-authored productions.
-  </div>
+  <h2>Press & Booking Contact</h2>
+  <p>Email: benmwanza15@gmail.com<br>
+  WhatsApp / Phone: +260 76 3533205<br>
+  Website: https://wesleymwanza15-sketch.github.io/</p>
 </body>
 </html>`;
 
-      triggerHtmlDownload('Phoenix_View_Media_Press_Kit_2026.html', pressHtml, '✓ Press Kit Downloaded');
+      triggerHtmlDownload('Ben_Wesley_Mwanza_Phoenix_View_Media_Press_Kit_2026.html', pressKitHtml, '✓ Official Press Kit Downloaded');
     });
 
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        if (modal) modal.style.display = 'none';
-        if (readerModal) readerModal.style.display = 'none';
-        if (estimatorModal) estimatorModal.style.display = 'none';
-        if (pressModal) pressModal.style.display = 'none';
-        if (submissionModal) submissionModal.style.display = 'none';
-        if (bookingModal) bookingModal.style.display = 'none';
-      }
-    });
-
-    // 11. AUDIO PLAYLIST & ANALYZER
-    const playlist = [
-      { title: "Mr. Morale (ft. Tanna Leone)", src: "audio/Kendrick_Lamar_-_Mr._Morale_ft._Tanna_Leone_Official_Audio_(128k).m4a", type: "audio/mp4" },
-      { title: "Majesty (Official)", src: "audio/ISLY_-_MAJESTY__Offical_Video_(128k).m4a", type: "audio/mp4" },
-      { title: "The Unknown - Northwest Stories", src: "audio/The Unknown - Northwest Stories.mp3", type: "audio/mpeg" }
-    ];
-    let currentTrackIndex = 0;
-    const ambientAudio = document.getElementById('ambient-audio');
-    const audioSource = document.getElementById('audio-source');
-    const audioBtn = document.getElementById('audio-toggle-btn');
-    const audioLabel = document.getElementById('audio-label');
+    // 11. AUDIO JUKEBOX + VISUAL PULSE
+    const audio = document.getElementById('ambient-audio');
+    const audioToggleBtn = document.getElementById('audio-toggle-btn');
+    const prevAudioBtn = document.getElementById('prev-audio-btn');
+    const nextAudioBtn = document.getElementById('next-audio-btn');
     const audioIcon = document.getElementById('audio-icon');
-    const prevBtn = document.getElementById('prev-audio-btn');
-    const nextBtn = document.getElementById('next-audio-btn');
-    const toast = document.getElementById('toast');
-    let toastTimeout;
+    const audioLabel = document.getElementById('audio-label');
+    const toastEl = document.getElementById('toast');
 
-    let audioCtx, analyser, dataArray, sourceNode;
-    let isAnalyzerInitialized = false;
+    const playlist = [
+      { title: "Mr. Morale — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_Mr._Morale_ft._Tanna_Leone_Official_Audio_(128k).m4a", type: "audio/mp4" },
+      { title: "The Heart Part 5 — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_The_Heart_Part_5_Official_Audio_(128k).m4a", type: "audio/mp4" },
+      { title: "Count Me Out — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_Count_Me_Out_Official_Audio_(128k).m4a", type: "audio/mp4" },
+      { title: "We Cry Together — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_We_Cry_Together_Official_Audio_(128k).m4a", type: "audio/mp4" },
+      { title: "Mother I Sober — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_Mother_I_Sober_ft._Beth_Gibbons_Official_Audio_(128k).m4a", type: "audio/mp4" },
+      { title: "Purple Hearts — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_Purple_Hearts_ft._Ghostface_Killah_&_Summer_Walker_(128k).m4a", type: "audio/mp4" },
+      { title: "Rich Spirit — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_Rich_Spirit_Official_Audio_(128k).m4a", type: "audio/mp4" },
+      { title: "United In Grief — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_United_In_Grief_Official_Audio_(128k).m4a", type: "audio/mp4" },
+      { title: "Hold On — Chord Overstreet", src: "audio/Chord_Overstreet_-_Hold_On_(Lyrics)(128k).m4a", type: "audio/mp4" },
+      { title: "Garden — Sun-EL Musician", src: "audio/Sun-EL_Musician_-_Garden_ft._Msaki_(Official_Audio)(128k).m4a", type: "audio/mp4" },
+      { title: "As Planned — Nasty C & Tellaman", src: "audio/Nasty_C_&_Tellaman_-_As_Planned_(Visualizer)(128k).m4a", type: "audio/mp4" },
+      { title: "Breathe In, Let Go — AURENZA", src: "audio/AURENZA_-_Breathe_In,_Let_Go_(Official_Audio)(128k).m4a", type: "audio/mp4" }
+    ];
 
-    function initAudioAnalyzer() {
-      if (isAnalyzerInitialized || !ambientAudio) return;
-      try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 64;
-        sourceNode = audioCtx.createMediaElementSource(ambientAudio);
-        sourceNode.connect(analyser);
-        analyser.connect(audioCtx.destination);
-        dataArray = new Uint8Array(analyser.frequencyBinCount);
-        isAnalyzerInitialized = true;
-        monitorAudioFrequencies();
-      } catch (e) {}
+    let trackIdx = 0, isPlaying = false, toastTimer;
+
+    function showCustomToast(message) {
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
     }
 
-    function monitorAudioFrequencies() {
-      if (!ambientAudio.paused && analyser) {
-        analyser.getByteFrequencyData(dataArray);
-        let sum = 0;
-        for(let i = 0; i < 4; i++) { sum += dataArray[i]; }
-        if (sum / 4 > 120) audioBtn.classList.add('active-pulse');
-        else audioBtn.classList.remove('active-pulse');
-      } else {
-        audioBtn?.classList.remove('active-pulse');
-      }
-      requestAnimationFrame(monitorAudioFrequencies);
-    }
-
-    function showCustomToast(text) {
-      if (!toast) return;
-      toast.textContent = text;
-      toast.classList.add('show');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toast.classList.remove('show'), 3500);
-    }
-
-    function showToast(title) {
-      showCustomToast(`🎵 Now Playing: ${title}`);
-    }
-
-    function loadTrack(index) {
-      if (!playlist.length) return;
-      audioSource.src = playlist[index].src;
-      audioSource.type = playlist[index].type;
-      ambientAudio.load();
-      audioLabel.textContent = playlist[index].title;
-    }
-
-    if (playlist.length) {
-      loadTrack(0);
-      audioLabel.textContent = "Soundtrack: Off";
-    }
-
-    function safePlayAudio() {
-      if (!playlist.length) return;
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-      ambientAudio.play().then(() => {
-        audioIcon.textContent = "🔊";
-        audioLabel.textContent = playlist[currentTrackIndex].title;
-        showToast(playlist[currentTrackIndex].title);
-        initAudioAnalyzer();
-      }).catch(() => {
-        audioLabel.textContent = "Soundtrack: Off";
-        audioIcon.textContent = "🎵";
-      });
-    }
-
-    audioBtn?.addEventListener('click', () => {
-      if (!playlist.length) return;
-      if (ambientAudio.paused) safePlayAudio();
-      else {
-        ambientAudio.pause();
-        audioLabel.textContent = "Soundtrack: Off";
-        audioIcon.textContent = "🎵";
-        audioBtn.classList.remove('active-pulse');
-      }
-    });
-
-    nextBtn?.addEventListener('click', () => {
-      if (!playlist.length) return;
-      currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
-      loadTrack(currentTrackIndex);
-      safePlayAudio();
-    });
-
-    prevBtn?.addEventListener('click', () => {
-      if (!playlist.length) return;
-      currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
-      loadTrack(currentTrackIndex);
-      safePlayAudio();
-    });
-
-    ambientAudio?.addEventListener('ended', () => {
-      if (!playlist.length) return;
-      currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
-      loadTrack(currentTrackIndex);
-      safePlayAudio();
-    });
-
-    // 12. WebGL Studio Engine — Interactive 3D Sculpted Phoenix & Ember Constellation
-    const container = document.getElementById('labCanvasContainer');
-    const canvas = document.getElementById('labCanvas');
-
-    if (canvas && container && typeof THREE !== 'undefined') {
-      const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x050406, 0.06);
-
-      const getWidth = () => container.clientWidth || window.innerWidth - 60;
-      const getHeight = () => container.clientHeight || 440;
-
-      const camera = new THREE.PerspectiveCamera(50, getWidth() / getHeight(), 0.1, 100);
-      camera.position.set(0, 0.4, 5.4);
-
-      const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-      renderer.setSize(getWidth(), getHeight());
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-      const ambientLight = new THREE.AmbientLight(0xffeedd, 0.9);
-      scene.add(ambientLight);
-
-      const keyLight = new THREE.PointLight(0xffb74d, 4.2, 25);
-      keyLight.position.set(3.5, 4, 4);
-      scene.add(keyLight);
-
-      const emberLight = new THREE.PointLight(0xff4500, 3.5, 20);
-      emberLight.position.set(-3.5, -2.5, 3);
-      scene.add(emberLight);
-
-      const rimLight = new THREE.DirectionalLight(0xffe082, 2.2);
-      rimLight.position.set(0, 5, -5);
-      scene.add(rimLight);
-
-      const goldFeatherMat = new THREE.MeshPhysicalMaterial({
-        color: 0xd4a24c,
-        emissive: 0x3a1800,
-        emissiveIntensity: 0.45,
-        metalness: 0.85,
-        roughness: 0.2,
-        clearcoat: 1.0,
-        side: THREE.DoubleSide
-      });
-
-      const emberCoreMat = new THREE.MeshPhysicalMaterial({
-        color: 0xff6f00,
-        emissive: 0xff3d00,
-        emissiveIntensity: 0.85,
-        metalness: 0.4,
-        roughness: 0.25,
-        side: THREE.DoubleSide
-      });
-
-      const phoenixGroup = new THREE.Group();
-      scene.add(phoenixGroup);
-
-      const bodyGeo = new THREE.ConeGeometry(0.32, 1.5, 16);
-      bodyGeo.rotateX(Math.PI * 0.42);
-      const bodyMesh = new THREE.Mesh(bodyGeo, goldFeatherMat);
-      phoenixGroup.add(bodyMesh);
-
-      const coreGeo = new THREE.OctahedronGeometry(0.24, 2);
-      const coreMesh = new THREE.Mesh(coreGeo, emberCoreMat);
-      coreMesh.position.set(0, 0.05, 0.25);
-      phoenixGroup.add(coreMesh);
-
-      const headGroup = new THREE.Group();
-      headGroup.position.set(0, 0.48, 0.62);
-      phoenixGroup.add(headGroup);
-
-      const headMesh = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.45, 12), goldFeatherMat);
-      headMesh.rotation.x = Math.PI * 0.55;
-      headGroup.add(headMesh);
-
-      for (let c = -1; c <= 1; c++) {
-        const crestGeo = new THREE.ConeGeometry(0.035, 0.55, 6);
-        crestGeo.translate(0, 0.25, 0);
-        const crest = new THREE.Mesh(crestGeo, emberCoreMat);
-        crest.rotation.x = -0.75 - Math.abs(c) * 0.15;
-        crest.rotation.z = c * 0.22;
-        crest.position.set(c * 0.04, 0.08, -0.05);
-        headGroup.add(crest);
-      }
-
-      function createWing(side) {
-        const wingPivot = new THREE.Group();
-        wingPivot.position.set(side * 0.18, 0.18, 0.22);
-
-        const featherCount = 11;
-        for (let i = 0; i < featherCount; i++) {
-          const ratio = i / (featherCount - 1);
-          const length = 1.1 + Math.sin(ratio * Math.PI) * 1.15;
-          const width = 0.16 - ratio * 0.05;
-
-          const shape = new THREE.Shape();
-          shape.moveTo(0, 0);
-          shape.quadraticCurveTo(side * length * 0.5, width, side * length, -width * 0.4);
-          shape.quadraticCurveTo(side * length * 0.45, -width * 0.8, 0, -width * 0.3);
-
-          const featherGeo = new THREE.ShapeGeometry(shape, 12);
-          const mat = i % 3 === 0 ? emberCoreMat : goldFeatherMat;
-          const feather = new THREE.Mesh(featherGeo, mat);
-
-          feather.position.set(side * (i * 0.06), i * 0.03, -i * 0.09);
-          feather.rotation.y = side * (-0.15 - ratio * 0.35);
-          feather.rotation.z = side * (0.25 - ratio * 0.45);
-          wingPivot.add(feather);
-        }
-        return wingPivot;
-      }
-
-      const leftWing = createWing(-1);
-      const rightWing = createWing(1);
-      phoenixGroup.add(leftWing);
-      phoenixGroup.add(rightWing);
-
-      const tailFeathers = [];
-      for (let t = -2; t <= 2; t++) {
-        const tailLen = 2.1 - Math.abs(t) * 0.25;
-        const tailGeo = new THREE.PlaneGeometry(0.11, tailLen, 4, 16);
-        tailGeo.translate(0, -tailLen / 2, 0);
-        const tailMesh = new THREE.Mesh(tailGeo, t % 2 === 0 ? goldFeatherMat : emberCoreMat);
-        tailMesh.position.set(t * 0.09, -0.1, -0.55);
-        tailMesh.rotation.x = Math.PI * 0.48;
-        tailMesh.rotation.z = t * 0.14;
-        phoenixGroup.add(tailMesh);
-        tailFeathers.push({ mesh: tailMesh, offset: t * 0.9, baseZ: t * 0.14 });
-      }
-
-      const ringGeo1 = new THREE.TorusGeometry(2.15, 0.012, 12, 96);
-      const ringMat = new THREE.MeshBasicMaterial({ color: 0xc5a059, transparent: true, opacity: 0.35 });
-      const ring1 = new THREE.Mesh(ringGeo1, ringMat);
-      ring1.rotation.x = Math.PI * 0.35;
-      scene.add(ring1);
-
-      const ringGeo2 = new THREE.TorusGeometry(2.45, 0.008, 12, 96);
-      const ring2 = new THREE.Mesh(ringGeo2, ringMat);
-      ring2.rotation.y = Math.PI * 0.25;
-      scene.add(ring2);
-
-      const emberCount = 160;
-      const emberPositions = new Float32Array(emberCount * 3);
-      const emberSpeeds = [];
-      for (let i = 0; i < emberCount; i++) {
-        emberPositions[i * 3] = (Math.random() - 0.5) * 7;
-        emberPositions[i * 3 + 1] = (Math.random() - 0.5) * 6;
-        emberPositions[i * 3 + 2] = (Math.random() - 0.5) * 6;
-        emberSpeeds.push({
-          y: 0.008 + Math.random() * 0.018,
-          drift: Math.random() * Math.PI * 2,
-          burstVx: 0,
-          burstVy: 0,
-          burstVz: 0
+    function loadTrack(idx, autoPlay = false) {
+      trackIdx = (idx + playlist.length) % playlist.length;
+      const track = playlist[trackIdx];
+      audio.src = track.src;
+      audio.load();
+      audioLabel.textContent = `🎵 ${track.title.split('—')[0].trim()}`;
+      if (autoPlay) {
+        audio.play().then(() => {
+          isPlaying = true;
+          audioIcon.textContent = '⏸️';
+          audioToggleBtn.classList.add('active-pulse');
+          showCustomToast(`🎵 Playing: ${track.title}`);
+        }).catch(() => {
+          isPlaying = false;
+          audioIcon.textContent = '🎵';
+          audioToggleBtn.classList.remove('active-pulse');
         });
       }
+    }
 
-      const emberGeo = new THREE.BufferGeometry();
-      emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPositions, 3));
-      const emberPointMat = new THREE.PointsMaterial({
-        color: 0xffb300,
-        size: 0.075,
-        transparent: true,
-        opacity: 0.85,
-        blending: THREE.AdditiveBlending
+    audioToggleBtn?.addEventListener('click', () => {
+      if (!isPlaying) {
+        if (!audio.src || audio.src === window.location.href) loadTrack(trackIdx, true);
+        else audio.play().then(() => {
+          isPlaying = true;
+          audioIcon.textContent = '⏸️';
+          audioToggleBtn.classList.add('active-pulse');
+          showCustomToast(`🎵 Playing: ${playlist[trackIdx].title}`);
+        });
+      } else {
+        audio.pause();
+        isPlaying = false;
+        audioIcon.textContent = '🎵';
+        audioToggleBtn.classList.remove('active-pulse');
+        showCustomToast('⏸️ Soundtrack Paused');
+      }
+    });
+
+    prevAudioBtn?.addEventListener('click', () => loadTrack(trackIdx - 1, true));
+    nextAudioBtn?.addEventListener('click', () => loadTrack(trackIdx + 1, true));
+    audio?.addEventListener('ended', () => loadTrack(trackIdx + 1, true));
+
+    // 12. SCROLL REVEAL
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
       });
-      const emberSystem = new THREE.Points(emberGeo, emberPointMat);
-      scene.add(emberSystem);
+    }, { threshold: 0.08 });
 
-      let isDragging = false;
-      let pointerMoved = false;
-      let prevX = 0, prevY = 0;
-      let targetRotY = 0.25, targetRotX = 0.08;
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 13. ARTICULATED 3D PHOENIX & EMBER CONSTELLATION ENGINE (THREE.JS WEBGL)
+    (function initThreePhoenix() {
+      const container = document.getElementById('labCanvasContainer');
+      const canvas = document.getElementById('labCanvas');
+      if (!canvas || !container || typeof THREE === 'undefined') return;
+
+      let scene, camera, renderer;
+      let phoenixGroup, leftWingPivot, rightWingPivot, ring1, ring2, emberSystem;
+      let emberPositions, emberVelocities;
+      let isDragging = false, prevX = 0, prevY = 0;
+      let rotY = 0.35, rotX = 0.14;
       let autoGlide = true;
+      let isVisible = true;
+      let clockTime = 0;
       let flareIntensity = 0;
 
       const modeBadge = document.getElementById('lab-mode-badge');
       const orbitToggleBtn = document.getElementById('lab-orbit-toggle');
       const igniteBtn = document.getElementById('lab-ignite-btn');
 
+      function initScene() {
+        scene = new THREE.Scene();
+
+        const width = container.clientWidth || 800;
+        const height = container.clientHeight || 440;
+
+        camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+        camera.position.set(0, 0.8, 7.2);
+
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.25;
+
+        const ambientLight = new THREE.AmbientLight(0x3a2812, 0.9);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.PointLight(0xffb84d, 3.2, 18);
+        keyLight.position.set(4, 3.5, 4.5);
+        scene.add(keyLight);
+
+        const emberLight = new THREE.PointLight(0xff5a1f, 2.4, 14);
+        emberLight.position.set(-3.5, -2, 2.5);
+        scene.add(emberLight);
+
+        const rimLight = new THREE.DirectionalLight(0xffe09e, 1.3);
+        rimLight.position.set(0, 5, -4);
+        scene.add(rimLight);
+
+        phoenixGroup = new THREE.Group();
+        scene.add(phoenixGroup);
+
+        const goldMat = new THREE.MeshStandardMaterial({
+          color: 0xd4a349,
+          metalness: 0.85,
+          roughness: 0.24,
+          emissive: 0x3b1803,
+          emissiveIntensity: 0.35
+        });
+
+        const brightGoldMat = new THREE.MeshStandardMaterial({
+          color: 0xf2cb77,
+          metalness: 0.9,
+          roughness: 0.18,
+          emissive: 0x592405,
+          emissiveIntensity: 0.45
+        });
+
+        const torsoGeo = new THREE.ConeGeometry(0.42, 1.8, 16);
+        torsoGeo.rotateX(Math.PI / 2);
+        const torso = new THREE.Mesh(torsoGeo, goldMat);
+        torso.scale.set(0.85, 0.72, 1.15);
+        phoenixGroup.add(torso);
+
+        const chestGeo = new THREE.SphereGeometry(0.4, 18, 18);
+        const chest = new THREE.Mesh(chestGeo, brightGoldMat);
+        chest.position.set(0, 0.12, 0.55);
+        chest.scale.set(0.88, 1.0, 1.1);
+        phoenixGroup.add(chest);
+
+        const neckGeo = new THREE.CylinderGeometry(0.15, 0.26, 0.65, 14);
+        neckGeo.rotateX(Math.PI / 3);
+        const neck = new THREE.Mesh(neckGeo, goldMat);
+        neck.position.set(0, 0.42, 0.95);
+        phoenixGroup.add(neck);
+
+        const headGeo = new THREE.SphereGeometry(0.24, 18, 18);
+        const head = new THREE.Mesh(headGeo, brightGoldMat);
+        head.position.set(0, 0.68, 1.25);
+        head.scale.set(0.85, 0.95, 1.25);
+        phoenixGroup.add(head);
+
+        const beakGeo = new THREE.ConeGeometry(0.1, 0.36, 10);
+        beakGeo.rotateX(Math.PI / 2.2);
+        const beak = new THREE.Mesh(beakGeo, brightGoldMat);
+        beak.position.set(0, 0.64, 1.56);
+        phoenixGroup.add(beak);
+
+        for (let i = 0; i < 5; i++) {
+          const crestGeo = new THREE.ConeGeometry(0.055, 0.55 - i * 0.06, 8);
+          const crest = new THREE.Mesh(crestGeo, brightGoldMat);
+          crest.position.set(0, 0.88 - i * 0.04, 1.15 - i * 0.13);
+          crest.rotation.x = -0.55 - i * 0.12;
+          phoenixGroup.add(crest);
+        }
+
+        for (let i = 0; i < 4; i++) {
+          const tailGeo = new THREE.ConeGeometry(0.14 - i * 0.02, 1.55 - i * 0.18, 8);
+          tailGeo.rotateX(-Math.PI / 2.4);
+          const tail = new THREE.Mesh(tailGeo, i % 2 === 0 ? goldMat : brightGoldMat);
+          const spread = (i - 1.5) * 0.18;
+          tail.position.set(spread, -0.15 - i * 0.04, -1.35 + Math.abs(spread) * 0.4);
+          tail.rotation.y = -spread * 0.5;
+          phoenixGroup.add(tail);
+        }
+
+        function createWing(side) {
+          const pivot = new THREE.Group();
+          pivot.position.set(side * 0.25, 0.22, 0.35);
+
+          const innerWingGeo = new THREE.BoxGeometry(1.35, 0.05, 0.68);
+          const innerWing = new THREE.Mesh(innerWingGeo, goldMat);
+          innerWing.position.set(side * 0.68, 0, -0.05);
+          innerWing.rotation.y = -side * 0.12;
+          pivot.add(innerWing);
+
+          for (let f = 0; f < 6; f++) {
+            const featherGeo = new THREE.ConeGeometry(0.11, 1.15 - f * 0.07, 6);
+            featherGeo.rotateZ(-side * (Math.PI / 2 - 0.18));
+            featherGeo.rotateY(-side * (f * 0.14));
+            const feather = new THREE.Mesh(featherGeo, f % 2 === 0 ? brightGoldMat : goldMat);
+            feather.position.set(side * (1.25 + f * 0.12), 0.02, 0.16 - f * 0.16);
+            pivot.add(feather);
+          }
+
+          return pivot;
+        }
+
+        leftWingPivot = createWing(-1);
+        rightWingPivot = createWing(1);
+        phoenixGroup.add(leftWingPivot);
+        phoenixGroup.add(rightWingPivot);
+
+        const ring1Geo = new THREE.TorusGeometry(2.35, 0.015, 12, 90);
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0xc5a059, transparent: true, opacity: 0.42 });
+        ring1 = new THREE.Mesh(ring1Geo, ringMat);
+        ring1.rotation.x = Math.PI / 3;
+        scene.add(ring1);
+
+        const ring2Geo = new THREE.TorusGeometry(2.75, 0.01, 12, 90);
+        const ring2Mat = new THREE.MeshBasicMaterial({ color: 0xff9d3b, transparent: true, opacity: 0.28 });
+        ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+        ring2.rotation.y = Math.PI / 4;
+        scene.add(ring2);
+
+        const emberCount = 160;
+        emberPositions = new Float32Array(emberCount * 3);
+        emberVelocities = new Float32Array(emberCount * 3);
+
+        for (let i = 0; i < emberCount; i++) {
+          emberPositions[i * 3] = (Math.random() - 0.5) * 7.5;
+          emberPositions[i * 3 + 1] = (Math.random() - 0.5) * 5.0;
+          emberPositions[i * 3 + 2] = (Math.random() - 0.5) * 6.0;
+
+          emberVelocities[i * 3] = (Math.random() - 0.5) * 0.008;
+          emberVelocities[i * 3 + 1] = Math.random() * 0.014 + 0.005;
+          emberVelocities[i * 3 + 2] = (Math.random() - 0.5) * 0.008;
+        }
+
+        const emberGeo = new THREE.BufferGeometry();
+        emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPositions, 3));
+
+        const emberMat = new THREE.PointsMaterial({
+          color: 0xffb84d,
+          size: 0.075,
+          transparent: true,
+          opacity: 0.85,
+          blending: THREE.AdditiveBlending
+        });
+
+        emberSystem = new THREE.Points(emberGeo, emberMat);
+        scene.add(emberSystem);
+      }
+
       window.ignitePhoenixLab = function() {
         flareIntensity = 1.0;
-        keyLight.intensity = 9.0;
-        emberLight.intensity = 8.5;
-        for (let i = 0; i < emberCount; i++) {
-          emberSpeeds[i].burstVx = (Math.random() - 0.5) * 0.14;
-          emberSpeeds[i].burstVy = Math.random() * 0.14 + 0.04;
-          emberSpeeds[i].burstVz = (Math.random() - 0.5) * 0.14;
+        if (!emberPositions) return;
+        for (let i = 0; i < emberPositions.length; i += 3) {
+          emberPositions[i] += (Math.random() - 0.5) * 0.9;
+          emberPositions[i + 1] += (Math.random() - 0.3) * 0.9;
+          emberPositions[i + 2] += (Math.random() - 0.5) * 0.9;
         }
+        emberSystem.geometry.attributes.position.needsUpdate = true;
+        showCustomToast('🔥 Phoenix Ember Flare Ignited');
       };
+
+      function animate() {
+        if (!isVisible) return;
+        requestAnimationFrame(animate);
+
+        clockTime += 0.025;
+        flareIntensity = Math.max(0, flareIntensity - 0.02);
+
+        if (autoGlide && !isDragging) {
+          rotY += 0.006;
+        }
+
+        phoenixGroup.rotation.y = rotY;
+        phoenixGroup.rotation.x = rotX;
+        phoenixGroup.position.y = Math.sin(clockTime * 1.4) * 0.18;
+
+        const flapAngle = Math.sin(clockTime * 3.6) * (0.42 + flareIntensity * 0.25);
+        leftWingPivot.rotation.z = flapAngle;
+        rightWingPivot.rotation.z = -flapAngle;
+
+        if (ring1 && ring2) {
+          ring1.rotation.z += 0.004 + flareIntensity * 0.02;
+          ring2.rotation.x -= 0.003 + flareIntensity * 0.02;
+        }
+
+        if (emberSystem) {
+          const pos = emberSystem.geometry.attributes.position.array;
+          for (let i = 0; i < pos.length; i += 3) {
+            pos[i] += emberVelocities[i];
+            pos[i + 1] += emberVelocities[i + 1] * (1 + flareIntensity * 2.5);
+            pos[i + 2] += emberVelocities[i + 2];
+
+            if (pos[i + 1] > 2.8) {
+              pos[i + 1] = -2.6;
+              pos[i] = (Math.random() - 0.5) * 6.5;
+              pos[i + 2] = (Math.random() - 0.5) * 5.0;
+            }
+          }
+          emberSystem.geometry.attributes.position.needsUpdate = true;
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      function onPointerDown(e) {
+        isDragging = true;
+        const pt = e.touches ? e.touches[0] : e;
+        prevX = pt.clientX;
+        prevY = pt.clientY;
+      }
+
+      function onPointerMove(e) {
+        if (!isDragging) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const dx = pt.clientX - prevX;
+        const dy = pt.clientY - prevY;
+        rotY += dx * 0.008;
+        rotX = Math.max(-0.8, Math.min(0.8, rotX + dy * 0.008));
+        prevX = pt.clientX;
+        prevY = pt.clientY;
+      }
+
+      function onPointerUp() { isDragging = false; }
+
+      canvas.addEventListener('mousedown', onPointerDown);
+      window.addEventListener('mousemove', onPointerMove, { passive: true });
+      window.addEventListener('mouseup', onPointerUp);
+
+      canvas.addEventListener('touchstart', onPointerDown, { passive: true });
+      window.addEventListener('touchmove', onPointerMove, { passive: true });
+      window.addEventListener('touchend', onPointerUp);
+
+      canvas.addEventListener('click', () => {
+        if (!isDragging) window.ignitePhoenixLab();
+      });
 
       igniteBtn?.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -5175,161 +5379,39 @@
       orbitToggleBtn?.addEventListener('click', (e) => {
         e.stopPropagation();
         autoGlide = !autoGlide;
-        if (modeBadge) modeBadge.textContent = autoGlide ? 'Mode: Auto-Glide' : 'Mode: Manual Orbit';
+        if (modeBadge) modeBadge.textContent = autoGlide ? 'Mode: Auto-Glide' : 'Mode: Manual Hold';
       });
 
-      container.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('.lab-hud-btn')) return;
-        isDragging = true;
-        pointerMoved = false;
-        prevX = e.clientX;
-        prevY = e.clientY;
-      });
-
-      window.addEventListener('pointermove', (e) => {
-        if (!isDragging) return;
-        const dx = e.clientX - prevX;
-        const dy = e.clientY - prevY;
-        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) pointerMoved = true;
-        targetRotY += dx * 0.008;
-        targetRotX = Math.max(-0.85, Math.min(0.85, targetRotX + dy * 0.006));
-        prevX = e.clientX;
-        prevY = e.clientY;
-      });
-
-      window.addEventListener('pointerup', () => {
-        if (isDragging && !pointerMoved) {
-          window.ignitePhoenixLab();
-        }
-        isDragging = false;
-      });
-
-      const clock = new THREE.Clock();
-      let isLabActive = false;
+      window.addEventListener('resize', () => {
+        if (!renderer || !camera || !container) return;
+        const w = container.clientWidth || 800;
+        const h = container.clientHeight || 440;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }, { passive: true });
 
       const labObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-          isLabActive = entry.isIntersecting;
-          if (isLabActive) animateLab();
+          const wasVisible = isVisible;
+          isVisible = entry.isIntersecting && !document.hidden;
+          if (isVisible && !wasVisible) animate();
         });
       }, { threshold: 0.05 });
 
       labObserver.observe(container);
-      document.querySelector('[data-tab="lab-pane"]')?.addEventListener('click', () => {
-        setTimeout(() => {
-          const w = getWidth();
-          const h = getHeight();
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          renderer.setSize(w, h);
-          isLabActive = true;
-          animateLab();
-        }, 50);
+      document.addEventListener('visibilitychange', () => {
+        const wasVisible = isVisible;
+        isVisible = !document.hidden;
+        if (isVisible && !wasVisible) animate();
       });
 
-      function animateLab() {
-        if (!isLabActive) return;
-        requestAnimationFrame(animateLab);
-
-        const elapsed = clock.getElapsedTime();
-
-        if (flareIntensity > 0) {
-          flareIntensity = Math.max(0, flareIntensity - 0.025);
-          keyLight.intensity = 4.2 + flareIntensity * 4.8;
-          emberLight.intensity = 3.5 + flareIntensity * 5.0;
-          phoenixGroup.scale.setScalar(1 + Math.sin(flareIntensity * Math.PI) * 0.08);
-        } else {
-          phoenixGroup.scale.setScalar(1);
-        }
-
-        if (autoGlide && !isDragging) {
-          targetRotY += 0.0045;
-          phoenixGroup.position.y = Math.sin(elapsed * 1.6) * 0.14;
-        }
-
-        phoenixGroup.rotation.y += (targetRotY - phoenixGroup.rotation.y) * 0.08;
-        phoenixGroup.rotation.x += (targetRotX - phoenixGroup.rotation.x) * 0.08;
-
-        const flapAmp = 0.36 + flareIntensity * 0.25;
-        const flapFreq = 2.8 + flareIntensity * 3.0;
-        const flapAngle = Math.sin(elapsed * flapFreq) * flapAmp;
-        leftWing.rotation.z = flapAngle;
-        rightWing.rotation.z = -flapAngle;
-
-        tailFeathers.forEach(tf => {
-          tf.mesh.rotation.z = tf.baseZ + Math.sin(elapsed * 3.2 + tf.offset) * 0.08;
-        });
-
-        coreMesh.rotation.y = elapsed * 1.4;
-        coreMesh.rotation.x = elapsed * 0.9;
-        ring1.rotation.z = elapsed * 0.22;
-        ring2.rotation.x = elapsed * 0.18;
-
-        const posAttr = emberGeo.attributes.position;
-        for (let i = 0; i < emberCount; i++) {
-          let x = posAttr.getX(i);
-          let y = posAttr.getY(i);
-          let z = posAttr.getZ(i);
-
-          x += Math.cos(elapsed + emberSpeeds[i].drift) * 0.004 + emberSpeeds[i].burstVx;
-          y += emberSpeeds[i].y + emberSpeeds[i].burstVy;
-          z += Math.sin(elapsed + emberSpeeds[i].drift) * 0.004 + emberSpeeds[i].burstVz;
-
-          emberSpeeds[i].burstVx *= 0.92;
-          emberSpeeds[i].burstVy *= 0.92;
-          emberSpeeds[i].burstVz *= 0.92;
-
-          if (y > 3.2) {
-            y = -3.2;
-            x = (Math.random() - 0.5) * 6.5;
-            z = (Math.random() - 0.5) * 5.5;
-          }
-
-          posAttr.setXYZ(i, x, y, z);
-        }
-        posAttr.needsUpdate = true;
-
-        renderer.render(scene, camera);
-      }
-
-      window.addEventListener('resize', () => {
-        const w = getWidth();
-        const h = getHeight();
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-      });
-    }
-
-    // 13. Scroll Reveal
-    const revealEls = document.querySelectorAll('.reveal');
-    if (revealEls.length) {
-      if (prefersReducedMotion) {
-        revealEls.forEach(el => el.classList.add('active'));
-      } else {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('active');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
-
-        revealEls.forEach(el => observer.observe(el));
-
-        setTimeout(() => {
-          revealEls.forEach(el => {
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight * 1.15) {
-              el.classList.add('active');
-            }
-          });
-        }, 400);
-      }
-    }
+      initScene();
+      animate();
+    })();
 
     initTilt();
+
   })();
   </script>
 </body>
