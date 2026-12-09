@@ -663,6 +663,177 @@
       margin: 0 auto;
     }
 
+    /* ===== VIDEO-INSPIRED DARK CHARCOAL DUAL-FRAME LOOKBOOK SLIDES ===== */
+    .lookbook-charcoal-stage {
+      background: radial-gradient(circle at 68% 45%, rgba(197, 160, 89, 0.07), rgba(14, 14, 17, 0.96) 65%, #0a0a0c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 28px 28px 34px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .lookbook-slide-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .lookbook-slide-counter {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+    .lookbook-slide-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .lookbook-dot-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      transition: var(--transition);
+    }
+    .lookbook-dot-btn.active,
+    .lookbook-dot-btn:hover {
+      background: rgba(197, 160, 89, 0.16);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-light);
+    }
+    .lookbook-slide-panel {
+      display: none;
+    }
+    .lookbook-slide-panel.active {
+      display: grid;
+      grid-template-columns: minmax(290px, 1fr) minmax(340px, 1.35fr);
+      gap: 36px;
+      align-items: center;
+      animation: fadePane 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lookbook-typo-column {
+      padding: 8px 4px;
+    }
+    .lookbook-eyebrow {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .lookbook-display-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4vw, 3.15rem);
+      line-height: 1.08;
+      color: #f4f4f6;
+      margin-bottom: 12px;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+    }
+    .lookbook-sub-hierarchy {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+      letter-spacing: 0.05em;
+      color: rgba(244, 244, 246, 0.82);
+      margin-bottom: 18px;
+    }
+    .lookbook-slide-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 20px;
+      max-width: 460px;
+    }
+    .lookbook-dual-frames {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .lookbook-frame-slot {
+      position: relative;
+      background: #141418;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      overflow: hidden;
+      height: 360px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      transition: var(--transition);
+    }
+    .lookbook-frame-slot:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-3px);
+    }
+    .lookbook-frame-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+    }
+    .lookbook-frame-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 16px 14px 12px;
+      background: linear-gradient(to top, rgba(10, 10, 13, 0.92), transparent);
+      pointer-events: none;
+    }
+    .lookbook-frame-caption span {
+      display: block;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-gold-light);
+    }
+    .lookbook-frame-caption strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 0.92rem;
+      color: #fff;
+    }
+    .lookbook-slide-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    @media (max-width: 900px) {
+      .lookbook-slide-panel.active {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .lookbook-frame-slot {
+        height: 260px;
+      }
+    }
+    @media (max-width: 560px) {
+      .lookbook-dual-frames {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .lookbook-frame-slot {
+        height: 210px;
+      }
+      .lookbook-charcoal-stage {
+        padding: 18px 16px 22px;
+      }
+    }
+
     /* Grids & Cards */
     .portfolio-grid {
       display: grid;
@@ -2948,129 +3119,248 @@
       </div>
     </div>
 
-    <!-- Lookbooks Pane -->
+    <!-- Lookbooks Pane (Dark Charcoal Dual-Frame Slide Format) -->
     <div id="lookbooks-pane" class="discipline-pane">
       <div class="section-header reveal">
         <h2>Editorial Lookbooks & Publication Design</h2>
-        <p>High-concept digital & print editorial layouts combining macro photography, bespoke typography, and narrative copywriting.</p>
+        <p>Dark charcoal dual-frame lookbook slides pairing editorial display typography with paired archival photography plates.</p>
       </div>
-      <div class="showcase-grid">
-        <div class="showcase-card reveal">
-          <div>
-            <span class="showcase-tag">Travel Magazine Cover</span>
-            <h3>EXPLORE: The Beauty of Mountains</h3>
-            <img src="images/1_20261002_091657_0000.jpeg" alt="EXPLORE Travel Magazine Cover" class="expandable" loading="lazy" decoding="async">
-            <p>Signature cover concept for the EXPLORE publication series, featuring silhouette cinematography and high-contrast editorial typography.</p>
+
+      <div class="lookbook-charcoal-stage reveal" id="lookbook-charcoal-stage">
+        <div class="lookbook-slide-topbar">
+          <span class="lookbook-slide-counter" id="lookbook-slide-indicator">Slide 01 / 07 — Phoenix View Media</span>
+          <div class="lookbook-slide-pills" id="lookbook-slide-pills">
+            <button type="button" class="lookbook-dot-btn active" data-lookbook-slide="0">01</button>
+            <button type="button" class="lookbook-dot-btn" data-lookbook-slide="1">02</button>
+            <button type="button" class="lookbook-dot-btn" data-lookbook-slide="2">03</button>
+            <button type="button" class="lookbook-dot-btn" data-lookbook-slide="3">04</button>
+            <button type="button" class="lookbook-dot-btn" data-lookbook-slide="4">05</button>
+            <button type="button" class="lookbook-dot-btn" data-lookbook-slide="5">06</button>
+            <button type="button" class="lookbook-dot-btn" data-lookbook-slide="6">07</button>
           </div>
-          <div class="tech-stack-badges"><span class="tech-pill">Cover Art</span><span class="tech-pill">Typography</span></div>
         </div>
-        <div class="showcase-card reveal">
-          <div>
-            <span class="showcase-tag">Editorial Feature — Spread 03</span>
-            <h3>The Unseen World Beneath Our Feet</h3>
-            <img src="images/2_20261008_115127_0001.jpeg" alt="The Unseen World Beneath Our Feet" class="expandable" loading="lazy" decoding="async">
-            <p>Multi-column editorial spread exploring micro ecosystems, soil craftsmanship, and the hidden architectural marvels of the forest floor.</p>
+
+        <!-- Slide 01 -->
+        <div class="lookbook-slide-panel active" data-slide-index="0">
+          <div class="lookbook-typo-column">
+            <div class="lookbook-eyebrow">Plate 01–02 // Travel Magazine Cover & Spread 03</div>
+            <h3 class="lookbook-display-title">EXPLORE: Mountains</h3>
+            <div class="lookbook-sub-hierarchy">Phoenix View — The Unseen World Beneath Our Feet</div>
+            <p class="lookbook-slide-desc">Signature cover concept for the EXPLORE publication series paired with a multi-column editorial spread exploring micro ecosystems, soil craftsmanship, and forest floor architecture.</p>
+            <div class="tech-stack-badges">
+              <span class="tech-pill">Cover Art</span>
+              <span class="tech-pill">Macro Photography</span>
+              <span class="tech-pill">Editorial Copy</span>
+            </div>
           </div>
-          <div class="tech-stack-badges"><span class="tech-pill">Macro Photography</span><span class="tech-pill">Editorial Copy</span></div>
+          <div class="lookbook-dual-frames">
+            <div class="lookbook-frame-slot">
+              <img src="images/1_20261002_091657_0000.jpeg" alt="EXPLORE Travel Magazine Cover" class="expandable" loading="lazy" decoding="async">
+              <div class="lookbook-frame-caption">
+                <span>Frame A // Travel Magazine Cover</span>
+                <strong>EXPLORE: The Beauty of Mountains</strong>
+              </div>
+            </div>
+            <div class="lookbook-frame-slot">
+              <img src="images/2_20261008_115127_0001.jpeg" alt="The Unseen World Beneath Our Feet" class="expandable" loading="lazy" decoding="async">
+              <div class="lookbook-frame-caption">
+                <span>Frame B // Editorial Feature — Spread 03</span>
+                <strong>The Unseen World Beneath Our Feet</strong>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="showcase-card reveal">
-          <div>
-            <span class="showcase-tag">Nature Lookbook Series</span>
-            <h3>Crimson Tones: A Painted Garden Series</h3>
-            <img src="images/3_20261023_121001_0002.jpeg" alt="Crimson Tones Lookbook" class="expandable" loading="lazy" decoding="async">
-            <p>Agricultural heritage meets artistic vision. Macro perspective capturing the dew-kissed texture and scarlet tones of the Zambian countryside.</p>
+
+        <!-- Slide 02 -->
+        <div class="lookbook-slide-panel" data-slide-index="1">
+          <div class="lookbook-typo-column">
+            <div class="lookbook-eyebrow">Plate 03–04 // Nature Lookbook & Monochrome Story</div>
+            <h3 class="lookbook-display-title">Crimson & Monochrome</h3>
+            <div class="lookbook-sub-hierarchy">Phoenix View — Painted Garden & Minimalist Fashion</div>
+            <p class="lookbook-slide-desc">Agricultural heritage and scarlet countryside textures paired with high-contrast monochrome fashion styling and modern editorial layout composition.</p>
+            <div class="tech-stack-badges">
+              <span class="tech-pill">Canva Editorial</span>
+              <span class="tech-pill">Fashion Lookbook</span>
+              <span class="tech-pill">Monochrome</span>
+            </div>
           </div>
-          <div class="tech-stack-badges"><span class="tech-pill">Canva Editorial</span><span class="tech-pill">Visual Storytelling</span></div>
+          <div class="lookbook-dual-frames">
+            <div class="lookbook-frame-slot">
+              <img src="images/3_20261023_121001_0002.jpeg" alt="Crimson Tones Lookbook" class="expandable" loading="lazy" decoding="async">
+              <div class="lookbook-frame-caption">
+                <span>Frame A // Nature Lookbook Series</span>
+                <strong>Crimson Tones: A Painted Garden Series</strong>
+              </div>
+            </div>
+            <div class="lookbook-frame-slot">
+              <img src="images/Monochrome Minimalist Fashion Instagram Story_20260805_110509_0000.jpeg" alt="Monochrome Fashion Story" class="expandable" loading="lazy" decoding="async">
+              <div class="lookbook-frame-caption">
+                <span>Frame B // Monochrome Lookbook Story</span>
+                <strong>Monochrome Minimalist Fashion Lookbook</strong>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="showcase-card reveal">
-          <div>
-            <span class="showcase-tag">Monochrome Lookbook Story</span>
-            <h3>Monochrome Minimalist Fashion Lookbook</h3>
-            <img src="images/Monochrome Minimalist Fashion Instagram Story_20260805_110509_0000.jpeg" alt="Monochrome Fashion Story" class="expandable" loading="lazy" decoding="async">
-            <p>High-contrast monochrome aesthetic exploring fashion lookbooks, styling palettes, and modern layout composition.</p>
+
+        <!-- Slide 03 -->
+        <div class="lookbook-slide-panel" data-slide-index="2">
+          <div class="lookbook-typo-column">
+            <div class="lookbook-eyebrow">Plate 05–06 // Wildlife & Botanical Horizon</div>
+            <h3 class="lookbook-display-title">Hungry Lion</h3>
+            <div class="lookbook-sub-hierarchy">Phoenix View — Botanical Horizon Lookbook</div>
+            <p class="lookbook-slide-desc">Editorial visual study featuring Hungry Lion paired with the botanical horizon lookbook plate captured during field documentation.</p>
+            <div class="tech-stack-badges">
+              <span class="tech-pill">Lookbook</span>
+              <span class="tech-pill">Editorial</span>
+              <span class="tech-pill">Nature</span>
+            </div>
           </div>
-          <div class="tech-stack-badges"><span class="tech-pill">Fashion Lookbook</span><span class="tech-pill">Monochrome</span></div>
+          <div class="lookbook-dual-frames">
+            <div class="lookbook-frame-slot">
+              <img src="images/Hungrylion.jpeg" alt="Hungry Lion" class="expandable" loading="lazy" decoding="async">
+              <div class="lookbook-frame-caption">
+                <span>Frame A // Editorial Lookbook Plate</span>
+                <strong>Hungry Lion</strong>
+              </div>
+            </div>
+            <div class="lookbook-frame-slot">
+              <img src="images/IMG_20260407_132916_921.jpeg" alt="Botanical Horizon Lookbook" class="expandable" loading="lazy" decoding="async">
+              <div class="lookbook-frame-caption">
+                <span>Frame B // Editorial Lookbook Plate</span>
+                <strong>Botanical Horizon Lookbook</strong>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="showcase-card reveal">
-          <div>
-            <span class="showcase-tag">Editorial Lookbook Plate</span>
-            <h3>Hungry Lion</h3>
-            <img src="images/Hungrylion.jpeg" alt="Hungry Lion" class="expandable" loading="lazy" decoding="async">
-            <p>Editorial visual study featuring Hungry Lion from the latest archival upload.</p>
+
+        <!-- Slide 04 -->
+        <div class="lookbook-slide-panel" data-slide-index="3">
+          <div class="lookbook-typo-column">
+            <div class="lookbook-eyebrow">Plate 07–08 // Architectural Span & Magazine Spread</div>
+            <h3 class="lookbook-display-title">Knife Bridge</h3>
+            <div class="lookbook-sub-hierarchy">Phoenix View — Magazine Nature</div>
+            <p class="lookbook-slide-desc">Architectural and scenic lookbook frame capturing Knife Bridge paired with an editorial nature spread plate designed for visual storytelling and print layouts.</p>
+            <div class="tech-stack-badges">
+              <span class="tech-pill">Lookbook</span>
+              <span class="tech-pill">Travel</span>
+              <span class="tech-pill">Magazine</span>
+            </div>
           </div>
-          <div class="tech-stack-badges"><span class="tech-pill">Lookbook</span><span class="tech-pill">Editorial</span></div>
+          <div class="lookbook-dual-frames">
+            <div class="lookbook-frame-slot">
+              <img src="images/Knifebridge.jpeg" alt="Knife Bridge" class="expandable" loading="lazy" decoding="async">
+              <div class="lookbook-frame-caption">
+                <span>Frame A // Editorial Lookbook Plate</span>
+                <strong>Knife Bridge</strong>
+              </div>
+            </div>
+            <div class="lookbook-frame-slot">
+              <img src="images/Magazinenature.jpeg" alt="Magazine Nature" class="expandable" loading="lazy" decoding="async">
+              <div class="lookbook-frame-caption">
+                <span>Frame B // Editorial Lookbook Plate</span>
+                <strong>Magazine Nature</strong>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="showcase-card reveal">
-          <div>
-            <span class="showcase-tag">Editorial Lookbook Plate</span>
-            <h3>Botanical Horizon Lookbook</h3>
-            <img src="images/IMG_20260407_132916_921.jpeg" alt="Botanical Horizon Lookbook" class="expandable" loading="lazy" decoding="async">
-            <p>Lookbook edition of the botanical horizon study captured in field documentation.</p>
+
+        <!-- Slide 05 -->
+        <div class="lookbook-slide-panel" data-slide-index="4">
+          <div class="lookbook-typo-column">
+            <div class="lookbook-eyebrow">Plate 09–10 // Macro Texture & Atmospheric Field</div>
+            <h3 class="lookbook-display-title">Millipede Study</h3>
+            <div class="lookbook-sub-hierarchy">Phoenix View — Nature Bri</div>
+            <p class="lookbook-slide-desc">Close-up macro lookbook plate highlighting intricate natural textures paired with an atmospheric natural plate from the recent archive upload.</p>
+            <div class="tech-stack-badges">
+              <span class="tech-pill">Lookbook</span>
+              <span class="tech-pill">Macro</span>
+              <span class="tech-pill">Nature</span>
+            </div>
           </div>
-          <div class="tech-stack-badges"><span class="tech-pill">Lookbook</span><span class="tech-pill">Nature</span></div>
+          <div class="lookbook-dual-frames">
+            <div class="lookbook-frame-slot">
+              <img src="images/Miliped.jpeg" alt="Millipede Study" class="expandable" loading="lazy" decoding="async">
+              <div class="lookbook-frame-caption">
+                <span>Frame A // Editorial Lookbook Plate</span>
+                <strong>Millipede Study</strong>
+              </div>
+            </div>
+            <div class="lookbook-frame-slot">
+              <img src="images/Naturebri.jpeg" alt="Nature Bri" class="expandable" loading="lazy" decoding="async">
+              <div class="lookbook-frame-caption">
+                <span>Frame B // Editorial Lookbook Plate</span>
+                <strong>Nature Bri</strong>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="showcase-card reveal">
-          <div>
-            <span class="showcase-tag">Editorial Lookbook Plate</span>
-            <h3>Knife Bridge</h3>
-            <img src="images/Knifebridge.jpeg" alt="Knife Bridge" class="expandable" loading="lazy" decoding="async">
-            <p>Architectural and scenic lookbook frame capturing Knife Bridge.</p>
+
+        <!-- Slide 06 -->
+        <div class="lookbook-slide-panel" data-slide-index="5">
+          <div class="lookbook-typo-column">
+            <div class="lookbook-eyebrow">Plate 11–12 // Spatial Documentary & Road Journey</div>
+            <h3 class="lookbook-display-title">Store Report</h3>
+            <div class="lookbook-sub-hierarchy">Phoenix View — Traveler</div>
+            <p class="lookbook-slide-desc">Documentary commercial and spatial lookbook plate paired with a journey and movement frame capturing travel along the road.</p>
+            <div class="tech-stack-badges">
+              <span class="tech-pill">Lookbook</span>
+              <span class="tech-pill">Documentary</span>
+              <span class="tech-pill">Travel</span>
+            </div>
           </div>
-          <div class="tech-stack-badges"><span class="tech-pill">Lookbook</span><span class="tech-pill">Travel</span></div>
+          <div class="lookbook-dual-frames">
+            <div class="lookbook-frame-slot">
+              <img src="images/Storeport.jpeg" alt="Store Report" class="expandable" loading="lazy" decoding="async">
+              <div class="lookbook-frame-caption">
+                <span>Frame A // Editorial Lookbook Plate</span>
+                <strong>Store Report</strong>
+              </div>
+            </div>
+            <div class="lookbook-frame-slot">
+              <img src="images/Traveler.jpeg" alt="Traveler" class="expandable" loading="lazy" decoding="async">
+              <div class="lookbook-frame-caption">
+                <span>Frame B // Editorial Lookbook Plate</span>
+                <strong>Traveler</strong>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="showcase-card reveal">
-          <div>
-            <span class="showcase-tag">Editorial Lookbook Plate</span>
-            <h3>Magazine Nature</h3>
-            <img src="images/Magazinenature.jpeg" alt="Magazine Nature" class="expandable" loading="lazy" decoding="async">
-            <p>Editorial nature spread plate designed for visual storytelling and print layouts.</p>
+
+        <!-- Slide 07 -->
+        <div class="lookbook-slide-panel" data-slide-index="6">
+          <div class="lookbook-typo-column">
+            <div class="lookbook-eyebrow">Plate 13 & Archive Anchor // Voyage & Cover</div>
+            <h3 class="lookbook-display-title">Voyage</h3>
+            <div class="lookbook-sub-hierarchy">Phoenix View — EXPLORE: The Beauty of Mountains</div>
+            <p class="lookbook-slide-desc">Voyage series lookbook plate evoking movement, distance, and discovery, paired alongside the signature EXPLORE mountain cover study.</p>
+            <div class="tech-stack-badges">
+              <span class="tech-pill">Lookbook</span>
+              <span class="tech-pill">Voyage</span>
+              <span class="tech-pill">Cover Art</span>
+            </div>
           </div>
-          <div class="tech-stack-badges"><span class="tech-pill">Lookbook</span><span class="tech-pill">Magazine</span></div>
+          <div class="lookbook-dual-frames">
+            <div class="lookbook-frame-slot">
+              <img src="images/Voyage.jpeg" alt="Voyage" class="expandable" loading="lazy" decoding="async">
+              <div class="lookbook-frame-caption">
+                <span>Frame A // Editorial Lookbook Plate</span>
+                <strong>Voyage</strong>
+              </div>
+            </div>
+            <div class="lookbook-frame-slot">
+              <img src="images/1_20261002_091657_0000.jpeg" alt="EXPLORE Travel Magazine Cover" class="expandable" loading="lazy" decoding="async">
+              <div class="lookbook-frame-caption">
+                <span>Frame B // Travel Magazine Cover</span>
+                <strong>EXPLORE: The Beauty of Mountains</strong>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="showcase-card reveal">
-          <div>
-            <span class="showcase-tag">Editorial Lookbook Plate</span>
-            <h3>Millipede Study</h3>
-            <img src="images/Miliped.jpeg" alt="Millipede Study" class="expandable" loading="lazy" decoding="async">
-            <p>Close-up macro lookbook plate highlighting intricate natural textures.</p>
-          </div>
-          <div class="tech-stack-badges"><span class="tech-pill">Lookbook</span><span class="tech-pill">Macro</span></div>
-        </div>
-        <div class="showcase-card reveal">
-          <div>
-            <span class="showcase-tag">Editorial Lookbook Plate</span>
-            <h3>Nature Bri</h3>
-            <img src="images/Naturebri.jpeg" alt="Nature Bri" class="expandable" loading="lazy" decoding="async">
-            <p>Atmospheric natural lookbook plate from the recent archive upload.</p>
-          </div>
-          <div class="tech-stack-badges"><span class="tech-pill">Lookbook</span><span class="tech-pill">Nature</span></div>
-        </div>
-        <div class="showcase-card reveal">
-          <div>
-            <span class="showcase-tag">Editorial Lookbook Plate</span>
-            <h3>Store Report</h3>
-            <img src="images/Storeport.jpeg" alt="Store Report" class="expandable" loading="lazy" decoding="async">
-            <p>Documentary commercial and spatial lookbook plate.</p>
-          </div>
-          <div class="tech-stack-badges"><span class="tech-pill">Lookbook</span><span class="tech-pill">Documentary</span></div>
-        </div>
-        <div class="showcase-card reveal">
-          <div>
-            <span class="showcase-tag">Editorial Lookbook Plate</span>
-            <h3>Traveler</h3>
-            <img src="images/Traveler.jpeg" alt="Traveler" class="expandable" loading="lazy" decoding="async">
-            <p>Journey and movement lookbook plate capturing travel on the road.</p>
-          </div>
-          <div class="tech-stack-badges"><span class="tech-pill">Lookbook</span><span class="tech-pill">Travel</span></div>
-        </div>
-        <div class="showcase-card reveal">
-          <div>
-            <span class="showcase-tag">Editorial Lookbook Plate</span>
-            <h3>Voyage</h3>
-            <img src="images/Voyage.jpeg" alt="Voyage" class="expandable" loading="lazy" decoding="async">
-            <p>Voyage series lookbook plate evoking movement, distance, and discovery.</p>
-          </div>
-          <div class="tech-stack-badges"><span class="tech-pill">Lookbook</span><span class="tech-pill">Voyage</span></div>
+
+        <div class="lookbook-slide-controls">
+          <button type="button" class="page-btn" id="lookbook-prev-slide">← Previous Slide</button>
+          <span style="font-size:0.76rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;">Click any frame to inspect in Lightbox</span>
+          <button type="button" class="page-btn" id="lookbook-next-slide">Next Slide →</button>
         </div>
       </div>
     </div>
@@ -4021,6 +4311,34 @@
       window.openDisciplineTab('lab-pane', true);
     });
 
+    // 4B. Editorial Lookbook Dual-Frame Slide Controls
+    (function initLookbookSlides() {
+      const panels = Array.from(document.querySelectorAll('.lookbook-slide-panel'));
+      const dots = Array.from(document.querySelectorAll('.lookbook-dot-btn'));
+      const indicator = document.getElementById('lookbook-slide-indicator');
+      const prevBtn = document.getElementById('lookbook-prev-slide');
+      const nextBtn = document.getElementById('lookbook-next-slide');
+      if (!panels.length) return;
+
+      let activeIdx = 0;
+      const total = panels.length;
+
+      function showSlide(index) {
+        activeIdx = ((index % total) + total) % total;
+        panels.forEach((p, idx) => p.classList.toggle('active', idx === activeIdx));
+        dots.forEach((d, idx) => d.classList.toggle('active', idx === activeIdx));
+        if (indicator) {
+          indicator.textContent = `Slide ${String(activeIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')} — Phoenix View Media`;
+        }
+      }
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => showSlide(Number(dot.dataset.lookbookSlide || 0)));
+      });
+      prevBtn?.addEventListener('click', () => showSlide(activeIdx - 1));
+      nextBtn?.addEventListener('click', () => showSlide(activeIdx + 1));
+    })();
+
     // 5. Hero Slider
     const slides = document.querySelectorAll('.hero-slider .slide');
     if (slides.length > 1 && !prefersReducedMotion) {
@@ -4650,74 +4968,78 @@
 <meta charset="UTF-8">
 <title>Rate Card & Media Kit — Phoenix View Media (2026)</title>
 <style>
-  body { font-family: Georgia, serif; color: #141418; max-width: 820px; margin: 40px auto; padding: 0 24px; line-height: 1.7; }
-  h1, h2 { font-family: sans-serif; color: #141418; }
-  h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 0.1em; color: #9e7427; border-bottom: 1px solid #ddd; padding-bottom: 6px; margin-top: 28px; }
-  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-family: sans-serif; font-size: 14px; }
-  th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; }
-  th { background: #f8f7f3; }
+  body { font-family: Georgia, serif; color: #141418; max-width: 840px; margin: 40px auto; padding: 24px; line-height: 1.7; }
+  h1, h2 { color: #7c5818; margin-bottom: 8px; }
+  .box { border: 1px solid #d5c5a3; padding: 18px; border-radius: 8px; margin-bottom: 18px; background: #faf8f3; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 0.92rem; }
+  th, td { border: 1px solid #d5c5a3; padding: 10px 12px; text-align: left; }
+  th { background: #f2ead9; color: #5f420f; }
 </style>
 </head>
 <body>
-  <h1>Phoenix View Media — Rate Card &amp; Media Kit (2026)</h1>
-  <p><strong>Principal:</strong> Ben Wesley Mwanza (Visual Archivist &amp; Developer • @phoenix_view_bwm)<br>
-  <strong>Location:</strong> Lusaka, Zambia • <strong>Contact:</strong> benmwanza15@gmail.com | +260 76 3533205</p>
-  <h2>Media Overview &amp; Credentials</h2>
-  <p>${shortBio}</p>
-  <h2>Indicative Rate Card &amp; Tiers</h2>
-  <table>
-    <thead><tr><th>Service / Package</th><th>Indicative Rate (USD)</th><th>Core Scope &amp; Terms</th></tr></thead>
-    <tbody>
-      <tr><td>Photography &amp; Lookbook Suite</td><td>$150 – $650</td><td>Low Tier ($150–$275) vs. High Tier ($450–$650); organic/editorial base vs. paid commercial/travel upgrades</td></tr>
-      <tr><td>Documentary &amp; Expedition Reel</td><td>$450 – $1,500+</td><td>Field documentation, narrative script, vertical reels &amp; stills; travel &amp; commercial rights scoped separately</td></tr>
-      <tr><td>Web Architecture &amp; Interactive Hub</td><td>$400 – $1,200+</td><td>Responsive front-end apps, Three.js/Apps Script hooks, 1–2 revision rounds per tier; 50% deposit / 50% delivery</td></tr>
-    </tbody>
-  </table>
+  <h1>Phoenix View Media — Commercial Rate Card & Media Kit (2026)</h1>
+  <p><strong>Principal:</strong> Ben Wesley Mwanza (Visual Archivist &amp; Developer) &bull; <strong>Handle:</strong> @phoenix_view_bwm &bull; <strong>Location:</strong> Lusaka, Zambia</p>
+  <p><strong>Credentials:</strong> 2026 Creative Media Awards (CMA Zambia) — Shortlisted Nominee, Best Documentary Photography</p>
+  <div class="box"><h2>Press Bio</h2><p>${shortBio}</p></div>
+  <div class="box">
+    <h2>Indicative Rate Card &amp; Tier Comparison (USD)</h2>
+    <table>
+      <tr><th>Track</th><th>Low Tier</th><th>High Tier</th></tr>
+      <tr><td>Photography &amp; Lookbook Suite ($150 – $650 USD)</td><td>$150 – $275 (10–15 curated edited stills, organic/web use)</td><td>$450 – $650 (30–45+ stills + lookbook layout, extended campaign rights)</td></tr>
+      <tr><td>Documentary &amp; Expedition Reel ($450 – $1,500+ USD)</td><td>$450 – $750 (1–2 vertical/social reels + 15 stills)</td><td>$1,000 – $1,500+ (Multi-scene documentary featurette/pitch + script &amp; stills)</td></tr>
+      <tr><td>Web Architecture &amp; Interactive Hub ($400 – $1,200+ USD)</td><td>$400 – $650 (Responsive vanilla site + form hook, 1–2 revisions)</td><td>$800 – $1,200+ (Interactive hub/web book, 3D WebGL accents, Apps Script/Sheet workflow)</td></tr>
+    </table>
+    <p><strong>Terms &amp; Watch-Outs:</strong> Base tiers cover editorial/organic social usage unless paid ad/commercial licensing is scoped. Remote/bush travel, cross-border logistics, and international wire/transfer fees are billed separately. Standard payment terms are <strong>50% deposit</strong> to lock dates/build start and <strong>50% on delivery</strong>.</p>
+  </div>
+  <p><strong>Direct Contact:</strong> benmwanza15@gmail.com &bull; WhatsApp: +260 76 3533205 &bull; https://wesleymwanza15-sketch.github.io/</p>
 </body>
 </html>`;
-      triggerHtmlDownload('Phoenix_View_Media_Rate_Card_Media_Kit_2026.html', rateKitHtml, '✓ Rate Card & Media Kit Downloaded');
+      triggerHtmlDownload('Phoenix-View-Media-Rate-Card-and-Media-Kit-2026.html', rateKitHtml, '✓ Rate Card & Media Kit Downloaded');
     });
 
     document.getElementById('copy-mou-btn')?.addEventListener('click', () => {
-      const clauses = Array.from(document.querySelectorAll('#mou-clauses-text .mou-clause'))
-        .map(c => `${c.querySelector('h4')?.textContent}\n${c.querySelector('p')?.textContent}`)
-        .join('\n\n');
-      navigator.clipboard?.writeText(`PHOENIX VIEW MEDIA — FIELD SPONSORSHIP MOU SUMMARY\n\n${clauses}`).then(() => {
-        showCustomToast('✓ Field Sponsorship MOU Copied');
-      });
+      const mouText = [
+        'FIELD SPONSORSHIP MOU SUMMARY — PHOENIX VIEW MEDIA',
+        'Principal: Ben Wesley Mwanza (Visual Archivist & Developer, Lusaka, Zambia)',
+        '1. Purpose & Field Scope: Sponsor supports a defined field assignment, expedition, or documentary series in exchange for curated visual documentation.',
+        '2. Sponsor Support & Logistics: Includes agreed hosted stay, meals, park/site access, transit/fuel, equipment loans, or funding, with field/cross-border costs and revision caps (1-2 rounds on web builds) defined upfront.',
+        '3. Deliverables & Timeline: Edited high-resolution archival stills and/or short-form reels delivered within an agreed post-production window.',
+        '4. Usage Rights & Attribution: Sponsored/base deliverables carry non-exclusive digital, editorial & organic social rights with credit to Ben Wesley Mwanza / Phoenix View Media; paid commercial/ad buyouts are scoped separately.',
+        '5. Editorial Independence & Safety: Phoenix View Media retains creative authorship and documentary integrity alongside safe field/permit coordination.',
+        '6. Settlement & Contact: 50% deposit to lock dates/build start, 50% on delivery; sender covers international transfer fees. Contact: benmwanza15@gmail.com | +260 76 3533205.'
+      ].join('\n');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(mouText).then(() => showCustomToast('✓ MOU Terms Copied to Clipboard'));
+      }
     });
 
     document.getElementById('download-mou-btn')?.addEventListener('click', () => {
-      const clausesHtml = document.getElementById('mou-clauses-text')?.innerHTML || '';
       const mouHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>Field Sponsorship MOU — Phoenix View Media</title>
 <style>
-  body { font-family: Georgia, serif; color: #141418; max-width: 820px; margin: 40px auto; padding: 0 24px; line-height: 1.7; }
-  h1, h4 { font-family: sans-serif; color: #141418; }
-  h4 { color: #9e7427; margin-bottom: 4px; }
-  .mou-clause { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #eee; }
-  .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; font-family: sans-serif; font-size: 13px; }
-  .sig-line { border-top: 1px solid #333; padding-top: 8px; }
+  body { font-family: Georgia, serif; color: #141418; max-width: 820px; margin: 40px auto; padding: 24px; line-height: 1.75; }
+  h1, h2 { color: #7c5818; }
+  .clause { border-left: 3px solid #c5a059; padding: 10px 16px; margin-bottom: 14px; background: #faf8f3; }
 </style>
 </head>
 <body>
-  <h1>Field Sponsorship Memorandum of Understanding (MOU)</h1>
-  <p><strong>Creator / Media Partner:</strong> Ben Wesley Mwanza, Phoenix View Media (Lusaka, Zambia)<br>
-  <strong>Contact:</strong> benmwanza15@gmail.com | +260 76 3533205</p>
-  <div>${clausesHtml}</div>
-  <div class="sig-grid">
-    <div class="sig-line"><strong>For Phoenix View Media:</strong><br>Ben Wesley Mwanza — Visual Archivist &amp; Developer</div>
-    <div class="sig-line"><strong>For Sponsor / Partner Organization:</strong><br>Name, Title &amp; Date</div>
-  </div>
+  <h1>Memorandum of Understanding (Field Sponsorship)</h1>
+  <p><strong>Between:</strong> Phoenix View Media (Principal: Ben Wesley Mwanza, Lusaka, Zambia) <strong>and</strong> Partnering Sponsor: ______________________</p>
+  <div class="clause"><h2>1. Purpose &amp; Field Scope</h2><p>The Sponsor supports a defined field assignment, expedition, or documentary series in exchange for curated visual documentation produced by Phoenix View Media.</p></div>
+  <div class="clause"><h2>2. Sponsor Support &amp; Logistics</h2><p>Support may include hosted accommodation, meals, park/site access, transport/fuel, equipment loans, or direct production funding agreed prior to departure, with field/cross-border expenses and revision caps (1–2 rounds on web builds) clearly scoped.</p></div>
+  <div class="clause"><h2>3. Deliverables &amp; Timeline</h2><p>Phoenix View Media delivers edited high-resolution archival stills and/or short-form reels within an agreed post-production window following safe return from the field.</p></div>
+  <div class="clause"><h2>4. Usage Rights &amp; Attribution</h2><p>Sponsored/base deliverables include non-exclusive digital, editorial, and organic social media rights with credit to Ben Wesley Mwanza / Phoenix View Media; paid ads, packaging, commercial campaigns, or exclusive buyouts are scoped separately.</p></div>
+  <div class="clause"><h2>5. Editorial Independence &amp; Safety</h2><p>Phoenix View Media retains creative authorship and authentic documentary integrity while coordinating safe field schedules, permits, and weather/transit contingencies.</p></div>
+  <div class="clause"><h2>6. Settlement, Execution &amp; Contact</h2><p>Standard commissions use a 50% deposit to lock dates/build start and 50% on delivery, with international transfer/wire fees covered by the sender. Contact: benmwanza15@gmail.com &bull; +260 76 3533205.</p></div>
 </body>
 </html>`;
-      triggerHtmlDownload('Phoenix_View_Media_Field_Sponsorship_MOU.html', mouHtml, '✓ Field Sponsorship MOU Downloaded');
+      triggerHtmlDownload('Phoenix-View-Media-Field-Sponsorship-MOU.html', mouHtml, '✓ Field Sponsorship MOU Downloaded');
     });
 
-    // 9. Lightbox & Direct Link to Print Estimator
+    // 9. Lightbox
     const modal = document.getElementById('image-modal');
     const modalImg = document.getElementById('modal-img');
     const modalCaption = document.getElementById('modal-caption');
@@ -4752,206 +5074,188 @@
     });
 
     closeBtn?.addEventListener('click', () => modal.style.display = 'none');
-    modal?.addEventListener('click', (e) => { if (e.target === modal || e.target === closeBtn) modal.style.display = 'none'; });
+    modal?.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
 
-    // 10. Document Reader Modal & Journal Entries
+    // 10. Document Reader Modal
     const readerModal = document.getElementById('reader-modal');
     const readerBody = document.getElementById('reader-body');
-    const readerCloseBtn = document.querySelector('.reader-close');
+    const readerClose = document.querySelector('.reader-close');
 
-    const documentTexts = {
-      "game-of-couples": `
+    const docs = {
+      'game-of-couples': `
         <h2>Game of Couples</h2>
-        <div class="subtitle">Feature Film Screenplay Synopsis</div>
-        <p><strong>Logline:</strong> Four couples embark on an elite wilderness hiking expedition across rugged remote terrain, only to discover that deep-seated secrets, unresolved tensions, and psychological survival dynamics will test their bonds far beyond the trail.</p>
-        <p><strong>Narrative Arc:</strong> The narrative builds as an atmospheric slow-burn thriller. Initially framed as a restorative weekend retreat, shifting environmental obstacles and psychological confrontations strip away polite façades.</p>
+        <div class="subtitle">Dramatic Thriller Screenplay</div>
+        <p>Four couples embark on a secluded wilderness hiking expedition designed to celebrate milestones and reconnect. As the trail winds deeper into untamed terrain, hidden resentments, unspoken secrets, and shifting loyalties begin to surface.</p>
+        <p>When isolation strips away social polish, every bond is tested—blending psychological suspense, romantic tension, and survival drama.</p>
       `,
-      "frontline-keepers": `
+      'frontline-keepers': `
         <h2>The Frontline Keepers: Zambia’s Wildlife War</h2>
-        <div class="subtitle">International Documentary Series Bible & Pitch Deck</div>
-        <p><strong>Overview:</strong> A premium natural history and human-interest documentary series following the dedicated rangers, conservationists, and local communities on the frontline of wildlife preservation in Zambia.</p>
-        <p><strong>Core Focus:</strong> Beyond traditional wildlife documentary formats, <em>The Frontline Keepers</em> zeroes in on the human element—the daily sacrifices, tactical tracking units, and community-led conservation value exchanges that safeguard regional heritage.</p>
+        <div class="subtitle">Documentary Series Pitch Deck</div>
+        <p>An intimate, unvarnished look into the daily realities of conservation rangers and ecological defenders protecting Zambia's wildlife corridors and natural heritage.</p>
+        <p>Combining observational field cinematography with human portraits, the series explores resilience, community stewardship, and the quiet sacrifices behind wilderness preservation.</p>
       `,
-      "victoria-falls-script": `
+      'victoria-falls-script': `
         <h2>Thunder on the Edge</h2>
-        <div class="subtitle">Victoria Falls Feature Film Screenplay Concept & Bible</div>
-        <p><strong>Logline:</strong> When a high-stakes archival recovery mission intersects with a historic heritage heist at the roaring gorges of Victoria Falls, an independent archivist and a local ranger race through mist, rainforest trails, and border currents to protect a priceless historical artifact.</p>
-        <p><strong>Act I — The Descent into the Smoke:</strong> Sweeping aerial cinematography over the Batoka Gorge during peak rainy season. The sheer volume of water generates the iconic cloud known locally as <em>Mosi-oa-Tunya</em> (The Smoke That Thunders).</p>
+        <div class="subtitle">Feature Film Screenplay • Victoria Falls</div>
+        <p>Set against the thunderous mist and dramatic gorges of Mosi-oa-Tunya (Victoria Falls), an archival recovery mission collides with a high-stakes cultural heritage heist.</p>
+        <p>Racing across suspension bridges, riverbanks, and rain-slicked trails, the protagonists must protect an irreplaceable record before it vanishes into the spray.</p>
       `,
-      "book-conversation": `
-        <h2>Paths: One’s Conversation With Life (Second Edition)</h2>
-        <div class="subtitle">Interactive Web Book — Preface & Excerpt</div>
-        <p><strong>Author's Note:</strong> This book was created as an interactive digital web experience hosted on GitHub Pages. In alignment with my core creative philosophy, <em>Paths: One’s Conversation With Life</em> is distributed completely free of charge to any reader seeking reflection, poetry, and philosophical dialogue.</p>
-        <p><strong>Excerpt:</strong> "We spend our lives chasing echoes of tomorrow while forgetting that today is the only room where breath exists. To converse with life is to listen before speaking, to observe the quiet shifting of light across an old wall, and to recognize that the self is an unfolding archive rather than a fixed monument."</p>
-        <p style="text-align: center; margin-top: 24px;">
-          <a href="https://wesleymwanza15-sketch.github.io/paths-second-edition/" target="_blank" rel="noopener" class="print-inquiry-btn" style="display: inline-flex; text-decoration: none;">
-            <i class="fas fa-external-link-alt"></i> Launch 2nd Edition Interactive Book Online
-          </a>
-        </p>
-      `,
-      "journal-chipata": `
-        <h2>Rainy-Season Canopies & Macro Perspectives</h2>
-        <div class="subtitle">Field Journal // Chipata Forest Expedition // April 2026</div>
-        <p>There is a profound stillness in Chipata Forest right after a heavy rainy-season downpour. The air smells of damp earth and crushed foliage, and every leaf becomes a lens reflecting the overcast sky.</p>
-        <p>Working with macro perspectives here requires patience. You have to slow your breathing, lock your focus, and wait for the wind to settle so the dewdrop on a fern frond remains completely sharp. In these moments, the forest doesn't feel like a backdrop—it feels like an ancient, breathing archive.</p>
-      `,
-      "journal-victoria": `
-        <h2>Thunder on the Edge: Capturing the Mist</h2>
-        <div class="subtitle">Field Journal // Victoria Falls & Knife Edge Bridge // March 2026</div>
-        <p>The roar of Mosi-oa-Tunya vibrates through the soles of your feet before you even catch your first glimpse of the gorge. Standing on the Knife Edge Bridge, the mist is relentless—it drenches your gear within seconds and creates an ethereal, glowing twilight even at midday.</p>
-        <p>Photographing couples and landscapes here is about embracing the unpredictability. The water vapor catches the sun rays at impossible angles, turning ordinary light into painted streaks of gold and silver across the basalt cliffs.</p>
-      `,
-      "journal-highway": `
-        <h2>The Passing Photographer: Highways & Solitude</h2>
-        <div class="subtitle">Field Journal // Lusaka Transit Corridor // February 2026</div>
-        <p>People often ask me why I carry my camera along ordinary transit routes and highways. They look at the tarmac and see only distance between cities.</p>
-        <p>I see motion. I see the way the asphalt cuts through rolling hills like a black ribbon, framing travelers walking toward the horizon. To be 'the passing photographer' is to accept that we are all temporary inhabitants of the road—capturing fragments of life before the bend takes them out of sight.</p>
-      `,
-      "paul-awakening": `
+      'paul-awakening': `
         <h2>Paul: The Awakening — Power and Universe Link</h2>
-        <div class="subtitle">Science Fiction Superhero Action Adventure Cosmic Fantasy // Working Draft (Scenes 1–29)</div>
-        <p><strong>Tagline:</strong> "He was born human. Destiny made him the link. The universe made him its last hope."</p>
-        <p><strong>Premise:</strong> Around ten years old, kind-hearted Paul experiences a cosmic tear above his street and receives a golden mark of the Universal Link from a wounded celestial messenger. Guided by Elian and the Seven Universal Principles—Awareness, Control, Knowledge, Balance, Wisdom, Connection, and Sacrifice—Paul must grow through courage and training as Krazon hunts him for the World Eater, Vorak.</p>
-        <p><strong>Current Draft Status:</strong> Working screenplay draft compiled through Scene 29 (End of Chapter 5), written by Ben Wesley Mwanza.</p>
+        <div class="subtitle">Sci-Fi Cosmic Fantasy Feature Concept</div>
+        <p>Ten-year-old Paul discovers he is the living conduit of an ancient cosmic link connecting Earth to distant star realms as the encroaching force of Vorak threatens balance across worlds.</p>
+        <p>Blending wonder, coming-of-age courage, and sweeping cosmic stakes, the story asks what happens when ordinary childhood curiosity awakens an extraordinary universal bond.</p>
       `,
-      "lifes-beautiful-gift": `
+      'lifes-beautiful-gift': `
         <h2>Life's a Beautiful Gift</h2>
-        <div class="subtitle">Original Zambian Feature Film // Working Screenplay &amp; Story Development Dossier</div>
-        <p><strong>Premise:</strong> Set in contemporary Zambia—primarily Lusaka with a rural journey—28-year-old Nathaniel "Nate" Banda watches ambitions, a close friendship with Patrick Chanda, and his relationship with nurse Natasha Phiri strain under pressure and loss.</p>
-        <p><strong>Arc &amp; Twist:</strong> Through grief, a journey away from home where he meets Brian, and a buried family revelation concerning Mama Ruth Banda and Esther Mulenga, Nate confronts survival, faith, and the cost of truth.</p>
+        <div class="subtitle">Zambian Feature Drama</div>
+        <p>Following Nathaniel Banda through the shifting rhythms of Lusaka, personal heartbreak, and a long-buried family truth, the narrative traces how grief and honesty reshape what it means to truly live.</p>
+        <p>Grounded in everyday urban texture and emotional depth, it explores forgiveness, memory, and the quiet gifts found after loss.</p>
       `,
-      "midnight-reflecting-pool": `
+      'midnight-reflecting-pool': `
         <h2>Midnight at the Reflecting Pool</h2>
-        <div class="subtitle">Original Romantic Drama Screenplay // Full Blueprint</div>
-        <p><strong>Premise:</strong> Following an evening art exhibition opening, Julian and Maya cross paths beside a quiet reflecting pool in a formal garden. Over several hours from late night into dawn, an unguarded conversation shifts from abstract art to unspoken memories, vulnerability, and quiet connection.</p>
-        <p><strong>Tone &amp; Structure:</strong> Intimate, dialogue-driven romantic drama structured around three nocturnal movements—<em>Arrival &amp; Surface</em>, <em>The Confession</em>, and <em>First Light</em>.</p>
+        <div class="subtitle">Romantic Drama Blueprint</div>
+        <p>After an evening art exhibition, Julian and Maya linger beside a quiet reflecting pool as the city exhales into night. What begins as passing conversation becomes an unguarded reckoning with timing, ambition, and unspoken feelings.</p>
+        <p>Told across a single transformative night, the script focuses on dialogue, stillness, and the fragile honesty of two people meeting at a crossroads.</p>
       `,
-      "three-days-to-forever": `
+      'three-days-to-forever': `
         <h2>Three Days to Forever</h2>
-        <div class="subtitle">Original Road Romance Screenplay // Full Blueprint</div>
-        <p><strong>Premise:</strong> Amara and Kai—a meticulous planner and a spontaneous creative—share a three-day overland road trip from Lusaka to Livingstone to attend a friend's wedding. Detours, shared playlists, and unvarnished conversations turn a practical trip into a reckoning with what each of them truly wants.</p>
-        <p><strong>Tone &amp; Structure:</strong> Warm, grounded road romance structured across Day 1 (Departure &amp; Friction), Day 2 (The Detour &amp; Vulnerability), and Day 3 (Arrival &amp; Choice).</p>
+        <div class="subtitle">Road Romance Screenplay</div>
+        <p>Amara and Kai set out on a three-day overland journey from Lusaka to Livingstone ahead of a wedding, carrying unresolved history and shifting expectations down the open highway.</p>
+        <p>Across changing landscapes, roadside stops, and mile after mile of asphalt, distance forces both travelers to decide what stays in the past and what moves forward.</p>
+      `,
+      'book-conversation': `
+        <h2>One’s Conversation With Life (1st & 2nd Editions)</h2>
+        <div class="subtitle">Interactive Literary Works • 100% Free to Read</div>
+        <p>Written and coded as open interactive digital books, <em>One’s Conversation With Life</em> and its evolved second edition, <em>Paths: One’s Conversation With Life</em>, invite readers into reflective prose and poetry on personal growth, solitude, and identity.</p>
+        <p>Both editions are published freely so anyone with a browser can read at their own pace without paywalls.</p>
+      `,
+      'journal-chipata': `
+        <h2>Rainy-Season Canopies & Macro Perspectives</h2>
+        <div class="subtitle">Field Note • Chipata Forest</div>
+        <p>During the rainy season in Eastern Province, Chipata Forest slows down to the cadence of falling water and rising mist. Light filters through dense green leaves onto damp bark, moss, and tiny botanical details most travelers walk right past.</p>
+        <p>Getting low to the forest floor turns ordinary rain-soaked ground into an intricate study of texture, patience, and quiet renewal.</p>
+      `,
+      'journal-victoria': `
+        <h2>Thunder on the Edge: Capturing the Mist</h2>
+        <div class="subtitle">Field Note • Victoria Falls</div>
+        <p>At the Knife Edge Bridge, the sound of Mosi-oa-Tunya is physical before it is visual. Fine spray coats the lens within seconds, demanding quick framing and deliberate timing as breaks of warm light cut through the mist.</p>
+        <p>Every frame is a brief negotiation between raw natural power and stillness.</p>
+      `,
+      'journal-highway': `
+        <h2>The Passing Photographer: Highways & Solitude</h2>
+        <div class="subtitle">Field Note • Lusaka Corridor</div>
+        <p>Long stretches of highway carry a distinct quietness—the hum of tires, shifting horizons, and travelers moving between chapters of their lives. Being "the passing photographer" means noticing beauty without interrupting the moment.</p>
+        <p>The road teaches you to stay observant, light on your feet, and attentive to fleeting light.</p>
       `
     };
 
     document.querySelectorAll('.reader-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const docKey = btn.dataset.doc;
-        if (documentTexts[docKey] && readerModal && readerBody) {
-          readerBody.innerHTML = documentTexts[docKey];
+        const key = btn.dataset.doc;
+        if (readerBody && readerModal && docs[key]) {
+          readerBody.innerHTML = docs[key];
           readerModal.style.display = 'flex';
         }
       });
     });
 
-    readerCloseBtn?.addEventListener('click', () => readerModal.style.display = 'none');
+    readerClose?.addEventListener('click', () => readerModal.style.display = 'none');
     readerModal?.addEventListener('click', (e) => { if (e.target === readerModal) readerModal.style.display = 'none'; });
 
-    // 10B. PROJECT & PRINT LICENSING ESTIMATOR MODAL ENGINE
-    const estModal = document.getElementById('estimator-modal');
-    const estCloseBtn = document.getElementById('estimator-close-btn');
-    const estServiceBtns = document.querySelectorAll('#est-service-grid .est-option-btn');
-    const estTierBtns = document.querySelectorAll('#est-tier-grid .est-option-btn');
-    const estAddonInputs = document.querySelectorAll('.est-addon');
-    const estUsdOut = document.getElementById('est-usd-output');
-    const estZmwOut = document.getElementById('est-zmw-output');
+    // 11. Interactive B2B Commission & Print Licensing Estimator
+    const estimatorModal = document.getElementById('estimator-modal');
+    const estimatorCloseBtn = document.getElementById('estimator-close-btn');
+    const estUsdOutput = document.getElementById('est-usd-output');
+    const estZmwOutput = document.getElementById('est-zmw-output');
     const estRefInput = document.getElementById('est-reference-note');
+    const estClientInput = document.getElementById('est-client-name');
 
-    let estState = {
-      service: 'web',
-      basePrice: 450,
-      tierLabel: 'Low / Editorial & Organic',
-      tierMult: 1
-    };
+    let estBasePrice = 450;
+    let estTierMult = 1;
+    let estServiceLabel = 'Custom Web App';
+    let estTierLabel = 'Low / Editorial & Organic';
 
-    const ZMW_RATE = 27;
-
-    function recalcEstimator() {
+    function updateEstimatorTotal() {
       let addonsTotal = 0;
       const selectedAddons = [];
-      estAddonInputs.forEach(cb => {
-        if (cb.checked) {
-          addonsTotal += Number(cb.dataset.cost || 0);
-          selectedAddons.push(cb.value);
-        }
+      document.querySelectorAll('.est-addon:checked').forEach(cb => {
+        addonsTotal += Number(cb.dataset.cost || 0);
+        selectedAddons.push(cb.value);
       });
 
-      const rawEstimate = Math.round(estState.basePrice * estState.tierMult) + addonsTotal;
-      const lowUsd = rawEstimate;
-      const highUsd = Math.round(rawEstimate * 1.24);
-      const lowZmw = (lowUsd * ZMW_RATE).toLocaleString();
-      const highZmw = (highUsd * ZMW_RATE).toLocaleString();
+      const minUsd = Math.round(estBasePrice * estTierMult + addonsTotal);
+      const maxUsd = Math.round(minUsd * 1.25);
+      const zmwRate = 27;
+      const minZmw = (minUsd * zmwRate).toLocaleString();
+      const maxZmw = (maxUsd * zmwRate).toLocaleString();
 
-      if (estUsdOut) estUsdOut.textContent = `$${lowUsd.toLocaleString()} – $${highUsd.toLocaleString()} USD`;
-      if (estZmwOut) estZmwOut.textContent = `≈ K${lowZmw} – K${highZmw} ZMW (50% Deposit to Lock / 50% Delivery)`;
-      return { lowUsd, highUsd, selectedAddons };
+      if (estUsdOutput) estUsdOutput.textContent = `$${minUsd.toLocaleString()} – $${maxUsd.toLocaleString()} USD`;
+      if (estZmwOutput) estZmwOutput.textContent = `≈ K${minZmw} – K${maxZmw} ZMW (Indicative Rate)`;
+      return { minUsd, maxUsd, selectedAddons };
     }
 
-    window.openEstimatorModal = function(serviceKey = 'web', presetNote = '') {
+    window.openEstimatorModal = function(serviceKey = 'web', prefillNote = '') {
       const targetBtn = document.querySelector(`#est-service-grid .est-option-btn[data-service="${serviceKey}"]`);
       if (targetBtn) {
-        estServiceBtns.forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#est-service-grid .est-option-btn').forEach(b => b.classList.remove('active'));
         targetBtn.classList.add('active');
-        estState.service = targetBtn.dataset.service;
-        estState.basePrice = Number(targetBtn.dataset.base || 450);
+        estBasePrice = Number(targetBtn.dataset.base || 450);
+        estServiceLabel = targetBtn.querySelector('strong')?.textContent || serviceKey;
       }
-      if (presetNote && estRefInput) {
-        estRefInput.value = presetNote;
-      }
-      recalcEstimator();
-      if (estModal) estModal.style.display = 'flex';
+      if (prefillNote && estRefInput) estRefInput.value = prefillNote;
+      updateEstimatorTotal();
+      if (estimatorModal) estimatorModal.style.display = 'flex';
     };
 
-    estServiceBtns.forEach(btn => {
+    document.querySelectorAll('#est-service-grid .est-option-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        estServiceBtns.forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#est-service-grid .est-option-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        estState.service = btn.dataset.service;
-        estState.basePrice = Number(btn.dataset.base || 450);
-        recalcEstimator();
+        estBasePrice = Number(btn.dataset.base || 450);
+        estServiceLabel = btn.querySelector('strong')?.textContent || 'Service';
+        updateEstimatorTotal();
       });
     });
 
-    estTierBtns.forEach(btn => {
+    document.querySelectorAll('#est-tier-grid .est-option-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        estTierBtns.forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#est-tier-grid .est-option-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        estState.tierLabel = btn.dataset.tier;
-        estState.tierMult = Number(btn.dataset.mult || 1);
-        recalcEstimator();
+        estTierMult = Number(btn.dataset.mult || 1);
+        estTierLabel = btn.querySelector('strong')?.textContent || 'Tier';
+        updateEstimatorTotal();
       });
     });
 
-    estAddonInputs.forEach(cb => cb.addEventListener('change', recalcEstimator));
-
-    estCloseBtn?.addEventListener('click', () => estModal.style.display = 'none');
-    estModal?.addEventListener('click', (e) => { if (e.target === estModal) estModal.style.display = 'none'; });
+    document.querySelectorAll('.est-addon').forEach(cb => cb.addEventListener('change', updateEstimatorTotal));
 
     document.getElementById('est-send-whatsapp')?.addEventListener('click', () => {
-      const { lowUsd, highUsd, selectedAddons } = recalcEstimator();
-      const clientName = document.getElementById('est-client-name')?.value.trim() || 'Prospective Client';
+      const { minUsd, maxUsd, selectedAddons } = updateEstimatorTotal();
+      const client = estClientInput?.value.trim() || 'Prospective Client';
       const note = estRefInput?.value.trim() || 'None specified';
-      const serviceText = document.querySelector('#est-service-grid .est-option-btn.active strong')?.textContent || estState.service;
+      const addonsText = selectedAddons.length ? selectedAddons.join(', ') : 'None';
 
-      const summaryLines = [
+      const summaryMsg = [
         `Hello Ben (Phoenix View Media),`,
-        `I'd like to request a commission/licensing quote based on your estimator:`,
-        `• Client / Org: ${clientName}`,
-        `• Discipline / Track: ${serviceText}`,
-        `• Scope / Usage Rights Tier: ${estState.tierLabel}`,
-        `• Add-Ons: ${selectedAddons.length ? selectedAddons.join(', ') : 'None'}`,
-        `• Estimated Range: $${lowUsd.toLocaleString()} – $${highUsd.toLocaleString()} USD`,
-        `• Terms: 50% deposit to lock dates/build start, 50% on delivery (sender covers any international transfer fees)`,
-        `• Notes / Artwork: ${note}`
-      ];
+        `I'd like to discuss a project / licensing estimate:`,
+        `• Client / Org: ${client}`,
+        `• Track: ${estServiceLabel}`,
+        `• Tier / Usage: ${estTierLabel}`,
+        `• Add-ons: ${addonsText}`,
+        `• Estimated Range: $${minUsd.toLocaleString()} – $${maxUsd.toLocaleString()} USD`,
+        `• Notes: ${note}`
+      ].join('\n');
 
-      const waUrl = `https://wa.me/260763533205?text=${encodeURIComponent(summaryLines.join('\n'))}`;
-      window.open(waUrl, '_blank', 'noopener');
+      window.open(`https://wa.me/260763533205?text=${encodeURIComponent(summaryMsg)}`, '_blank', 'noopener');
     });
 
-    recalcEstimator();
+    estimatorCloseBtn?.addEventListener('click', () => estimatorModal.style.display = 'none');
+    estimatorModal?.addEventListener('click', (e) => { if (e.target === estimatorModal) estimatorModal.style.display = 'none'; });
 
-    // 10C. PRESS KIT & CMA 2026 CREDENTIALS MODAL ENGINE
+    updateEstimatorTotal();
+
+    // 12. Press Kit & CMA 2026 Credentials Modal + Downloadable Dossier
     const pressModal = document.getElementById('press-modal');
     const pressCloseBtn = document.getElementById('press-close-btn');
 
@@ -4965,10 +5269,12 @@
     document.querySelectorAll('.copy-bio-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const targetId = btn.dataset.copyTarget;
-        const textEl = document.getElementById(targetId);
-        if (!textEl) return;
-        navigator.clipboard?.writeText(textEl.textContent.trim()).then(() => {
-          showCustomToast('✓ Copied to Clipboard');
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        navigator.clipboard?.writeText(el.textContent.trim()).then(() => {
+          showCustomToast('✓ Bio Copied to Clipboard');
+        }).catch(() => {
+          showCustomToast('Bio Ready to Copy');
         });
       });
     });
@@ -4976,442 +5282,328 @@
     document.getElementById('download-press-kit-btn')?.addEventListener('click', () => {
       const shortBio = document.getElementById('short-bio-text')?.textContent.trim() || '';
       const longBio = document.getElementById('long-bio-text')?.textContent.trim() || '';
-      const pressKitHtml = `<!DOCTYPE html>
+
+      const pressHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Official Press Kit — Ben Wesley Mwanza | Phoenix View Media (CMA 2026)</title>
+<title>Official Press Kit — Ben Wesley Mwanza (Phoenix View Media)</title>
 <style>
-  body { font-family: Georgia, serif; color: #141418; max-width: 780px; margin: 40px auto; padding: 0 24px; line-height: 1.7; }
-  h1, h2 { font-family: sans-serif; color: #141418; }
-  h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 0.1em; color: #9e7427; border-bottom: 1px solid #ddd; padding-bottom: 6px; margin-top: 28px; }
-  .badge { display: inline-block; background: #f4efe4; border: 1px solid #c5a059; padding: 4px 10px; font-family: sans-serif; font-size: 12px; font-weight: bold; }
+  body { font-family: Georgia, serif; color: #1a1a1f; max-width: 820px; margin: 40px auto; padding: 24px; line-height: 1.7; }
+  h1, h2 { color: #8c6623; margin-bottom: 8px; }
+  .badge { display: inline-block; background: #f5eedc; border: 1px solid #c5a059; padding: 4px 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+  .box { border: 1px solid #e0ddd5; padding: 18px; border-radius: 8px; margin-bottom: 20px; background: #fcfbf8; }
 </style>
 </head>
 <body>
-  <div class="badge">OFFICIAL MEDIA DOSSIER • 2026</div>
-  <h1>Ben Wesley Mwanza</h1>
-  <p><strong>Visual Archivist & Developer • Founder, Phoenix View Media</strong><br>
-  Creative Handle: @phoenix_view_bwm • Location: Lusaka, Zambia<br>
-  2026 Creative Media Awards (CMA Zambia) — Shortlisted Nominee: Best Documentary Photography</p>
-
-  <h2>Short Press Bio (50 Words)</h2>
-  <p>${shortBio}</p>
-
-  <h2>Full Media & Grant Profile</h2>
-  <p>${longBio}</p>
-
-  <h2>Press & Booking Contact</h2>
-  <p>Email: benmwanza15@gmail.com<br>
-  WhatsApp / Phone: +260 76 3533205<br>
-  Website: https://wesleymwanza15-sketch.github.io/</p>
+  <div class="badge">2026 Creative Media Awards Nominee — Best Documentary Photography</div>
+  <h1>Ben Wesley Mwanza (phoenix_view_bwm)</h1>
+  <p><strong>Role:</strong> Visual Archivist &amp; Developer &bull; <strong>Brand:</strong> Phoenix View Media &bull; <strong>Base:</strong> Lusaka, Zambia</p>
+  <div class="box"><h2>Short Press Bio (50 Words)</h2><p>${shortBio}</p></div>
+  <div class="box"><h2>Full Media &amp; Grant Profile</h2><p>${longBio}</p></div>
+  <p><strong>Direct Media Contact:</strong> benmwanza15@gmail.com &bull; +260 76 3533205 &bull; https://wesleymwanza15-sketch.github.io/</p>
 </body>
 </html>`;
 
-      triggerHtmlDownload('Ben_Wesley_Mwanza_Phoenix_View_Media_Press_Kit_2026.html', pressKitHtml, '✓ Official Press Kit Downloaded');
+      triggerHtmlDownload('Phoenix-View-Media-Press-Kit-2026.html', pressHtml, '✓ Official Press Kit Downloaded');
     });
 
-    // 11. AUDIO JUKEBOX + VISUAL PULSE
+    // 13. Toast Helper & Multi-Track Audio Engine
+    const toast = document.getElementById('toast');
+    function showCustomToast(message) {
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
     const audio = document.getElementById('ambient-audio');
+    const audioSource = document.getElementById('audio-source');
     const audioToggleBtn = document.getElementById('audio-toggle-btn');
     const prevAudioBtn = document.getElementById('prev-audio-btn');
     const nextAudioBtn = document.getElementById('next-audio-btn');
     const audioIcon = document.getElementById('audio-icon');
     const audioLabel = document.getElementById('audio-label');
-    const toastEl = document.getElementById('toast');
 
     const playlist = [
-      { title: "Mr. Morale — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_Mr._Morale_ft._Tanna_Leone_Official_Audio_(128k).m4a", type: "audio/mp4" },
-      { title: "The Heart Part 5 — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_The_Heart_Part_5_Official_Audio_(128k).m4a", type: "audio/mp4" },
-      { title: "Count Me Out — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_Count_Me_Out_Official_Audio_(128k).m4a", type: "audio/mp4" },
-      { title: "We Cry Together — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_We_Cry_Together_Official_Audio_(128k).m4a", type: "audio/mp4" },
-      { title: "Mother I Sober — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_Mother_I_Sober_ft._Beth_Gibbons_Official_Audio_(128k).m4a", type: "audio/mp4" },
-      { title: "Purple Hearts — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_Purple_Hearts_ft._Ghostface_Killah_&_Summer_Walker_(128k).m4a", type: "audio/mp4" },
-      { title: "Rich Spirit — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_Rich_Spirit_Official_Audio_(128k).m4a", type: "audio/mp4" },
-      { title: "United In Grief — Kendrick Lamar", src: "audio/Kendrick_Lamar_-_United_In_Grief_Official_Audio_(128k).m4a", type: "audio/mp4" },
-      { title: "Hold On — Chord Overstreet", src: "audio/Chord_Overstreet_-_Hold_On_(Lyrics)(128k).m4a", type: "audio/mp4" },
-      { title: "Garden — Sun-EL Musician", src: "audio/Sun-EL_Musician_-_Garden_ft._Msaki_(Official_Audio)(128k).m4a", type: "audio/mp4" },
-      { title: "As Planned — Nasty C & Tellaman", src: "audio/Nasty_C_&_Tellaman_-_As_Planned_(Visualizer)(128k).m4a", type: "audio/mp4" },
-      { title: "Breathe In, Let Go — AURENZA", src: "audio/AURENZA_-_Breathe_In,_Let_Go_(Official_Audio)(128k).m4a", type: "audio/mp4" }
+      { title: "Mr. Morale (Kendrick Lamar)", src: "audio/Kendrick_Lamar_-_Mr._Morale_ft._Tanna_Leone_Official_Audio_(128k).m4a" },
+      { title: "a writers love (Acoustic)", src: "audio/a writers love.mp3" },
+      { title: "a writers love (Acoustic V2)", src: "audio/a writers love (1).mp3" },
+      { title: "a writers love (R&B)", src: "audio/a writers love (2).mp3" },
+      { title: "a writers love (R&B V2)", src: "audio/a writers love (3).mp3" }
     ];
 
-    let trackIdx = 0, isPlaying = false, toastTimer;
-
-    function showCustomToast(message) {
-      if (!toastEl) return;
-      toastEl.textContent = message;
-      toastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
-    }
+    let trackIndex = 0;
 
     function loadTrack(idx, autoPlay = false) {
-      trackIdx = (idx + playlist.length) % playlist.length;
-      const track = playlist[trackIdx];
-      audio.src = track.src;
+      if (!audio || !audioSource) return;
+      trackIndex = (idx + playlist.length) % playlist.length;
+      const track = playlist[trackIndex];
+      audioSource.src = track.src;
       audio.load();
-      audioLabel.textContent = `🎵 ${track.title.split('—')[0].trim()}`;
       if (autoPlay) {
         audio.play().then(() => {
-          isPlaying = true;
           audioIcon.textContent = '⏸️';
-          audioToggleBtn.classList.add('active-pulse');
-          showCustomToast(`🎵 Playing: ${track.title}`);
+          audioLabel.textContent = track.title;
+          audioToggleBtn?.classList.add('active-pulse');
+          showCustomToast(`🎵 ${track.title}`);
         }).catch(() => {
-          isPlaying = false;
           audioIcon.textContent = '🎵';
-          audioToggleBtn.classList.remove('active-pulse');
+          audioLabel.textContent = 'Soundtrack: Off';
+          audioToggleBtn?.classList.remove('active-pulse');
         });
+      } else {
+        audioIcon.textContent = '🎵';
+        audioLabel.textContent = 'Soundtrack: Off';
+        audioToggleBtn?.classList.remove('active-pulse');
       }
     }
 
     audioToggleBtn?.addEventListener('click', () => {
-      if (!isPlaying) {
-        if (!audio.src || audio.src === window.location.href) loadTrack(trackIdx, true);
-        else audio.play().then(() => {
-          isPlaying = true;
-          audioIcon.textContent = '⏸️';
-          audioToggleBtn.classList.add('active-pulse');
-          showCustomToast(`🎵 Playing: ${playlist[trackIdx].title}`);
-        });
+      if (!audio) return;
+      if (audio.paused) {
+        loadTrack(trackIndex, true);
       } else {
         audio.pause();
-        isPlaying = false;
         audioIcon.textContent = '🎵';
-        audioToggleBtn.classList.remove('active-pulse');
-        showCustomToast('⏸️ Soundtrack Paused');
+        audioLabel.textContent = 'Soundtrack: Off';
+        audioToggleBtn?.classList.remove('active-pulse');
       }
     });
 
-    prevAudioBtn?.addEventListener('click', () => loadTrack(trackIdx - 1, true));
-    nextAudioBtn?.addEventListener('click', () => loadTrack(trackIdx + 1, true));
-    audio?.addEventListener('ended', () => loadTrack(trackIdx + 1, true));
+    prevAudioBtn?.addEventListener('click', () => loadTrack(trackIndex - 1, true));
+    nextAudioBtn?.addEventListener('click', () => loadTrack(trackIndex + 1, true));
 
-    // 12. SCROLL REVEAL
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
+    audio?.addEventListener('ended', () => loadTrack(trackIndex + 1, true));
+    audio?.addEventListener('error', () => {
+      showCustomToast('⚠️ Audio unavailable — trying next track');
+      setTimeout(() => loadTrack(trackIndex + 1, true), 900);
+    });
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // 13. ARTICULATED 3D PHOENIX & EMBER CONSTELLATION ENGINE (THREE.JS WEBGL)
+    // 14. THREE.JS ARTICULATED 3D PHOENIX ENGINE + INTERACTIVE HUD CONTROLS
     (function initThreePhoenix() {
       const container = document.getElementById('labCanvasContainer');
       const canvas = document.getElementById('labCanvas');
-      if (!canvas || !container || typeof THREE === 'undefined') return;
+      if (!container || !canvas || typeof THREE === 'undefined') return;
 
-      let scene, camera, renderer;
-      let phoenixGroup, leftWingPivot, rightWingPivot, ring1, ring2, emberSystem;
-      let emberPositions, emberVelocities;
-      let isDragging = false, prevX = 0, prevY = 0;
-      let rotY = 0.35, rotX = 0.14;
-      let autoGlide = true;
-      let isVisible = true;
-      let clockTime = 0;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+      camera.position.set(0, 1.2, 6.2);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.2;
+
+      const ambientLight = new THREE.AmbientLight(0xffd280, 0.75);
+      scene.add(ambientLight);
+
+      const keyLight = new THREE.PointLight(0xff9d2e, 3.2, 20);
+      keyLight.position.set(3, 4, 4);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.PointLight(0x56a8ff, 1.8, 20);
+      rimLight.position.set(-4, -2, -3);
+      scene.add(rimLight);
+
+      const phoenixGroup = new THREE.Group();
+      scene.add(phoenixGroup);
+
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xffb84d,
+        emissive: 0x993300,
+        emissiveIntensity: 0.45,
+        metalness: 0.85,
+        roughness: 0.2,
+        flatShading: true
+      });
+
+      const bodyGeo = new THREE.ConeGeometry(0.45, 2.2, 7);
+      bodyGeo.rotateX(Math.PI / 2);
+      const bodyMesh = new THREE.Mesh(bodyGeo, goldMat);
+      phoenixGroup.add(bodyMesh);
+
+      const headGeo = new THREE.OctahedronGeometry(0.32, 1);
+      const headMesh = new THREE.Mesh(headGeo, goldMat);
+      headMesh.position.set(0, 0.25, 1.2);
+      phoenixGroup.add(headMesh);
+
+      const crestGeo = new THREE.ConeGeometry(0.12, 0.65, 5);
+      const crestMesh = new THREE.Mesh(crestGeo, goldMat);
+      crestMesh.position.set(0, 0.65, 1.05);
+      crestMesh.rotation.x = -0.5;
+      phoenixGroup.add(crestMesh);
+
+      const leftWingGroup = new THREE.Group();
+      leftWingGroup.position.set(-0.25, 0.15, 0.3);
+      phoenixGroup.add(leftWingGroup);
+
+      const rightWingGroup = new THREE.Group();
+      rightWingGroup.position.set(0.25, 0.15, 0.3);
+      phoenixGroup.add(rightWingGroup);
+
+      function createWingBlade(isLeft) {
+        const dir = isLeft ? -1 : 1;
+        const wingShape = new THREE.Shape();
+        wingShape.moveTo(0, 0);
+        wingShape.lineTo(dir * 1.4, 0.65);
+        wingShape.lineTo(dir * 2.4, 0.15);
+        wingShape.lineTo(dir * 1.9, -0.45);
+        wingShape.lineTo(dir * 0.7, -0.35);
+        wingShape.closePath();
+
+        const extrudeSettings = { depth: 0.06, bevelEnabled: true, bevelSegments: 1, steps: 1, bevelSize: 0.02, bevelThickness: 0.02 };
+        const wingGeo = new THREE.ExtrudeGeometry(wingShape, extrudeSettings);
+        const wingMesh = new THREE.Mesh(wingGeo, goldMat);
+        wingMesh.rotation.x = Math.PI / 2;
+        return wingMesh;
+      }
+
+      leftWingGroup.add(createWingBlade(true));
+      rightWingGroup.add(createWingBlade(false));
+
+      const tailGroup = new THREE.Group();
+      tailGroup.position.set(0, -0.05, -1.05);
+      phoenixGroup.add(tailGroup);
+
+      for (let i = -1; i <= 1; i++) {
+        const plumeGeo = new THREE.ConeGeometry(0.14, 1.5, 5);
+        plumeGeo.rotateX(-Math.PI / 2);
+        const plume = new THREE.Mesh(plumeGeo, goldMat);
+        plume.position.set(i * 0.18, i === 0 ? 0.05 : -0.05, -0.65);
+        plume.rotation.y = i * 0.15;
+        tailGroup.add(plume);
+      }
+
+      const ringGeo = new THREE.TorusGeometry(2.3, 0.015, 12, 80);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xffb84d, transparent: true, opacity: 0.35 });
+      const ring1 = new THREE.Mesh(ringGeo, ringMat);
+      ring1.rotation.x = Math.PI / 3;
+      scene.add(ring1);
+
+      const ring2 = new THREE.Mesh(ringGeo, ringMat);
+      ring2.rotation.y = Math.PI / 4;
+      scene.add(ring2);
+
+      const emberCount = 160;
+      const emberPositions = new Float32Array(emberCount * 3);
+      for (let i = 0; i < emberCount; i++) {
+        emberPositions[i * 3] = (Math.random() - 0.5) * 8;
+        emberPositions[i * 3 + 1] = (Math.random() - 0.5) * 6;
+        emberPositions[i * 3 + 2] = (Math.random() - 0.5) * 8;
+      }
+      const emberGeo = new THREE.BufferGeometry();
+      emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPositions, 3));
+      const emberMat = new THREE.PointsMaterial({ color: 0xffb84d, size: 0.065, transparent: true, opacity: 0.85 });
+      const embers = new THREE.Points(emberGeo, emberMat);
+      scene.add(embers);
+
+      let isDragging = false;
+      let prevX = 0, prevY = 0;
+      let targetRotY = 0, targetRotX = 0;
+      let autoRotate = true;
       let flareIntensity = 0;
 
       const modeBadge = document.getElementById('lab-mode-badge');
       const orbitToggleBtn = document.getElementById('lab-orbit-toggle');
       const igniteBtn = document.getElementById('lab-ignite-btn');
 
-      function initScene() {
-        scene = new THREE.Scene();
-
-        const width = container.clientWidth || 800;
-        const height = container.clientHeight || 440;
-
-        camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-        camera.position.set(0, 0.8, 7.2);
-
-        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-        renderer.setSize(width, height);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.25;
-
-        const ambientLight = new THREE.AmbientLight(0x3a2812, 0.9);
-        scene.add(ambientLight);
-
-        const keyLight = new THREE.PointLight(0xffb84d, 3.2, 18);
-        keyLight.position.set(4, 3.5, 4.5);
-        scene.add(keyLight);
-
-        const emberLight = new THREE.PointLight(0xff5a1f, 2.4, 14);
-        emberLight.position.set(-3.5, -2, 2.5);
-        scene.add(emberLight);
-
-        const rimLight = new THREE.DirectionalLight(0xffe09e, 1.3);
-        rimLight.position.set(0, 5, -4);
-        scene.add(rimLight);
-
-        phoenixGroup = new THREE.Group();
-        scene.add(phoenixGroup);
-
-        const goldMat = new THREE.MeshStandardMaterial({
-          color: 0xd4a349,
-          metalness: 0.85,
-          roughness: 0.24,
-          emissive: 0x3b1803,
-          emissiveIntensity: 0.35
-        });
-
-        const brightGoldMat = new THREE.MeshStandardMaterial({
-          color: 0xf2cb77,
-          metalness: 0.9,
-          roughness: 0.18,
-          emissive: 0x592405,
-          emissiveIntensity: 0.45
-        });
-
-        const torsoGeo = new THREE.ConeGeometry(0.42, 1.8, 16);
-        torsoGeo.rotateX(Math.PI / 2);
-        const torso = new THREE.Mesh(torsoGeo, goldMat);
-        torso.scale.set(0.85, 0.72, 1.15);
-        phoenixGroup.add(torso);
-
-        const chestGeo = new THREE.SphereGeometry(0.4, 18, 18);
-        const chest = new THREE.Mesh(chestGeo, brightGoldMat);
-        chest.position.set(0, 0.12, 0.55);
-        chest.scale.set(0.88, 1.0, 1.1);
-        phoenixGroup.add(chest);
-
-        const neckGeo = new THREE.CylinderGeometry(0.15, 0.26, 0.65, 14);
-        neckGeo.rotateX(Math.PI / 3);
-        const neck = new THREE.Mesh(neckGeo, goldMat);
-        neck.position.set(0, 0.42, 0.95);
-        phoenixGroup.add(neck);
-
-        const headGeo = new THREE.SphereGeometry(0.24, 18, 18);
-        const head = new THREE.Mesh(headGeo, brightGoldMat);
-        head.position.set(0, 0.68, 1.25);
-        head.scale.set(0.85, 0.95, 1.25);
-        phoenixGroup.add(head);
-
-        const beakGeo = new THREE.ConeGeometry(0.1, 0.36, 10);
-        beakGeo.rotateX(Math.PI / 2.2);
-        const beak = new THREE.Mesh(beakGeo, brightGoldMat);
-        beak.position.set(0, 0.64, 1.56);
-        phoenixGroup.add(beak);
-
-        for (let i = 0; i < 5; i++) {
-          const crestGeo = new THREE.ConeGeometry(0.055, 0.55 - i * 0.06, 8);
-          const crest = new THREE.Mesh(crestGeo, brightGoldMat);
-          crest.position.set(0, 0.88 - i * 0.04, 1.15 - i * 0.13);
-          crest.rotation.x = -0.55 - i * 0.12;
-          phoenixGroup.add(crest);
-        }
-
-        for (let i = 0; i < 4; i++) {
-          const tailGeo = new THREE.ConeGeometry(0.14 - i * 0.02, 1.55 - i * 0.18, 8);
-          tailGeo.rotateX(-Math.PI / 2.4);
-          const tail = new THREE.Mesh(tailGeo, i % 2 === 0 ? goldMat : brightGoldMat);
-          const spread = (i - 1.5) * 0.18;
-          tail.position.set(spread, -0.15 - i * 0.04, -1.35 + Math.abs(spread) * 0.4);
-          tail.rotation.y = -spread * 0.5;
-          phoenixGroup.add(tail);
-        }
-
-        function createWing(side) {
-          const pivot = new THREE.Group();
-          pivot.position.set(side * 0.25, 0.22, 0.35);
-
-          const innerWingGeo = new THREE.BoxGeometry(1.35, 0.05, 0.68);
-          const innerWing = new THREE.Mesh(innerWingGeo, goldMat);
-          innerWing.position.set(side * 0.68, 0, -0.05);
-          innerWing.rotation.y = -side * 0.12;
-          pivot.add(innerWing);
-
-          for (let f = 0; f < 6; f++) {
-            const featherGeo = new THREE.ConeGeometry(0.11, 1.15 - f * 0.07, 6);
-            featherGeo.rotateZ(-side * (Math.PI / 2 - 0.18));
-            featherGeo.rotateY(-side * (f * 0.14));
-            const feather = new THREE.Mesh(featherGeo, f % 2 === 0 ? brightGoldMat : goldMat);
-            feather.position.set(side * (1.25 + f * 0.12), 0.02, 0.16 - f * 0.16);
-            pivot.add(feather);
-          }
-
-          return pivot;
-        }
-
-        leftWingPivot = createWing(-1);
-        rightWingPivot = createWing(1);
-        phoenixGroup.add(leftWingPivot);
-        phoenixGroup.add(rightWingPivot);
-
-        const ring1Geo = new THREE.TorusGeometry(2.35, 0.015, 12, 90);
-        const ringMat = new THREE.MeshBasicMaterial({ color: 0xc5a059, transparent: true, opacity: 0.42 });
-        ring1 = new THREE.Mesh(ring1Geo, ringMat);
-        ring1.rotation.x = Math.PI / 3;
-        scene.add(ring1);
-
-        const ring2Geo = new THREE.TorusGeometry(2.75, 0.01, 12, 90);
-        const ring2Mat = new THREE.MeshBasicMaterial({ color: 0xff9d3b, transparent: true, opacity: 0.28 });
-        ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-        ring2.rotation.y = Math.PI / 4;
-        scene.add(ring2);
-
-        const emberCount = 160;
-        emberPositions = new Float32Array(emberCount * 3);
-        emberVelocities = new Float32Array(emberCount * 3);
-
-        for (let i = 0; i < emberCount; i++) {
-          emberPositions[i * 3] = (Math.random() - 0.5) * 7.5;
-          emberPositions[i * 3 + 1] = (Math.random() - 0.5) * 5.0;
-          emberPositions[i * 3 + 2] = (Math.random() - 0.5) * 6.0;
-
-          emberVelocities[i * 3] = (Math.random() - 0.5) * 0.008;
-          emberVelocities[i * 3 + 1] = Math.random() * 0.014 + 0.005;
-          emberVelocities[i * 3 + 2] = (Math.random() - 0.5) * 0.008;
-        }
-
-        const emberGeo = new THREE.BufferGeometry();
-        emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPositions, 3));
-
-        const emberMat = new THREE.PointsMaterial({
-          color: 0xffb84d,
-          size: 0.075,
-          transparent: true,
-          opacity: 0.85,
-          blending: THREE.AdditiveBlending
-        });
-
-        emberSystem = new THREE.Points(emberGeo, emberMat);
-        scene.add(emberSystem);
+      function triggerFlare() {
+        flareIntensity = 1.0;
+        keyLight.intensity = 7.5;
+        goldMat.emissiveIntensity = 1.3;
+        showCustomToast('🔥 Phoenix Ember Flare Ignited');
       }
 
-      window.ignitePhoenixLab = function() {
-        flareIntensity = 1.0;
-        if (!emberPositions) return;
-        for (let i = 0; i < emberPositions.length; i += 3) {
-          emberPositions[i] += (Math.random() - 0.5) * 0.9;
-          emberPositions[i + 1] += (Math.random() - 0.3) * 0.9;
-          emberPositions[i + 2] += (Math.random() - 0.5) * 0.9;
-        }
-        emberSystem.geometry.attributes.position.needsUpdate = true;
-        showCustomToast('🔥 Phoenix Ember Flare Ignited');
-      };
+      window.ignitePhoenixLab = triggerFlare;
 
+      igniteBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerFlare();
+      });
+
+      orbitToggleBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        autoRotate = !autoRotate;
+        if (modeBadge) modeBadge.textContent = autoRotate ? 'Mode: Auto-Glide' : 'Mode: Manual Hold';
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        triggerFlare();
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        targetRotY += dx * 0.01;
+        targetRotX += dy * 0.008;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      window.addEventListener('pointerup', () => { isDragging = false; });
+
+      window.addEventListener('resize', () => {
+        if (!container) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      let clock = 0;
       function animate() {
-        if (!isVisible) return;
         requestAnimationFrame(animate);
+        clock += 0.025;
 
-        clockTime += 0.025;
-        flareIntensity = Math.max(0, flareIntensity - 0.02);
+        const flapAngle = Math.sin(clock * 2.4) * 0.45;
+        leftWingGroup.rotation.z = flapAngle;
+        rightWingGroup.rotation.z = -flapAngle;
 
-        if (autoGlide && !isDragging) {
-          rotY += 0.006;
-        }
+        phoenixGroup.position.y = Math.sin(clock * 1.3) * 0.18;
+        tailGroup.rotation.x = Math.sin(clock * 1.8) * 0.12;
 
-        phoenixGroup.rotation.y = rotY;
-        phoenixGroup.rotation.x = rotX;
-        phoenixGroup.position.y = Math.sin(clockTime * 1.4) * 0.18;
+        if (autoRotate && !isDragging) targetRotY += 0.005;
+        phoenixGroup.rotation.y += (targetRotY - phoenixGroup.rotation.y) * 0.08;
+        phoenixGroup.rotation.x += (targetRotX - phoenixGroup.rotation.x) * 0.08;
 
-        const flapAngle = Math.sin(clockTime * 3.6) * (0.42 + flareIntensity * 0.25);
-        leftWingPivot.rotation.z = flapAngle;
-        rightWingPivot.rotation.z = -flapAngle;
+        ring1.rotation.z += 0.004;
+        ring2.rotation.x += 0.003;
+        embers.rotation.y += 0.0015;
 
-        if (ring1 && ring2) {
-          ring1.rotation.z += 0.004 + flareIntensity * 0.02;
-          ring2.rotation.x -= 0.003 + flareIntensity * 0.02;
-        }
-
-        if (emberSystem) {
-          const pos = emberSystem.geometry.attributes.position.array;
-          for (let i = 0; i < pos.length; i += 3) {
-            pos[i] += emberVelocities[i];
-            pos[i + 1] += emberVelocities[i + 1] * (1 + flareIntensity * 2.5);
-            pos[i + 2] += emberVelocities[i + 2];
-
-            if (pos[i + 1] > 2.8) {
-              pos[i + 1] = -2.6;
-              pos[i] = (Math.random() - 0.5) * 6.5;
-              pos[i + 2] = (Math.random() - 0.5) * 5.0;
-            }
-          }
-          emberSystem.geometry.attributes.position.needsUpdate = true;
+        if (flareIntensity > 0) {
+          flareIntensity -= 0.025;
+          keyLight.intensity = 3.2 + flareIntensity * 4.0;
+          goldMat.emissiveIntensity = 0.45 + flareIntensity * 0.8;
         }
 
         renderer.render(scene, camera);
       }
 
-      function onPointerDown(e) {
-        isDragging = true;
-        const pt = e.touches ? e.touches[0] : e;
-        prevX = pt.clientX;
-        prevY = pt.clientY;
-      }
-
-      function onPointerMove(e) {
-        if (!isDragging) return;
-        const pt = e.touches ? e.touches[0] : e;
-        const dx = pt.clientX - prevX;
-        const dy = pt.clientY - prevY;
-        rotY += dx * 0.008;
-        rotX = Math.max(-0.8, Math.min(0.8, rotX + dy * 0.008));
-        prevX = pt.clientX;
-        prevY = pt.clientY;
-      }
-
-      function onPointerUp() { isDragging = false; }
-
-      canvas.addEventListener('mousedown', onPointerDown);
-      window.addEventListener('mousemove', onPointerMove, { passive: true });
-      window.addEventListener('mouseup', onPointerUp);
-
-      canvas.addEventListener('touchstart', onPointerDown, { passive: true });
-      window.addEventListener('touchmove', onPointerMove, { passive: true });
-      window.addEventListener('touchend', onPointerUp);
-
-      canvas.addEventListener('click', () => {
-        if (!isDragging) window.ignitePhoenixLab();
-      });
-
-      igniteBtn?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        window.ignitePhoenixLab();
-      });
-
-      orbitToggleBtn?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        autoGlide = !autoGlide;
-        if (modeBadge) modeBadge.textContent = autoGlide ? 'Mode: Auto-Glide' : 'Mode: Manual Hold';
-      });
-
-      window.addEventListener('resize', () => {
-        if (!renderer || !camera || !container) return;
-        const w = container.clientWidth || 800;
-        const h = container.clientHeight || 440;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-      }, { passive: true });
-
-      const labObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          const wasVisible = isVisible;
-          isVisible = entry.isIntersecting && !document.hidden;
-          if (isVisible && !wasVisible) animate();
-        });
-      }, { threshold: 0.05 });
-
-      labObserver.observe(container);
-      document.addEventListener('visibilitychange', () => {
-        const wasVisible = isVisible;
-        isVisible = !document.hidden;
-        if (isVisible && !wasVisible) animate();
-      });
-
-      initScene();
       animate();
     })();
 
-    initTilt();
+    // 15. Reveal Observer & Initializers
+    const revealEls = document.querySelectorAll('.reveal');
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      revealEls.forEach(el => el.classList.add('active'));
+    } else {
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+      revealEls.forEach(el => revealObserver.observe(el));
+    }
 
+    initTilt();
   })();
   </script>
 </body>
