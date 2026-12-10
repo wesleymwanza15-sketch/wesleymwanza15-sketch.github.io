@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archive Admin — Publish Story</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 640px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+      background: #111;
+      color: #f4f4f4;
+    }
+    input, textarea, button {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 0.4rem;
+      margin-bottom: 1rem;
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #1b1b1b;
+      color: #fff;
+      font-size: 1rem;
+    }
+    button {
+      cursor: pointer;
+      background: #e5e5e5;
+      color: #111;
+      font-weight: 600;
+      border: none;
+    }
+    .hidden { display: none; }
+    .status { margin-top: 0.75rem; font-size: 0.95rem; color: #9be7a8; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .topbar button { width: auto; padding: 0.45rem 0.9rem; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h1>Story Uploader</h1>
+    <button id="logout-btn" class="hidden" type="button">Sign Out</button>
+  </div>
+
+  <!-- Login View -->
+  <form id="login-form">
+    <label>Email
+      <input type="email" id="login-email" required autocomplete="username" />
+    </label>
+    <label>Password
+      <input type="password" id="login-password" required autocomplete="current-password" />
+    </label>
+    <button type="submit">Sign In</button>
+    <div id="login-status" class="status"></div>
+  </form>
+
+  <!-- Admin Upload View (Only visible after sign-in) -->
+  <form id="post-form" class="hidden">
+    <label>Photo
+      <input type="file" id="photo-input" accept="image/*" required />
+    </label>
+    <label>Title
+      <input type="text" id="title-input" placeholder="e.g., Morning Mist Over the Ridge" required />
+    </label>
+    <label>Location
+      <input type="text" id="location-input" placeholder="e.g., Chipata / Lusaka" />
+    </label>
+    <label>Date Taken
+      <input type="date" id="date-input" />
+    </label>
+    <label>Series / Tag
+      <input type="text" id="series-input" placeholder="e.g., Rain Season / Editorial" />
+    </label>
+    <label>Story & Details
+      <textarea id="story-input" rows="6" placeholder="Write the story behind this frame..." required></textarea>
+    </label>
+    <button type="submit" id="publish-btn">Publish Post</button>
+    <div id="publish-status" class="status"></div>
+  </form>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+    const SUPABASE_URL = 'https://xxwjpbydpcmkjgabfhyx.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_M62Q7HgZ4VMbnqafTyqtQw_vp4dgKob';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const loginForm = document.getElementById('login-form');
+    const postForm = document.getElementById('post-form');
+    const logoutBtn = document.getElementById('logout-btn');
+    const loginStatus = document.getElementById('login-status');
+    const publishStatus = document.getElementById('publish-status');
+    const publishBtn = document.getElementById('publish-btn');
+
+    function syncAuthUI(session) {
+      const isLoggedIn = Boolean(session);
+      loginForm.classList.toggle('hidden', isLoggedIn);
+      postForm.classList.toggle('hidden', !isLoggedIn);
+      logoutBtn.classList.toggle('hidden', !isLoggedIn);
+    }
+
+    const { data: { session } } = await supabase.auth.getSession();
+    syncAuthUI(session);
+
+    supabase.auth.onAuthStateChange((_event, nextSession) => {
+      syncAuthUI(nextSession);
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginStatus.textContent = 'Signing in...';
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      loginStatus.textContent = error ? `Error: ${error.message}` : '';
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      await supabase.auth.signOut();
+    });
+
+    async function compressImage(file, maxWidth = 1800, quality = 0.84) {
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, maxWidth / bitmap.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(bitmap.width * scale);
+      canvas.height = Math.round(bitmap.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      return new Promise((resolve) => {
+        canvas.toBlob((blob) => resolve(blob || file), 'image/jpeg', quality);
+      });
+    }
+
+    postForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      publishBtn.disabled = true;
+      publishStatus.textContent = 'Preparing and uploading photo...';
+
+      try {
+        const rawFile = document.getElementById('photo-input').files[0];
+        const fileToUpload = await compressImage(rawFile);
+        const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+        const filePath = `posts/${fileName}`;
+
+        const { error: uploadError } = await supabase.storage
+          .from('archive-photos')
+          .upload(filePath, fileToUpload, {
+            contentType: 'image/jpeg',
+            cacheControl: '3600',
+            upsert: false
+          });
+
+        if (uploadError) throw uploadError;
+
+        const { data: publicUrlData } = supabase.storage
+          .from('archive-photos')
+          .getPublicUrl(filePath);
+
+        const newPost = {
+          title: document.getElementById('title-input').value.trim(),
+          location: document.getElementById('location-input').value.trim() || null,
+          taken_date: document.getElementById('date-input').value || null,
+          series: document.getElementById('series-input').value.trim() || null,
+          story: document.getElementById('story-input').value.trim(),
+          image_url: publicUrlData.publicUrl
+        };
+
+        const { error: insertError } = await supabase
+          .from('posts')
+          .insert([newPost])
+          .select();
+
+        if (insertError) throw insertError;
+
+        publishStatus.textContent = 'Published! Your story is now live.';
+        postForm.reset();
+      } catch (err) {
+        publishStatus.textContent = `Upload failed: ${err.message}`;
+      } finally {
+        publishBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
