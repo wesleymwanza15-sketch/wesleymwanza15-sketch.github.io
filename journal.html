@@ -135,6 +135,16 @@
       border: 1px solid #1f1f1f;
     }
 
+    .gallery {
+      display: grid;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .gallery img {
+      margin-bottom: 0;
+    }
+
     .entry h2 {
       font-family: Georgia, "Times New Roman", serif;
       font-weight: normal;
@@ -190,6 +200,13 @@
     let allPosts = [];
     let activeSeries = 'All';
 
+    function getPostImages(post) {
+      if (Array.isArray(post.image_urls) && post.image_urls.length) {
+        return post.image_urls.filter(Boolean);
+      }
+      return post.image_url ? [post.image_url] : [];
+    }
+
     function renderPosts(postsToShow) {
       feed.className = '';
       feed.innerHTML = '';
@@ -204,10 +221,25 @@
         const article = document.createElement('article');
         article.className = 'entry';
 
-        const img = document.createElement('img');
-        img.src = post.image_url;
-        img.alt = post.title || 'Journal photograph';
-        img.loading = 'lazy';
+        const images = getPostImages(post);
+        if (images.length === 1) {
+          const img = document.createElement('img');
+          img.src = images[0];
+          img.alt = post.title || 'Journal photograph';
+          img.loading = 'lazy';
+          article.appendChild(img);
+        } else if (images.length > 1) {
+          const gallery = document.createElement('div');
+          gallery.className = 'gallery';
+          for (const url of images) {
+            const img = document.createElement('img');
+            img.src = url;
+            img.alt = post.title || 'Journal photograph';
+            img.loading = 'lazy';
+            gallery.appendChild(img);
+          }
+          article.appendChild(gallery);
+        }
 
         const h2 = document.createElement('h2');
         h2.textContent = post.title || 'Untitled Story';
@@ -221,7 +253,7 @@
         story.className = 'story';
         story.textContent = post.story || '';
 
-        article.append(img, h2, meta, story);
+        article.append(h2, meta, story);
         feed.appendChild(article);
       }
     }
