@@ -41,7 +41,6 @@
       overflow-x: clip;
     }
 
-    /* Reading progress hairline */
     .progress-track {
       position: fixed;
       top: 0;
@@ -60,7 +59,6 @@
       transition: width 0.08s linear;
     }
 
-    /* Sticky glass topbar */
     .topbar {
       position: sticky;
       top: 0.5rem;
@@ -137,7 +135,6 @@
       color: var(--accent);
     }
 
-    /* Editorial header */
     .page-header {
       margin-bottom: 1.75rem;
       padding-bottom: 1.5rem;
@@ -165,31 +162,40 @@
     }
 
     .subtitle {
-      margin: 0 0 1rem;
+      margin: 0 0 1.25rem;
       color: var(--muted);
       font-size: 0.98rem;
       max-width: 62ch;
     }
 
-    .designer-credit {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.82rem;
-      color: var(--muted);
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
+    .photographer-speech {
+      padding: 1.15rem 1.25rem;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(214, 179, 112, 0.06), rgba(23, 23, 23, 0.92));
+      border: 1px solid rgba(214, 179, 112, 0.22);
+      border-left: 3px solid var(--accent);
     }
 
-    .designer-credit strong {
-      color: var(--text);
-      font-weight: 600;
+    .speech-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
     }
 
-    /* Controls bar */
+    .photographer-speech p {
+      margin: 0 0 0.8rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.96rem;
+      line-height: 1.72;
+      color: #eae5dc;
+    }
+
+    .photographer-speech p:last-child {
+      margin-bottom: 0;
+    }
+
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -236,7 +242,6 @@
       letter-spacing: 0.03em;
     }
 
-    /* Entries */
     .entry {
       margin-bottom: 3.5rem;
       padding-bottom: 2.75rem;
@@ -359,7 +364,6 @@
       text-align: center;
     }
 
-    /* Footer */
     .archive-footer {
       margin-top: 4rem;
       padding-top: 1.75rem;
@@ -395,7 +399,6 @@
       color: var(--accent);
     }
 
-    /* Lightbox modal */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -506,11 +509,19 @@
     <p class="subtitle">
       Field frames, series notes, and living moments archived across places, light, and time. Tap any frame to inspect full-screen.
     </p>
-    <div class="designer-credit">
-      <span>Designed &amp; crafted by</span>
-      <strong>phoenix view Media</strong>
-      <span>• Visual Archivist &amp; Developer</span>
-    </div>
+
+    <blockquote class="photographer-speech" aria-label="Speech of a passing photographer">
+      <div class="speech-label">Speech of a Passing Photographer</div>
+      <p>
+        To be a passing photographer is not to claim a scene as yours, nor to stand above the world with a lens like a judge. It is to walk through streets, corridors, forests, and quiet hours with open eyes, knowing that every second you witness is already on its way to becoming history.
+      </p>
+      <p>
+        A photograph is a small act of resistance against forgetting. Light shifts, crowds disperse, walls weather, hands grow older, and the ordinary things we step past every day quietly vanish from view. What feels routine in the present often becomes the exact proof of how we lived, worked, loved, and endured tomorrow.
+      </p>
+      <p>
+        We keep these memories documented not out of vanity, but out of reverence—for the human dignity in unposed moments, for the craft in everyday labor, and for the stories that would otherwise dissolve into silence. A passing photographer simply pauses long enough to hold a breath of time steady, so someone else—now or years from now—can still feel the weight of being there.
+      </p>
+    </blockquote>
   </header>
 
   <div class="controls-bar">
@@ -522,12 +533,11 @@
 
   <footer class="archive-footer">
     <div>
-      Designed by <strong>phoenix view Media</strong> — Custom interactive visual stories &amp; archive.
+      <strong>phoenix view Media</strong> — Custom interactive visual stories &amp; archive.
     </div>
     <button type="button" class="top-btn" id="scroll-top-btn">↑ Back to Top</button>
   </footer>
 
-  <!-- Interactive Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <div class="lightbox-top">
       <div class="lightbox-caption" id="lightbox-caption">Frame</div>
@@ -569,7 +579,6 @@
     let lightboxItems = [];
     let lightboxIndex = 0;
 
-    // Scroll progress bar
     window.addEventListener('scroll', () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
