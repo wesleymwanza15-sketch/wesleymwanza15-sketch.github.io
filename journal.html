@@ -16,7 +16,7 @@
       --muted: #a6a199;
       --accent: #d6b370;
       --accent-soft: rgba(214, 179, 112, 0.14);
-      --glass: rgba(17, 17, 17, 0.78);
+      --glass: rgba(17, 17, 17, 0.72);
     }
 
     * {
@@ -39,6 +39,26 @@
         var(--bg);
       color: var(--text);
       overflow-x: clip;
+    }
+
+    /* Full-page ambient particle canvas */
+    #ambient-particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .progress-track,
+    .topbar,
+    .page-header,
+    .controls-bar,
+    #feed,
+    .archive-footer {
+      position: relative;
+      z-index: 2;
     }
 
     .progress-track {
@@ -125,7 +145,7 @@
       padding: 0.32rem 0.68rem;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: rgba(23, 23, 23, 0.75);
       transition: all 0.2s ease;
       white-space: nowrap;
     }
@@ -168,12 +188,24 @@
       max-width: 62ch;
     }
 
+    /* Inspiring collapsible speech card */
     .photographer-speech {
       padding: 1.15rem 1.25rem;
       border-radius: 12px;
-      background: linear-gradient(180deg, rgba(214, 179, 112, 0.06), rgba(23, 23, 23, 0.92));
-      border: 1px solid rgba(214, 179, 112, 0.22);
+      background: linear-gradient(180deg, rgba(214, 179, 112, 0.08), rgba(23, 23, 23, 0.78));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(214, 179, 112, 0.25);
       border-left: 3px solid var(--accent);
+    }
+
+    .speech-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.55rem;
     }
 
     .speech-label {
@@ -181,18 +213,63 @@
       text-transform: uppercase;
       letter-spacing: 0.11em;
       color: var(--accent);
-      margin-bottom: 0.55rem;
     }
 
-    .photographer-speech p {
-      margin: 0 0 0.8rem;
+    .speech-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(214, 179, 112, 0.4);
+      border-radius: 999px;
+      padding: 0.34rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .speech-toggle-btn:hover {
+      background: var(--accent);
+      color: #111111;
+      transform: translateY(-1px);
+    }
+
+    .speech-teaser {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #f3f1ed;
+    }
+
+    .speech-full {
+      display: none;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(214, 179, 112, 0.18);
+    }
+
+    .photographer-speech.is-open .speech-full {
+      display: block;
+      animation: speechReveal 0.35s ease;
+    }
+
+    @keyframes speechReveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .speech-full p {
+      margin: 0 0 0.85rem;
       font-family: Georgia, "Times New Roman", serif;
       font-size: 0.96rem;
-      line-height: 1.72;
-      color: #eae5dc;
+      line-height: 1.74;
+      color: #e6e0d4;
     }
 
-    .photographer-speech p:last-child {
+    .speech-full p:last-child {
       margin-bottom: 0;
     }
 
@@ -212,7 +289,8 @@
     }
 
     .filter-btn {
-      background: var(--surface);
+      background: rgba(23, 23, 23, 0.78);
+      backdrop-filter: blur(6px);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -384,7 +462,7 @@
     }
 
     .top-btn {
-      background: var(--surface);
+      background: rgba(23, 23, 23, 0.78);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -490,6 +568,8 @@
   </style>
 </head>
 <body>
+  <canvas id="ambient-particles" aria-hidden="true"></canvas>
+
   <div class="progress-track" aria-hidden="true">
     <div class="progress-bar" id="progress-bar"></div>
   </div>
@@ -510,18 +590,37 @@
       Field frames, series notes, and living moments archived across places, light, and time. Tap any frame to inspect full-screen.
     </p>
 
-    <blockquote class="photographer-speech" aria-label="Speech of a passing photographer">
-      <div class="speech-label">Speech of a Passing Photographer</div>
-      <p>
-        To be a passing photographer is not to claim a scene as yours, nor to stand above the world with a lens like a judge. It is to walk through streets, corridors, forests, and quiet hours with open eyes, knowing that every second you witness is already on its way to becoming history.
+    <section class="photographer-speech" id="speech-card" aria-label="Speech of a passing photographer">
+      <div class="speech-header">
+        <div class="speech-label">Speech of a Passing Photographer</div>
+        <button
+          type="button"
+          class="speech-toggle-btn"
+          id="speech-toggle-btn"
+          aria-expanded="false"
+          aria-controls="speech-full"
+        >
+          <span id="speech-toggle-text">Read the Full Speech</span>
+          <span id="speech-toggle-icon" aria-hidden="true">↓</span>
+        </button>
+      </div>
+
+      <p class="speech-teaser">
+        “Every second you witness is already on its way to becoming history—why a passing photographer pauses to rescue fleeting life from silence.”
       </p>
-      <p>
-        A photograph is a small act of resistance against forgetting. Light shifts, crowds disperse, walls weather, hands grow older, and the ordinary things we step past every day quietly vanish from view. What feels routine in the present often becomes the exact proof of how we lived, worked, loved, and endured tomorrow.
-      </p>
-      <p>
-        We keep these memories documented not out of vanity, but out of reverence—for the human dignity in unposed moments, for the craft in everyday labor, and for the stories that would otherwise dissolve into silence. A passing photographer simply pauses long enough to hold a breath of time steady, so someone else—now or years from now—can still feel the weight of being there.
-      </p>
-    </blockquote>
+
+      <div class="speech-full" id="speech-full">
+        <p>
+          To be a passing photographer is not to claim a scene as yours, nor to stand above the world with a lens like a judge. It is to walk through streets, corridors, forests, and quiet hours with open eyes, knowing that every second you witness is already on its way to becoming history.
+        </p>
+        <p>
+          A photograph is a small act of resistance against forgetting. Light shifts, crowds disperse, walls weather, hands grow older, and the ordinary things we step past every day quietly vanish from view. What feels routine in the present often becomes the exact proof of how we lived, worked, loved, and endured tomorrow.
+        </p>
+        <p>
+          We keep these memories documented not out of vanity, but out of reverence—for the human dignity in unposed moments, for the craft in everyday labor, and for the stories that would otherwise dissolve into silence. A passing photographer simply pauses long enough to hold a breath of time steady, so someone else—now or years from now—can still feel the weight of being there.
+        </p>
+      </div>
+    </section>
   </header>
 
   <div class="controls-bar">
@@ -552,6 +651,142 @@
       <button type="button" class="nav-btn" id="next-frame-btn">Next →</button>
     </div>
   </div>
+
+  <script>
+    (() => {
+      // Collapsible speech card
+      const speechCard = document.getElementById('speech-card');
+      const speechBtn = document.getElementById('speech-toggle-btn');
+      const speechText = document.getElementById('speech-toggle-text');
+      const speechIcon = document.getElementById('speech-toggle-icon');
+
+      if (speechCard && speechBtn) {
+        speechBtn.addEventListener('click', () => {
+          const isOpen = speechCard.classList.toggle('is-open');
+          speechBtn.setAttribute('aria-expanded', String(isOpen));
+          if (speechText) {
+            speechText.textContent = isOpen ? 'Hide Speech' : 'Read the Full Speech';
+          }
+          if (speechIcon) {
+            speechIcon.textContent = isOpen ? '↑' : '↓';
+          }
+        });
+      }
+
+      // Full-page ambient particle canvas
+      const canvas = document.getElementById('ambient-particles');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let particles = [];
+      const pointer = { x: null, y: null };
+
+      function createParticle() {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.34,
+          vy: (Math.random() - 0.5) * 0.34,
+          r: 1.1 + Math.random() * 1.9,
+          alpha: 0.25 + Math.random() * 0.55
+        };
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = width < 640 ? 28 : 52;
+        if (!particles.length) {
+          particles = Array.from({ length: targetCount }, () => createParticle());
+        } else if (particles.length !== targetCount) {
+          particles = Array.from({ length: targetCount }, (_, i) => particles[i] || createParticle());
+        }
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', () => {
+        pointer.x = null;
+        pointer.y = null;
+      });
+
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+
+      function step() {
+        ctx.clearRect(0, 0, width, height);
+        const linkDist = width < 640 ? 95 : 130;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          if (pointer.x !== null && pointer.y !== null) {
+            const dx = pointer.x - p.x;
+            const dy = pointer.y - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 0 && dist < 140) {
+              p.vx += (dx / dist) * 0.004;
+              p.vy += (dy / dist) * 0.004;
+            }
+          }
+
+          const speed = Math.hypot(p.vx, p.vy);
+          const maxSpeed = 0.65;
+          if (speed > maxSpeed) {
+            p.vx = (p.vx / speed) * maxSpeed;
+            p.vy = (p.vy / speed) * maxSpeed;
+          }
+
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < -12) p.x = width + 12;
+          if (p.x > width + 12) p.x = -12;
+          if (p.y < -12) p.y = height + 12;
+          if (p.y > height + 12) p.y = -12;
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < linkDist) {
+              const lineAlpha = (1 - dist / linkDist) * 0.16;
+              ctx.strokeStyle = `rgba(214, 179, 112, ${lineAlpha.toFixed(3)})`;
+              ctx.lineWidth = 0.75;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.fillStyle = `rgba(243, 224, 182, ${p.alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      requestAnimationFrame(step);
+    })();
+  </script>
 
   <script type="module">
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
