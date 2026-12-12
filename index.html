@@ -172,50 +172,53 @@
     /* ===== FLOATING EDITORIAL HEADER ===== */
     .floating-header {
       position: fixed;
-      top: 20px;
+      top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 48px);
-      max-width: 1320px;
-      background: rgba(10, 10, 14, 0.82);
+      width: auto;
+      max-width: calc(100% - 28px);
+      background: rgba(10, 10, 14, 0.84);
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid rgba(197, 160, 89, 0.3);
-      border-radius: 8px;
-      padding: 12px 24px;
-      display: flex;
-      justify-content: space-between;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      border-radius: 999px;
+      padding: 7px 14px;
+      display: inline-flex;
+      justify-content: center;
       align-items: center;
+      gap: 10px;
       z-index: 1000;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
       transition: var(--transition);
     }
     [data-theme="light"] .floating-header {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
     }
     .header-brand {
       font-family: var(--font-serif);
-      font-size: 1.02rem;
+      font-size: 0.78rem;
       letter-spacing: 0.08em;
       color: var(--accent-gold);
       text-decoration: none;
       text-transform: uppercase;
       white-space: nowrap;
+      padding: 2px 4px;
     }
     .header-nav {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       list-style: none;
     }
     .header-nav a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       text-transform: uppercase;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.1em;
       font-weight: 500;
       transition: var(--transition);
+      white-space: nowrap;
     }
     .header-nav a:hover {
       color: var(--accent-gold-light);
@@ -223,18 +226,19 @@
     .header-action-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .header-press-btn {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: var(--text-main);
-      padding: 6px 12px;
-      border-radius: 4px;
-      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.64rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
       transition: var(--transition);
     }
     .header-press-btn:hover {
@@ -245,12 +249,13 @@
       background: rgba(197, 160, 89, 0.14);
       border: 1px solid rgba(197, 160, 89, 0.55);
       color: var(--accent-gold-light);
-      padding: 6px 13px;
-      border-radius: 4px;
-      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.64rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
       transition: var(--transition);
     }
     .header-commission-btn:hover {
@@ -259,18 +264,30 @@
     }
     @media (max-width: 1120px) {
       .header-nav { display: none; }
+      .floating-header {
+        top: 10px;
+        padding: 5px 12px;
+        gap: 6px;
+      }
+      .header-brand {
+        font-size: 0.72rem;
+        letter-spacing: 0.07em;
+      }
+      .header-action-group {
+        display: none;
+      }
     }
 
     /* Mobile Sticky Quick-Jump Pill Bar */
     .mobile-quick-nav {
       display: none;
       position: fixed;
-      top: 76px;
+      top: 46px;
       left: 0; right: 0;
       background: rgba(10, 10, 14, 0.92);
       backdrop-filter: var(--glass-blur);
       border-bottom: 1px solid rgba(197, 160, 89, 0.25);
-      padding: 10px 14px;
+      padding: 8px 14px;
       z-index: 998;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
