@@ -37,6 +37,73 @@
     .status { margin-top: 0.75rem; font-size: 0.95rem; color: #9be7a8; }
     .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
     .topbar button { width: auto; padding: 0.45rem 0.9rem; font-size: 0.85rem; }
+
+    #manage-posts {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #262626;
+    }
+    #manage-posts h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.25rem;
+    }
+    .manage-hint {
+      color: #a3a3a3;
+      font-size: 0.9rem;
+      margin: 0 0 1rem;
+    }
+    .post-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid #222;
+    }
+    .post-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+    .post-thumb {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+      border: 1px solid #2a2a2a;
+      background: #1b1b1b;
+    }
+    .post-text {
+      min-width: 0;
+    }
+    .post-title {
+      font-weight: 600;
+      color: #f4f4f4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .post-meta {
+      font-size: 0.8rem;
+      color: #a3a3a3;
+      margin-top: 0.15rem;
+    }
+    .delete-btn {
+      width: auto;
+      margin: 0;
+      background: #2a1414;
+      color: #ff8a8a;
+      border: 1px solid #5c2626;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .delete-btn:hover {
+      background: #3a1a1a;
+    }
   </style>
 </head>
 <body>
@@ -81,6 +148,13 @@
     <div id="publish-status" class="status"></div>
   </form>
 
+  <!-- Manage Published Stories (Only visible after sign-in) -->
+  <section id="manage-posts" class="hidden">
+    <h2>Published Stories</h2>
+    <p class="manage-hint">Delete any post that has the wrong image or needs to be removed.</p>
+    <div id="admin-posts-list" style="color: #a3a3a3;">Loading stories...</div>
+  </section>
+
   <script type="module">
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
@@ -90,16 +164,119 @@
 
     const loginForm = document.getElementById('login-form');
     const postForm = document.getElementById('post-form');
+    const manageSection = document.getElementById('manage-posts');
+    const listEl = document.getElementById('admin-posts-list');
     const logoutBtn = document.getElementById('logout-btn');
     const loginStatus = document.getElementById('login-status');
     const publishStatus = document.getElementById('publish-status');
     const publishBtn = document.getElementById('publish-btn');
 
+    function extractStoragePath(imageUrl) {
+      if (!imageUrl) return null;
+      const marker = '/object/public/archive-photos/';
+      const idx = imageUrl.indexOf(marker);
+      if (idx === -1) return null;
+      return decodeURIComponent(imageUrl.slice(idx + marker.length).split('?')[0]);
+    }
+
+    async function loadAdminPosts() {
+      listEl.textContent = 'Loading stories...';
+
+      const { data: posts, error } = await supabase
+        .from('posts')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        listEl.textContent = `Could not load stories: ${error.message}`;
+        return;
+      }
+
+      if (!posts || !posts.length) {
+        listEl.textContent = 'No published stories yet.';
+        return;
+      }
+
+      listEl.innerHTML = '';
+
+      for (const post of posts) {
+        const row = document.createElement('div');
+        row.className = 'post-row';
+
+        const info = document.createElement('div');
+        info.className = 'post-info';
+
+        if (post.image_url) {
+          const thumb = document.createElement('img');
+          thumb.src = post.image_url;
+          thumb.alt = post.title || 'Story thumbnail';
+          thumb.className = 'post-thumb';
+          thumb.loading = 'lazy';
+          info.appendChild(thumb);
+        }
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'post-text';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'post-title';
+        titleEl.textContent = post.title || 'Untitled Story';
+
+        const metaEl = document.createElement('div');
+        metaEl.className = 'post-meta';
+        metaEl.textContent = [post.series, post.location, post.taken_date].filter(Boolean).join(' • ') || 'Published';
+
+        textWrap.append(titleEl, metaEl);
+        info.appendChild(textWrap);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'delete-btn';
+        delBtn.textContent = 'Delete';
+
+        delBtn.addEventListener('click', async () => {
+          const ok = window.confirm(`Delete "${post.title || 'this story'}"?`);
+          if (!ok) return;
+
+          delBtn.disabled = true;
+          delBtn.textContent = 'Deleting...';
+
+          const { error: delError } = await supabase
+            .from('posts')
+            .delete()
+            .eq('id', post.id);
+
+          if (delError) {
+            delBtn.disabled = false;
+            delBtn.textContent = 'Delete';
+            publishStatus.textContent = `Delete failed: ${delError.message}`;
+            return;
+          }
+
+          const storagePath = extractStoragePath(post.image_url);
+          if (storagePath) {
+            await supabase.storage.from('archive-photos').remove([storagePath]);
+          }
+
+          publishStatus.textContent = 'Post deleted.';
+          await loadAdminPosts();
+        });
+
+        row.append(info, delBtn);
+        listEl.appendChild(row);
+      }
+    }
+
     function syncAuthUI(session) {
       const isLoggedIn = Boolean(session);
       loginForm.classList.toggle('hidden', isLoggedIn);
       postForm.classList.toggle('hidden', !isLoggedIn);
+      manageSection.classList.toggle('hidden', !isLoggedIn);
       logoutBtn.classList.toggle('hidden', !isLoggedIn);
+
+      if (isLoggedIn) {
+        loadAdminPosts();
+      }
     }
 
     const { data: { session } } = await supabase.auth.getSession();
@@ -179,6 +356,7 @@
 
         publishStatus.textContent = 'Published! Your story is now live.';
         postForm.reset();
+        await loadAdminPosts();
       } catch (err) {
         publishStatus.textContent = `Upload failed: ${err.message}`;
       } finally {
