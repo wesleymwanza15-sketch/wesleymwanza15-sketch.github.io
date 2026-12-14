@@ -405,6 +405,7 @@
       scroll-behavior: smooth;
       scrollbar-width: none;
       -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
     }
 
     .slider-track::-webkit-scrollbar {
@@ -415,6 +416,7 @@
       flex: 0 0 100%;
       width: 100%;
       scroll-snap-align: start;
+      scroll-snap-stop: always;
       position: relative;
       cursor: zoom-in;
     }
@@ -546,12 +548,37 @@
       letter-spacing: 0.02em;
     }
 
+    .story-wrap {
+      max-width: 68ch;
+    }
+
     .story {
       white-space: pre-line;
       line-height: 1.74;
       color: #e6e2da;
       margin: 0;
-      max-width: 68ch;
+    }
+
+    .read-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.65rem;
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(214, 179, 112, 0.35);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .read-more-btn:hover {
+      background: var(--accent);
+      color: #111111;
+      transform: translateY(-1px);
     }
 
     .post-credits {
@@ -951,8 +978,10 @@
     const prevFrameBtn = document.getElementById('prev-frame-btn');
     const nextFrameBtn = document.getElementById('next-frame-btn');
 
+    const STORY_PREVIEW_LIMIT = 340;
+
     let allPosts = [];
-    let activeSeries = 'All';
+    let activeSeries = 'all';
     let lightboxItems = [];
     let lightboxIndex = 0;
 
@@ -1025,11 +1054,32 @@
       }
     });
 
+    function normalizeSeries(value) {
+      return (value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    function formatSeriesLabel(value) {
+      const cleaned = (value || '').trim().replace(/\s+/g, ' ');
+      if (!cleaned) return '';
+      if (cleaned === cleaned.toLowerCase()) {
+        return cleaned.replace(/\b\w/g, (ch) => ch.toUpperCase());
+      }
+      return cleaned;
+    }
+
     function getPostImages(post) {
       if (Array.isArray(post.image_urls) && post.image_urls.length) {
         return post.image_urls.filter(Boolean);
       }
       return post.image_url ? [post.image_url] : [];
+    }
+
+    function getShortExcerpt(text, limit = STORY_PREVIEW_LIMIT) {
+      const clean = (text || '').trim();
+      if (clean.length <= limit) return clean;
+      const slice = clean.slice(0, limit);
+      const lastSpace = slice.lastIndexOf(' ');
+      return `${(lastSpace > 180 ? slice.slice(0, lastSpace) : slice).trim()}…`;
     }
 
     function buildSlider(images, galleryItems) {
@@ -1204,16 +1254,42 @@
           head.appendChild(pill);
         }
 
-        const metaParts = [post.series, post.location, post.taken_date].filter(Boolean);
+        const formattedSeries = formatSeriesLabel(post.series);
+        const metaParts = [formattedSeries, post.location, post.taken_date].filter(Boolean);
         const meta = document.createElement('div');
         meta.className = 'meta';
         meta.textContent = metaParts.join(' • ');
 
+        const fullStoryText = (post.story || '').trim();
+        const isLongStory = fullStoryText.length > STORY_PREVIEW_LIMIT;
+
+        const storyWrap = document.createElement('div');
+        storyWrap.className = 'story-wrap';
+
         const story = document.createElement('p');
         story.className = 'story';
-        story.textContent = post.story || '';
+        story.textContent = isLongStory ? getShortExcerpt(fullStoryText) : fullStoryText;
+        storyWrap.appendChild(story);
 
-        article.append(head, meta, story);
+        if (isLongStory) {
+          let expanded = false;
+          const readMoreBtn = document.createElement('button');
+          readMoreBtn.type = 'button';
+          readMoreBtn.className = 'read-more-btn';
+          readMoreBtn.textContent = 'Read more ↓';
+          readMoreBtn.setAttribute('aria-expanded', 'false');
+
+          readMoreBtn.addEventListener('click', () => {
+            expanded = !expanded;
+            story.textContent = expanded ? fullStoryText : getShortExcerpt(fullStoryText);
+            readMoreBtn.textContent = expanded ? 'Show less ↑' : 'Read more ↓';
+            readMoreBtn.setAttribute('aria-expanded', String(expanded));
+          });
+
+          storyWrap.appendChild(readMoreBtn);
+        }
+
+        article.append(head, meta, storyWrap);
 
         const photoCredit = (post.photographer_credit || '').trim();
         const writerCredit = (post.writer_credit || '').trim();
@@ -1257,11 +1333,20 @@
     }
 
     function renderFilters(posts) {
-      const seriesList = [...new Set(
-        posts.map((p) => (p.series || '').trim()).filter(Boolean)
-      )];
+      const seenKeys = new Set();
+      const seriesOptions = [];
 
-      if (!seriesList.length) {
+      for (const p of posts) {
+        const key = normalizeSeries(p.series);
+        if (!key || seenKeys.has(key)) continue;
+        seenKeys.add(key);
+        seriesOptions.push({
+          key,
+          label: formatSeriesLabel(p.series)
+        });
+      }
+
+      if (!seriesOptions.length) {
         filtersEl.hidden = true;
         return;
       }
@@ -1269,18 +1354,18 @@
       filtersEl.innerHTML = '';
       filtersEl.hidden = false;
 
-      const options = ['All', ...seriesList];
-      for (const label of options) {
+      const options = [{ key: 'all', label: 'All' }, ...seriesOptions];
+      for (const opt of options) {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `filter-btn${label === activeSeries ? ' active' : ''}`;
-        btn.textContent = label;
+        btn.className = `filter-btn${opt.key === activeSeries ? ' active' : ''}`;
+        btn.textContent = opt.label;
         btn.addEventListener('click', () => {
-          activeSeries = label;
+          activeSeries = opt.key;
           renderFilters(allPosts);
-          const filtered = activeSeries === 'All'
+          const filtered = activeSeries === 'all'
             ? allPosts
-            : allPosts.filter((p) => (p.series || '').trim() === activeSeries);
+            : allPosts.filter((p) => normalizeSeries(p.series) === activeSeries);
           renderPosts(filtered);
         });
         filtersEl.appendChild(btn);
