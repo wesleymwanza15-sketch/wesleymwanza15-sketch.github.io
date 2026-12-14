@@ -201,6 +201,12 @@
     <label>Series / Tag
       <input type="text" id="series-input" placeholder="e.g., City Series" />
     </label>
+    <label>Photographer Credit
+      <input type="text" id="photographer-input" placeholder="e.g., Ben Wesley Mwanza (@Phoenix_view_bwm)" />
+    </label>
+    <label>Writer / Publisher Credit
+      <input type="text" id="writer-input" placeholder="e.g., Written & Published by phoenix_view_bwm media" />
+    </label>
     <label>Story & Details
       <textarea id="story-input" rows="6" placeholder="Write the story behind these frames..." required></textarea>
     </label>
@@ -224,6 +230,12 @@
     </label>
     <label>Series / Tag
       <input type="text" id="edit-series" />
+    </label>
+    <label>Photographer Credit
+      <input type="text" id="edit-photographer" placeholder="e.g., Ben Wesley Mwanza (@Phoenix_view_bwm)" />
+    </label>
+    <label>Writer / Publisher Credit
+      <input type="text" id="edit-writer" placeholder="e.g., Written & Published by phoenix_view_bwm media" />
     </label>
     <label>Story & Details
       <textarea id="edit-story" rows="6" required></textarea>
@@ -368,6 +380,8 @@
       document.getElementById('edit-location').value = post.location || '';
       document.getElementById('edit-date').value = post.taken_date || '';
       document.getElementById('edit-series').value = post.series || '';
+      document.getElementById('edit-photographer').value = post.photographer_credit || '';
+      document.getElementById('edit-writer').value = post.writer_credit || '';
       document.getElementById('edit-story').value = post.story || '';
       document.getElementById('edit-photo-input').value = '';
       editStatus.textContent = '';
@@ -403,6 +417,8 @@
           location: document.getElementById('edit-location').value.trim() || null,
           taken_date: document.getElementById('edit-date').value || null,
           series: document.getElementById('edit-series').value.trim() || null,
+          photographer_credit: document.getElementById('edit-photographer').value.trim() || null,
+          writer_credit: document.getElementById('edit-writer').value.trim() || null,
           story: document.getElementById('edit-story').value.trim(),
           ...(images.length ? { image_url: images[0], image_urls: images } : {})
         };
@@ -576,6 +592,8 @@
           location: document.getElementById('location-input').value.trim() || null,
           taken_date: document.getElementById('date-input').value || null,
           series: document.getElementById('series-input').value.trim() || null,
+          photographer_credit: document.getElementById('photographer-input').value.trim() || null,
+          writer_credit: document.getElementById('writer-input').value.trim() || null,
           story: document.getElementById('story-input').value.trim(),
           image_url: uploadedUrls[0],
           image_urls: uploadedUrls
