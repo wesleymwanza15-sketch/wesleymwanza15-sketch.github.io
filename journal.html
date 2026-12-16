@@ -998,7 +998,7 @@
     </div>
     <div class="topbar-actions">
       <button type="button" class="sound-btn" id="soundscape-btn" aria-pressed="false">
-        ♪ Soundscape: Off
+        ♪ My Little Sparrow: Off
       </button>
       <a class="back-link" href="index.html">← Portfolio</a>
     </div>
@@ -1128,64 +1128,32 @@
         });
       }
 
-      // Optional Web Audio soft ambient soundscape
+      // Coraline Wade — My Little Sparrow background track
       const soundBtn = document.getElementById('soundscape-btn');
-      let audioCtx = null;
-      let soundNodes = [];
+      const bgAudio = new Audio('https://wesleymwanza15-sketch.github.io/audio/coraline-wade-my-little-sparrow.mp3');
+      bgAudio.loop = true;
+      bgAudio.preload = 'metadata';
+      bgAudio.volume = 0.35;
+
       let isSoundPlaying = false;
 
       function startSoundscape() {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        audioCtx = audioCtx || new AudioContextClass();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        const masterGain = audioCtx.createGain();
-        masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        masterGain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 1.5);
-        masterGain.connect(audioCtx.destination);
-
-        // Warm low fifth & octave drone
-        const freqs = [110, 164.81, 220];
-        const oscs = freqs.map((f, i) => {
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = i === 0 ? 'sine' : 'triangle';
-          osc.frequency.setValueAtTime(f, audioCtx.currentTime);
-          g.gain.setValueAtTime(i === 0 ? 0.45 : 0.16, audioCtx.currentTime);
-          osc.connect(g);
-          g.connect(masterGain);
-          osc.start();
-          return osc;
+        bgAudio.play().then(() => {
+          isSoundPlaying = true;
+          soundBtn.classList.add('is-playing');
+          soundBtn.setAttribute('aria-pressed', 'true');
+          soundBtn.textContent = '♪ My Little Sparrow: On';
+        }).catch((err) => {
+          console.error('Could not play audio:', err);
         });
-
-        soundNodes = [...oscs, masterGain];
-        isSoundPlaying = true;
-        soundBtn.classList.add('is-playing');
-        soundBtn.setAttribute('aria-pressed', 'true');
-        soundBtn.textContent = '♪ Soundscape: On';
       }
 
       function stopSoundscape() {
-        if (audioCtx && soundNodes.length) {
-          const masterGain = soundNodes[soundNodes.length - 1];
-          try {
-            masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.25);
-          } catch (_) {}
-          setTimeout(() => {
-            soundNodes.forEach((n) => {
-              if (typeof n.stop === 'function') {
-                try { n.stop(); } catch (_) {}
-              }
-              try { n.disconnect(); } catch (_) {}
-            });
-            soundNodes = [];
-          }, 600);
-        }
+        bgAudio.pause();
         isSoundPlaying = false;
         soundBtn.classList.remove('is-playing');
         soundBtn.setAttribute('aria-pressed', 'false');
-        soundBtn.textContent = '♪ Soundscape: Off';
+        soundBtn.textContent = '♪ My Little Sparrow: Off';
       }
 
       if (soundBtn) {
@@ -1860,7 +1828,6 @@
 
         article.append(head, meta, storyWrap);
 
-        // Witnessed reaction + Reader Note drawer
         const engagementBar = document.createElement('div');
         engagementBar.className = 'engagement-bar';
 
