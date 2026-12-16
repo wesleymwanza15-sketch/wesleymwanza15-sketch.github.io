@@ -17,16 +17,16 @@
   <style>
     :root {
       --bg: #111111;
-      --surface: #171717;
-      --surface-elevated: #1c1c1c;
-      --surface-hover: #242424;
-      --border: #262626;
-      --border-soft: #1f1f1f;
+      --surface: rgba(23, 23, 27, 0.56);
+      --surface-elevated: rgba(28, 28, 34, 0.72);
+      --surface-hover: rgba(36, 36, 44, 0.82);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-soft: rgba(255, 255, 255, 0.08);
       --text: #f3f1ed;
-      --muted: #a6a199;
+      --muted: #c2bdb4;
       --accent: #d6b370;
-      --accent-soft: rgba(214, 179, 112, 0.14);
-      --glass: rgba(17, 17, 17, 0.72);
+      --accent-soft: rgba(214, 179, 112, 0.16);
+      --glass: rgba(16, 18, 24, 0.48);
     }
 
     * {
@@ -43,12 +43,51 @@
       margin: 0 auto;
       padding: 1.5rem 1.15rem 4.5rem;
       line-height: 1.65;
-      background:
-        radial-gradient(circle at 85% 0%, rgba(214, 179, 112, 0.06), transparent 42%),
-        radial-gradient(circle at 10% 18%, rgba(255, 255, 255, 0.025), transparent 38%),
-        var(--bg);
+      background: transparent;
       color: var(--text);
       overflow-x: clip;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* 3-image full-screen background crossfade with Phoenix View Media hero transparency */
+    .hero-bg-slideshow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #0d1016;
+    }
+
+    .hero-bg-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 2.4s ease-in-out, transform 9s ease-out;
+      will-change: opacity, transform;
+    }
+
+    .hero-bg-slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 13, 20, 0.44) 0%,
+        rgba(10, 13, 20, 0.64) 45%,
+        rgba(10, 13, 20, 0.78) 100%
+      );
     }
 
     /* Full-page ambient particle canvas */
@@ -77,7 +116,7 @@
       left: 0;
       width: 100%;
       height: 2px;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.06);
       z-index: 60;
       pointer-events: none;
     }
@@ -101,8 +140,8 @@
       margin-bottom: 2.25rem;
       border-radius: 12px;
       background: var(--glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       font-size: 0.88rem;
     }
@@ -155,7 +194,7 @@
       padding: 0.32rem 0.68rem;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: rgba(23, 23, 23, 0.75);
+      background: rgba(16, 18, 24, 0.55);
       transition: all 0.2s ease;
       white-space: nowrap;
     }
@@ -167,8 +206,12 @@
 
     .page-header {
       margin-bottom: 1.75rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border-soft);
+      padding: 1.35rem 1.25rem 1.5rem;
+      border-radius: 14px;
+      background: rgba(14, 16, 22, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-soft);
     }
 
     .eyebrow {
@@ -189,6 +232,7 @@
       line-height: 1.16;
       margin: 0 0 0.6rem;
       letter-spacing: -0.015em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
     }
 
     .subtitle {
@@ -202,10 +246,10 @@
     .photographer-speech {
       padding: 1.15rem 1.25rem;
       border-radius: 12px;
-      background: linear-gradient(180deg, rgba(214, 179, 112, 0.08), rgba(23, 23, 23, 0.78));
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(214, 179, 112, 0.25);
+      background: linear-gradient(180deg, rgba(214, 179, 112, 0.12), rgba(16, 18, 24, 0.56));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(214, 179, 112, 0.28);
       border-left: 3px solid var(--accent);
     }
 
@@ -258,7 +302,7 @@
       display: none;
       margin-top: 0.85rem;
       padding-top: 0.85rem;
-      border-top: 1px solid rgba(214, 179, 112, 0.18);
+      border-top: 1px solid rgba(214, 179, 112, 0.2);
     }
 
     .photographer-speech.is-open .speech-full {
@@ -276,7 +320,7 @@
       font-family: Georgia, "Times New Roman", serif;
       font-size: 0.96rem;
       line-height: 1.74;
-      color: #e6e0d4;
+      color: #ebe6dc;
     }
 
     .speech-full p:last-child {
@@ -289,7 +333,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.85rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.25rem;
     }
 
     .filters {
@@ -299,8 +343,9 @@
     }
 
     .filter-btn {
-      background: rgba(23, 23, 23, 0.78);
-      backdrop-filter: blur(6px);
+      background: rgba(16, 18, 24, 0.54);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -312,7 +357,7 @@
 
     .filter-btn:hover {
       color: var(--text);
-      border-color: #3d3d3d;
+      border-color: rgba(214, 179, 112, 0.45);
       background: var(--surface-hover);
       transform: translateY(-1px);
     }
@@ -325,18 +370,26 @@
     }
 
     .story-counter {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
       letter-spacing: 0.03em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(16, 18, 24, 0.45);
+      backdrop-filter: blur(6px);
     }
 
     .entry {
-      margin-bottom: 3.5rem;
-      padding-bottom: 2.75rem;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+      padding: 1.25rem;
+      border-radius: 14px;
+      background: rgba(15, 17, 23, 0.48);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
       opacity: 0;
       transform: translateY(18px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.25s ease;
     }
 
     .entry.is-visible {
@@ -344,10 +397,13 @@
       transform: translateY(0);
     }
 
+    .entry:target {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(214, 179, 112, 0.35);
+    }
+
     .entry:last-child {
-      border-bottom: none;
       margin-bottom: 0;
-      padding-bottom: 0;
     }
 
     .media-frame {
@@ -378,10 +434,10 @@
       position: absolute;
       right: 0.7rem;
       bottom: 0.7rem;
-      background: rgba(17, 17, 17, 0.82);
+      background: rgba(14, 16, 22, 0.76);
       backdrop-filter: blur(8px);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       font-size: 0.75rem;
       padding: 0.25rem 0.55rem;
       border-radius: 999px;
@@ -441,8 +497,8 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(17, 17, 17, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(14, 16, 22, 0.68);
       backdrop-filter: blur(8px);
       color: var(--text);
       font-size: 0.95rem;
@@ -456,7 +512,7 @@
     .slider-btn:hover {
       border-color: var(--accent);
       color: var(--accent);
-      background: rgba(17, 17, 17, 0.92);
+      background: rgba(14, 16, 22, 0.9);
     }
 
     .slider-btn.prev {
@@ -472,10 +528,10 @@
       top: 0.75rem;
       right: 0.75rem;
       z-index: 3;
-      background: rgba(17, 17, 17, 0.8);
+      background: rgba(14, 16, 22, 0.74);
       backdrop-filter: blur(8px);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       font-size: 0.74rem;
       letter-spacing: 0.05em;
       padding: 0.24rem 0.65rem;
@@ -493,9 +549,9 @@
       gap: 0.4rem;
       padding: 0.32rem 0.65rem;
       border-radius: 999px;
-      background: rgba(17, 17, 17, 0.68);
+      background: rgba(14, 16, 22, 0.64);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .slider-dot {
@@ -504,7 +560,7 @@
       border-radius: 50%;
       border: none;
       padding: 0;
-      background: rgba(243, 241, 237, 0.35);
+      background: rgba(243, 241, 237, 0.38);
       cursor: pointer;
       transition: transform 0.2s ease, background 0.2s ease;
     }
@@ -529,16 +585,54 @@
       font-size: clamp(1.42rem, 3.6vw, 1.9rem);
       line-height: 1.28;
       margin: 0;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .entry-head-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
     }
 
     .frame-pill {
       font-size: 0.76rem;
       color: var(--accent);
       background: var(--accent-soft);
-      border: 1px solid rgba(214, 179, 112, 0.28);
-      padding: 0.18rem 0.58rem;
+      border: 1px solid rgba(214, 179, 112, 0.32);
+      padding: 0.2rem 0.62rem;
       border-radius: 999px;
       white-space: nowrap;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text);
+      background: rgba(20, 23, 30, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 0.26rem 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .share-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(214, 179, 112, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .share-btn.shared {
+      border-color: #9be7a8;
+      color: #9be7a8;
     }
 
     .meta {
@@ -555,7 +649,7 @@
     .story {
       white-space: pre-line;
       line-height: 1.74;
-      color: #e6e2da;
+      color: #ece8e0;
       margin: 0;
     }
 
@@ -607,14 +701,22 @@
 
     .status {
       color: var(--muted);
-      padding: 2rem 0;
+      padding: 2rem 1.25rem;
       text-align: center;
+      border-radius: 12px;
+      background: rgba(15, 17, 23, 0.48);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-soft);
     }
 
     .archive-footer {
-      margin-top: 4rem;
-      padding-top: 1.75rem;
-      border-top: 1px solid var(--border);
+      margin-top: 3.5rem;
+      padding: 1.25rem 1.25rem;
+      border-radius: 12px;
+      background: rgba(15, 17, 23, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -631,7 +733,7 @@
     }
 
     .top-btn {
-      background: rgba(23, 23, 23, 0.78);
+      background: rgba(20, 23, 30, 0.65);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -650,7 +752,7 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(8, 8, 8, 0.94);
+      background: rgba(8, 8, 10, 0.94);
       backdrop-filter: blur(10px);
       display: none;
       flex-direction: column;
@@ -679,7 +781,7 @@
     }
 
     .lightbox-close {
-      background: var(--surface-elevated);
+      background: rgba(28, 28, 34, 0.9);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -715,7 +817,7 @@
     }
 
     .nav-btn {
-      background: var(--surface-elevated);
+      background: rgba(28, 28, 34, 0.9);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -737,6 +839,10 @@
   </style>
 </head>
 <body>
+  <!-- 3-Image Rotating Full-Screen Background -->
+  <div class="hero-bg-slideshow" id="hero-bg-slideshow" aria-hidden="true"></div>
+  <div class="hero-bg-overlay" aria-hidden="true"></div>
+
   <canvas id="ambient-particles" aria-hidden="true"></canvas>
 
   <div class="progress-track" aria-hidden="true">
@@ -823,6 +929,33 @@
 
   <script>
     (() => {
+      // 3-image rotating background slideshow
+      const HERO_BG_IMAGES = [
+        'https://wesleymwanza15-sketch.github.io/images/20260407_140319.jpeg',
+        'https://wesleymwanza15-sketch.github.io/images/bg-2.jpg',
+        'https://wesleymwanza15-sketch.github.io/images/bg-3.jpg'
+      ];
+
+      const bgContainer = document.getElementById('hero-bg-slideshow');
+      if (bgContainer && HERO_BG_IMAGES.length) {
+        const slides = HERO_BG_IMAGES.map((src, index) => {
+          const div = document.createElement('div');
+          div.className = `hero-bg-slide${index === 0 ? ' is-active' : ''}`;
+          div.style.backgroundImage = `url('${src}')`;
+          bgContainer.appendChild(div);
+          return div;
+        });
+
+        if (slides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          let activeSlide = 0;
+          setInterval(() => {
+            slides[activeSlide].classList.remove('is-active');
+            activeSlide = (activeSlide + 1) % slides.length;
+            slides[activeSlide].classList.add('is-active');
+          }, 8500);
+        }
+      }
+
       // Collapsible speech card
       const speechCard = document.getElementById('speech-card');
       const speechBtn = document.getElementById('speech-toggle-btn');
@@ -1082,6 +1215,76 @@
       return `${(lastSpace > 180 ? slice.slice(0, lastSpace) : slice).trim()}…`;
     }
 
+    function getPostShareUrl(post, index) {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const slug = post.id ? `post-${encodeURIComponent(post.id)}` : `story-${index + 1}`;
+      return `${base}#${slug}`;
+    }
+
+    async function shareStoryAndPhoto(post, images, shareUrl, btnEl) {
+      const title = post.title || 'The Passing Photographer Visual Story';
+      const excerpt = getShortExcerpt(post.story || '', 160);
+      const primaryPhotoUrl = images[0] || '';
+      const shareText = [
+        `“${excerpt}”`,
+        primaryPhotoUrl ? `Photo: ${primaryPhotoUrl}` : '',
+        `Read story: ${shareUrl}`
+      ].filter(Boolean).join('\n\n');
+
+      const originalLabel = btnEl.dataset.label || 'Share Post & Photo';
+
+      try {
+        let sharedFiles = [];
+        if (primaryPhotoUrl && navigator.canShare) {
+          try {
+            const response = await fetch(primaryPhotoUrl);
+            const blob = await response.blob();
+            const ext = (blob.type && blob.type.split('/')[1]) || 'jpg';
+            const file = new File([blob], `passing-photographer-${Date.now()}.${ext}`, {
+              type: blob.type || 'image/jpeg'
+            });
+            if (navigator.canShare({ files: [file] })) {
+              sharedFiles = [file];
+            }
+          } catch (_) {
+            // Fall back to sharing text + URL if image fetch is blocked
+          }
+        }
+
+        if (navigator.share) {
+          const sharePayload = {
+            title,
+            text: shareText,
+            url: shareUrl
+          };
+          if (sharedFiles.length) {
+            sharePayload.files = sharedFiles;
+          }
+          await navigator.share(sharePayload);
+          btnEl.classList.add('shared');
+          btnEl.textContent = 'Shared ✓';
+          setTimeout(() => {
+            btnEl.classList.remove('shared');
+            btnEl.textContent = originalLabel;
+          }, 2200);
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+
+      const fallbackClipboardText = `${title}\n\n${shareText}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(fallbackClipboardText);
+      }
+      btnEl.classList.add('shared');
+      btnEl.textContent = 'Link & Photo Copied ✓';
+      setTimeout(() => {
+        btnEl.classList.remove('shared');
+        btnEl.textContent = originalLabel;
+      }, 2400);
+    }
+
     function buildSlider(images, galleryItems) {
       const wrap = document.createElement('div');
       wrap.className = 'slider-wrap';
@@ -1208,9 +1411,10 @@
         return;
       }
 
-      for (const post of postsToShow) {
+      postsToShow.forEach((post, index) => {
         const article = document.createElement('article');
         article.className = 'entry';
+        article.id = post.id ? `post-${post.id}` : `story-${index + 1}`;
 
         const images = getPostImages(post);
         const galleryItems = images.map((url, i) => ({
@@ -1247,12 +1451,30 @@
         h2.textContent = post.title || 'Untitled Story';
         head.appendChild(h2);
 
+        const headRight = document.createElement('div');
+        headRight.className = 'entry-head-right';
+
         if (images.length > 1) {
           const pill = document.createElement('span');
           pill.className = 'frame-pill';
           pill.textContent = `${images.length} frames`;
-          head.appendChild(pill);
+          headRight.appendChild(pill);
         }
+
+        const shareBtn = document.createElement('button');
+        shareBtn.type = 'button';
+        shareBtn.className = 'share-btn';
+        shareBtn.dataset.label = 'Share Post & Photo';
+        shareBtn.textContent = 'Share Post & Photo';
+        shareBtn.setAttribute('aria-label', `Share ${post.title || 'this story'} and photo`);
+
+        const shareUrl = getPostShareUrl(post, index);
+        shareBtn.addEventListener('click', () => {
+          shareStoryAndPhoto(post, images, shareUrl, shareBtn);
+        });
+
+        headRight.appendChild(shareBtn);
+        head.appendChild(headRight);
 
         const formattedSeries = formatSeriesLabel(post.series);
         const metaParts = [formattedSeries, post.location, post.taken_date].filter(Boolean);
@@ -1327,7 +1549,7 @@
         }
 
         feed.appendChild(article);
-      }
+      });
 
       observeEntries();
     }
