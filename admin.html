@@ -11,9 +11,23 @@
       margin: 2rem auto;
       padding: 0 1.1rem 4rem;
       line-height: 1.5;
-      background: #111;
+      background: transparent;
       color: #f4f4f4;
+      position: relative;
+      min-height: 100vh;
     }
+
+    /* Full-screen fixed background hero image + readability tint */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(rgba(12, 12, 15, 0.66), rgba(12, 12, 15, 0.84)),
+        url('YOUR_HERO_IMAGE_URL.jpg') center / cover no-repeat;
+    }
+
     input, textarea, button {
       width: 100%;
       box-sizing: border-box;
@@ -21,29 +35,58 @@
       margin-bottom: 1rem;
       padding: 0.7rem;
       border-radius: 8px;
-      border: 1px solid #333;
-      background: #1b1b1b;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(20, 20, 24, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: #fff;
       font-size: 1rem;
       font-family: inherit;
     }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(244, 244, 244, 0.55);
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: rgba(230, 196, 126, 0.65);
+      background: rgba(24, 24, 29, 0.68);
+    }
+
     button {
       cursor: pointer;
-      background: #e5e5e5;
+      background: rgba(229, 229, 229, 0.92);
       color: #111;
       font-weight: 600;
       border: none;
+      backdrop-filter: none;
     }
+
+    button:hover {
+      background: #ffffff;
+    }
+
     .hidden { display: none; }
     .status { margin-top: 0.75rem; font-size: 0.95rem; color: #9be7a8; }
     .error-text { color: #ff8a8a; }
+
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
       margin-bottom: 1rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      background: rgba(18, 18, 22, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
+
     .topbar h1 { margin: 0; font-size: 1.6rem; }
     .topbar button { width: auto; margin: 0; padding: 0.45rem 0.9rem; font-size: 0.85rem; }
 
@@ -53,52 +96,67 @@
       gap: 0.5rem;
       margin-bottom: 1rem;
     }
+
     .selected-preview img {
       width: 68px;
       height: 68px;
       object-fit: cover;
       border-radius: 6px;
-      border: 1px solid #333;
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     #manage-posts {
-      margin-top: 3rem;
-      padding-top: 2rem;
-      border-top: 1px solid #262626;
+      margin-top: 2.5rem;
+      padding: 1.5rem 1.1rem;
+      border-radius: 12px;
+      background: rgba(16, 16, 20, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
+
     #manage-posts h2 {
       margin: 0 0 0.35rem;
       font-size: 1.25rem;
     }
+
     .manage-hint {
-      color: #a3a3a3;
+      color: #bdbdbd;
       font-size: 0.9rem;
       margin: 0 0 1rem;
     }
+
     .post-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      padding: 0.85rem 0;
-      border-bottom: 1px solid #222;
+      padding: 0.85rem 0.65rem;
+      margin-bottom: 0.5rem;
+      border-radius: 8px;
+      background: rgba(24, 24, 28, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
+
     .post-info {
       display: flex;
       align-items: center;
       gap: 0.75rem;
       min-width: 0;
     }
+
     .post-thumb {
       width: 56px;
       height: 56px;
       object-fit: cover;
       border-radius: 6px;
       flex-shrink: 0;
-      border: 1px solid #2a2a2a;
-      background: #1b1b1b;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(27, 27, 27, 0.6);
     }
+
     .post-text { min-width: 0; }
+
     .post-title {
       font-weight: 600;
       color: #f4f4f4;
@@ -106,56 +164,68 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .post-meta {
       font-size: 0.8rem;
-      color: #a3a3a3;
+      color: #c2c2c2;
       margin-top: 0.15rem;
     }
+
     .row-actions {
       display: flex;
       gap: 0.45rem;
       flex-shrink: 0;
     }
+
     .edit-btn, .delete-btn, .secondary-btn {
       width: auto;
       margin: 0;
       padding: 0.45rem 0.8rem;
       border-radius: 6px;
       font-size: 0.85rem;
+      backdrop-filter: none;
     }
+
     .edit-btn {
-      background: #232018;
+      background: rgba(35, 32, 24, 0.82);
       color: #e6c47e;
-      border: 1px solid #594927;
+      border: 1px solid rgba(230, 196, 126, 0.45);
     }
+
     .delete-btn {
-      background: #2a1414;
+      background: rgba(42, 20, 20, 0.82);
       color: #ff8a8a;
-      border: 1px solid #5c2626;
+      border: 1px solid rgba(255, 138, 138, 0.35);
     }
+
     .secondary-btn {
-      background: #222;
+      background: rgba(34, 34, 38, 0.85);
       color: #ddd;
-      border: 1px solid #3a3a3a;
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .edit-panel {
       margin-top: 1.5rem;
       padding: 1.25rem;
-      border-radius: 10px;
-      background: #161616;
-      border: 1px solid #333;
+      border-radius: 12px;
+      background: rgba(18, 18, 22, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
+
     .edit-panel h3 {
       margin: 0 0 1rem;
       font-size: 1.1rem;
       color: #e6c47e;
     }
+
     .edit-actions {
       display: flex;
       gap: 0.65rem;
       flex-wrap: wrap;
     }
+
     .edit-actions button {
       width: auto;
       margin: 0;
@@ -255,7 +325,7 @@
   <section id="manage-posts" class="hidden">
     <h2>Published Stories</h2>
     <p class="manage-hint">Edit details or photos, or delete any story that shouldn't be live.</p>
-    <div id="admin-posts-list" style="color: #a3a3a3;">Loading stories...</div>
+    <div id="admin-posts-list" style="color: #bdbdbd;">Loading stories...</div>
   </section>
 
   <script type="module">
