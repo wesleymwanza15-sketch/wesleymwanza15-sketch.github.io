@@ -17,15 +17,20 @@
       min-height: 100vh;
     }
 
-    /* Full-screen fixed background hero image + readability tint */
+    /* Full-screen hero background matching Phoenix View Media's lighter hero overlay */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       z-index: -1;
       background:
-        linear-gradient(rgba(10, 14, 22, 0.64), rgba(10, 14, 22, 0.84)),
-        url('./images/20260407_140319.jpeg') center / cover no-repeat;
+        linear-gradient(180deg, rgba(10, 13, 20, 0.42) 0%, rgba(10, 13, 20, 0.68) 100%),
+        url('https://wesleymwanza15-sketch.github.io/images/20260407_140319.jpeg') center / cover no-repeat;
+    }
+
+    label {
+      font-weight: 500;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
     }
 
     input, textarea, button {
@@ -35,10 +40,10 @@
       margin-bottom: 1rem;
       padding: 0.7rem;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(18, 20, 26, 0.52);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 18, 24, 0.38);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: #fff;
       font-size: 1rem;
       font-family: inherit;
@@ -46,19 +51,19 @@
 
     input::placeholder,
     textarea::placeholder {
-      color: rgba(244, 244, 244, 0.58);
+      color: rgba(255, 255, 255, 0.68);
     }
 
     input:focus,
     textarea:focus {
       outline: none;
-      border-color: rgba(230, 196, 126, 0.65);
-      background: rgba(22, 25, 32, 0.68);
+      border-color: rgba(230, 196, 126, 0.75);
+      background: rgba(15, 18, 24, 0.56);
     }
 
     button {
       cursor: pointer;
-      background: rgba(229, 229, 229, 0.92);
+      background: rgba(244, 244, 244, 0.9);
       color: #111;
       font-weight: 600;
       border: none;
@@ -70,7 +75,12 @@
     }
 
     .hidden { display: none; }
-    .status { margin-top: 0.75rem; font-size: 0.95rem; color: #9be7a8; }
+    .status {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: #9be7a8;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+    }
     .error-text { color: #ff8a8a; }
 
     .topbar {
@@ -79,15 +89,19 @@
       align-items: center;
       gap: 1rem;
       margin-bottom: 1rem;
-      padding: 0.65rem 0.85rem;
+      padding: 0.65rem 0.9rem;
       border-radius: 10px;
-      background: rgba(16, 18, 24, 0.52);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(15, 18, 24, 0.38);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    .topbar h1 { margin: 0; font-size: 1.6rem; }
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+    }
     .topbar button { width: auto; margin: 0; padding: 0.45rem 0.9rem; font-size: 0.85rem; }
 
     .selected-preview {
@@ -102,26 +116,27 @@
       height: 68px;
       object-fit: cover;
       border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.28);
     }
 
     #manage-posts {
       margin-top: 2.5rem;
-      padding: 1.5rem 1.1rem;
+      padding: 1.4rem 1.1rem;
       border-radius: 12px;
-      background: rgba(15, 17, 23, 0.56);
+      background: rgba(15, 18, 24, 0.42);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     #manage-posts h2 {
       margin: 0 0 0.35rem;
       font-size: 1.25rem;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
     }
 
     .manage-hint {
-      color: #c2c6cf;
+      color: #e0e4ec;
       font-size: 0.9rem;
       margin: 0 0 1rem;
     }
@@ -131,11 +146,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      padding: 0.85rem 0.65rem;
-      margin-bottom: 0.5rem;
+      padding: 0.85rem 0.7rem;
+      margin-bottom: 0.55rem;
       border-radius: 8px;
-      background: rgba(22, 25, 32, 0.48);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 18, 24, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .post-info {
@@ -151,15 +166,15 @@
       object-fit: cover;
       border-radius: 6px;
       flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(27, 27, 27, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(27, 27, 27, 0.5);
     }
 
     .post-text { min-width: 0; }
 
     .post-title {
       font-weight: 600;
-      color: #f4f4f4;
+      color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -167,7 +182,7 @@
 
     .post-meta {
       font-size: 0.8rem;
-      color: #c6cad2;
+      color: #dce0e8;
       margin-top: 0.15rem;
     }
 
@@ -189,29 +204,29 @@
     .edit-btn {
       background: rgba(35, 32, 24, 0.82);
       color: #e6c47e;
-      border: 1px solid rgba(230, 196, 126, 0.45);
+      border: 1px solid rgba(230, 196, 126, 0.5);
     }
 
     .delete-btn {
       background: rgba(42, 20, 20, 0.82);
       color: #ff8a8a;
-      border: 1px solid rgba(255, 138, 138, 0.35);
+      border: 1px solid rgba(255, 138, 138, 0.4);
     }
 
     .secondary-btn {
-      background: rgba(34, 34, 38, 0.85);
-      color: #ddd;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(34, 34, 38, 0.82);
+      color: #eee;
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
     .edit-panel {
       margin-top: 1.5rem;
       padding: 1.25rem;
       border-radius: 12px;
-      background: rgba(16, 18, 24, 0.68);
+      background: rgba(15, 18, 24, 0.55);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .edit-panel h3 {
@@ -325,7 +340,7 @@
   <section id="manage-posts" class="hidden">
     <h2>Published Stories</h2>
     <p class="manage-hint">Edit details or photos, or delete any story that shouldn't be live.</p>
-    <div id="admin-posts-list" style="color: #c2c6cf;">Loading stories...</div>
+    <div id="admin-posts-list" style="color: #e0e4ec;">Loading stories...</div>
   </section>
 
   <script type="module">
