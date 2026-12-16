@@ -8,12 +8,30 @@
     name="description"
     content="The Passing Photographer Visual Stories — custom interactive visual archive and documentary photo stories by phoenix view Media."
   />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://wesleymwanza15-sketch.github.io/journal.html" />
   <meta property="og:title" content="The Passing Photographer Visual Stories — phoenix view Media" />
   <meta
     property="og:description"
     content="Field frames, series notes, and living moments archived across places, light, and time."
   />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wesleymwanza15-sketch.github.io/journal.html" />
+  <meta property="og:image" content="https://wesleymwanza15-sketch.github.io/images/Blue_View.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "The Passing Photographer Visual Stories",
+      "description": "Documentary photo stories, field notes, and visual archives by phoenix view Media.",
+      "url": "https://wesleymwanza15-sketch.github.io/journal.html",
+      "publisher": {
+        "@type": "Organization",
+        "name": "phoenix view Media"
+      }
+    }
+  </script>
   <style>
     :root {
       --bg: #111111;
@@ -50,7 +68,6 @@
       min-height: 100vh;
     }
 
-    /* 3-image full-screen background crossfade with Phoenix View Media hero transparency */
     .hero-bg-slideshow {
       position: fixed;
       inset: 0;
@@ -90,7 +107,6 @@
       );
     }
 
-    /* Full-page ambient particle canvas */
     #ambient-particles {
       position: fixed;
       inset: 0;
@@ -133,10 +149,11 @@
       top: 0.5rem;
       z-index: 40;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.75rem 1rem;
+      gap: 0.65rem;
+      padding: 0.7rem 0.95rem;
       margin-bottom: 2.25rem;
       border-radius: 12px;
       background: var(--glass);
@@ -187,18 +204,33 @@
       text-overflow: ellipsis;
     }
 
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .sound-btn,
     .back-link {
       color: var(--text);
       text-decoration: none;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       padding: 0.32rem 0.68rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: rgba(16, 18, 24, 0.55);
       transition: all 0.2s ease;
       white-space: nowrap;
+      cursor: pointer;
     }
 
+    .sound-btn.is-playing {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .sound-btn:hover,
     .back-link:hover {
       border-color: var(--accent);
       color: var(--accent);
@@ -242,7 +274,6 @@
       max-width: 62ch;
     }
 
-    /* Inspiring collapsible speech card */
     .photographer-speech {
       padding: 1.15rem 1.25rem;
       border-radius: 12px;
@@ -329,11 +360,47 @@
 
     .controls-bar {
       display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .search-row {
+      display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.85rem;
-      margin-bottom: 2.25rem;
+      gap: 0.65rem;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(16, 18, 24, 0.6);
+      backdrop-filter: blur(8px);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: rgba(194, 189, 180, 0.72);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: rgba(20, 23, 31, 0.78);
+    }
+
+    .filter-counter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
     }
 
     .filters {
@@ -389,7 +456,7 @@
       border: 1px solid var(--border);
       opacity: 0;
       transform: translateY(18px);
-      transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.25s ease;
+      transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.25s ease, box-shadow 0.3s ease;
     }
 
     .entry.is-visible {
@@ -397,9 +464,10 @@
       transform: translateY(0);
     }
 
+    .entry.is-highlighted,
     .entry:target {
       border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(214, 179, 112, 0.35);
+      box-shadow: 0 0 0 2px rgba(214, 179, 112, 0.35);
     }
 
     .entry:last-child {
@@ -444,7 +512,6 @@
       pointer-events: none;
     }
 
-    /* Smooth horizontal slider for multi-image stories */
     .slider-wrap {
       position: relative;
       margin-bottom: 1.2rem;
@@ -515,13 +582,8 @@
       background: rgba(14, 16, 22, 0.9);
     }
 
-    .slider-btn.prev {
-      left: 0.75rem;
-    }
-
-    .slider-btn.next {
-      right: 0.75rem;
-    }
+    .slider-btn.prev { left: 0.75rem; }
+    .slider-btn.next { right: 0.75rem; }
 
     .slider-counter {
       position: absolute;
@@ -592,7 +654,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .frame-pill {
@@ -609,7 +671,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 500;
       color: var(--text);
       background: rgba(20, 23, 30, 0.62);
@@ -617,7 +679,7 @@
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 999px;
-      padding: 0.26rem 0.78rem;
+      padding: 0.25rem 0.72rem;
       cursor: pointer;
       transition: all 0.2s ease;
       white-space: nowrap;
@@ -653,26 +715,106 @@
       margin: 0;
     }
 
-    .read-more-btn {
+    .story-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+
+    .read-more-btn,
+    .next-story-btn,
+    .witness-btn,
+    .note-toggle-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      margin-top: 0.65rem;
-      padding: 0.32rem 0.8rem;
+      padding: 0.32rem 0.78rem;
       border-radius: 999px;
       border: 1px solid rgba(214, 179, 112, 0.35);
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .read-more-btn:hover {
+    .witness-btn.is-witnessed {
+      background: var(--accent);
+      color: #111111;
+      border-color: var(--accent);
+    }
+
+    .read-more-btn:hover,
+    .next-story-btn:hover,
+    .witness-btn:hover,
+    .note-toggle-btn:hover {
       background: var(--accent);
       color: #111111;
       transform: translateY(-1px);
+    }
+
+    .engagement-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .notes-panel {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.9rem;
+      border-radius: 10px;
+      background: rgba(12, 14, 19, 0.58);
+      border: 1px solid var(--border-soft);
+    }
+
+    .notes-panel.is-open {
+      display: block;
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .note-item {
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.84rem;
+      color: #e6e1d7;
+    }
+
+    .note-author {
+      font-size: 0.74rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .note-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .note-input {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(18, 21, 29, 0.75);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-family: inherit;
     }
 
     .post-credits {
@@ -680,7 +822,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.45rem 0.85rem;
-      margin-top: 1.2rem;
+      margin-top: 1rem;
       padding-top: 0.85rem;
       border-top: 1px solid var(--border-soft);
       font-size: 0.84rem;
@@ -839,7 +981,6 @@
   </style>
 </head>
 <body>
-  <!-- 3-Image Rotating Full-Screen Background -->
   <div class="hero-bg-slideshow" id="hero-bg-slideshow" aria-hidden="true"></div>
   <div class="hero-bg-overlay" aria-hidden="true"></div>
 
@@ -855,7 +996,12 @@
       <a class="brand-link" href="index.html">phoenix view Media</a>
       <span class="topbar-tag">Interactive Archive</span>
     </div>
-    <a class="back-link" href="index.html">← Portfolio</a>
+    <div class="topbar-actions">
+      <button type="button" class="sound-btn" id="soundscape-btn" aria-pressed="false">
+        ♪ Soundscape: Off
+      </button>
+      <a class="back-link" href="index.html">← Portfolio</a>
+    </div>
   </div>
 
   <header class="page-header">
@@ -899,8 +1045,19 @@
   </header>
 
   <div class="controls-bar">
-    <nav class="filters" id="filters" aria-label="Filter stories by series" hidden></nav>
-    <div class="story-counter" id="story-counter"></div>
+    <div class="search-row">
+      <input
+        type="search"
+        class="search-input"
+        id="story-search"
+        placeholder="Search by title, place (e.g., Lusaka, Chadiza), or words..."
+        aria-label="Search stories"
+      />
+    </div>
+    <div class="filter-counter-row">
+      <nav class="filters" id="filters" aria-label="Filter stories by series" hidden></nav>
+      <div class="story-counter" id="story-counter"></div>
+    </div>
   </div>
 
   <div id="feed" class="status">Loading stories...</div>
@@ -966,12 +1123,75 @@
         speechBtn.addEventListener('click', () => {
           const isOpen = speechCard.classList.toggle('is-open');
           speechBtn.setAttribute('aria-expanded', String(isOpen));
-          if (speechText) {
-            speechText.textContent = isOpen ? 'Hide Speech' : 'Read the Full Speech';
-          }
-          if (speechIcon) {
-            speechIcon.textContent = isOpen ? '↑' : '↓';
-          }
+          if (speechText) speechText.textContent = isOpen ? 'Hide Speech' : 'Read the Full Speech';
+          if (speechIcon) speechIcon.textContent = isOpen ? '↑' : '↓';
+        });
+      }
+
+      // Optional Web Audio soft ambient soundscape
+      const soundBtn = document.getElementById('soundscape-btn');
+      let audioCtx = null;
+      let soundNodes = [];
+      let isSoundPlaying = false;
+
+      function startSoundscape() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = audioCtx || new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        masterGain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 1.5);
+        masterGain.connect(audioCtx.destination);
+
+        // Warm low fifth & octave drone
+        const freqs = [110, 164.81, 220];
+        const oscs = freqs.map((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = i === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+          g.gain.setValueAtTime(i === 0 ? 0.45 : 0.16, audioCtx.currentTime);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start();
+          return osc;
+        });
+
+        soundNodes = [...oscs, masterGain];
+        isSoundPlaying = true;
+        soundBtn.classList.add('is-playing');
+        soundBtn.setAttribute('aria-pressed', 'true');
+        soundBtn.textContent = '♪ Soundscape: On';
+      }
+
+      function stopSoundscape() {
+        if (audioCtx && soundNodes.length) {
+          const masterGain = soundNodes[soundNodes.length - 1];
+          try {
+            masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.25);
+          } catch (_) {}
+          setTimeout(() => {
+            soundNodes.forEach((n) => {
+              if (typeof n.stop === 'function') {
+                try { n.stop(); } catch (_) {}
+              }
+              try { n.disconnect(); } catch (_) {}
+            });
+            soundNodes = [];
+          }, 600);
+        }
+        isSoundPlaying = false;
+        soundBtn.classList.remove('is-playing');
+        soundBtn.setAttribute('aria-pressed', 'false');
+        soundBtn.textContent = '♪ Soundscape: Off';
+      }
+
+      if (soundBtn) {
+        soundBtn.addEventListener('click', () => {
+          if (isSoundPlaying) stopSoundscape();
+          else startSoundscape();
         });
       }
 
@@ -1099,6 +1319,7 @@
 
     const feed = document.getElementById('feed');
     const filtersEl = document.getElementById('filters');
+    const searchInput = document.getElementById('story-search');
     const counterEl = document.getElementById('story-counter');
     const progressBar = document.getElementById('progress-bar');
     const scrollTopBtn = document.getElementById('scroll-top-btn');
@@ -1115,6 +1336,7 @@
 
     let allPosts = [];
     let activeSeries = 'all';
+    let searchQuery = '';
     let lightboxItems = [];
     let lightboxIndex = 0;
 
@@ -1207,6 +1429,12 @@
       return post.image_url ? [post.image_url] : [];
     }
 
+    function getReadTime(text) {
+      const words = (text || '').trim().split(/\s+/).filter(Boolean).length;
+      const mins = Math.max(1, Math.round(words / 190));
+      return `${mins} min read`;
+    }
+
     function getShortExcerpt(text, limit = STORY_PREVIEW_LIMIT) {
       const clean = (text || '').trim();
       if (clean.length <= limit) return clean;
@@ -1215,10 +1443,70 @@
       return `${(lastSpace > 180 ? slice.slice(0, lastSpace) : slice).trim()}…`;
     }
 
+    function getPostKey(post, index) {
+      return post.id ? `post-${encodeURIComponent(post.id)}` : `story-${index + 1}`;
+    }
+
     function getPostShareUrl(post, index) {
       const base = `${window.location.origin}${window.location.pathname}`;
-      const slug = post.id ? `post-${encodeURIComponent(post.id)}` : `story-${index + 1}`;
-      return `${base}#${slug}`;
+      const slug = getPostKey(post, index);
+      return `${base}?story=${slug}#${slug}`;
+    }
+
+    function downloadQuoteCard(post) {
+      const qCanvas = document.createElement('canvas');
+      qCanvas.width = 1080;
+      qCanvas.height = 1080;
+      const qCtx = qCanvas.getContext('2d');
+      if (!qCtx) return;
+
+      const grad = qCtx.createLinearGradient(0, 0, 1080, 1080);
+      grad.addColorStop(0, '#12151e');
+      grad.addColorStop(1, '#1d1914');
+      qCtx.fillStyle = grad;
+      qCtx.fillRect(0, 0, 1080, 1080);
+
+      qCtx.strokeStyle = 'rgba(214, 179, 112, 0.45)';
+      qCtx.lineWidth = 3;
+      qCtx.strokeRect(54, 54, 972, 972);
+
+      qCtx.fillStyle = '#d6b370';
+      qCtx.font = '600 26px system-ui, sans-serif';
+      qCtx.fillText('PHOENIX VIEW MEDIA • THE PASSING PHOTOGRAPHER', 105, 145);
+
+      qCtx.fillStyle = '#f3f1ed';
+      qCtx.font = 'normal 44px Georgia, serif';
+      const titleText = post.title || 'Untitled Story';
+      qCtx.fillText(titleText.slice(0, 48), 105, 225);
+
+      const quote = `“${getShortExcerpt(post.story || '', 260)}”`;
+      qCtx.fillStyle = '#e6e1d7';
+      qCtx.font = 'italic 36px Georgia, serif';
+
+      const words = quote.split(' ');
+      let line = '';
+      let y = 330;
+      for (const word of words) {
+        const testLine = line ? `${line} ${word}` : word;
+        if (qCtx.measureText(testLine).width > 870) {
+          qCtx.fillText(line, 105, y);
+          line = word;
+          y += 54;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) qCtx.fillText(line, 105, y);
+
+      const metaLine = [post.location, post.taken_date].filter(Boolean).join(' • ');
+      qCtx.fillStyle = '#c2bdb4';
+      qCtx.font = '26px system-ui, sans-serif';
+      qCtx.fillText(metaLine || 'Field Archive', 105, 930);
+
+      const link = document.createElement('a');
+      link.download = `${(post.title || 'story-quote').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
+      link.href = qCanvas.toDataURL('image/png');
+      link.click();
     }
 
     async function shareStoryAndPhoto(post, images, shareUrl, btnEl) {
@@ -1231,7 +1519,7 @@
         `Read story: ${shareUrl}`
       ].filter(Boolean).join('\n\n');
 
-      const originalLabel = btnEl.dataset.label || 'Share Post & Photo';
+      const originalLabel = btnEl.dataset.label || 'Share';
 
       try {
         let sharedFiles = [];
@@ -1246,20 +1534,12 @@
             if (navigator.canShare({ files: [file] })) {
               sharedFiles = [file];
             }
-          } catch (_) {
-            // Fall back to sharing text + URL if image fetch is blocked
-          }
+          } catch (_) {}
         }
 
         if (navigator.share) {
-          const sharePayload = {
-            title,
-            text: shareText,
-            url: shareUrl
-          };
-          if (sharedFiles.length) {
-            sharePayload.files = sharedFiles;
-          }
+          const sharePayload = { title, text: shareText, url: shareUrl };
+          if (sharedFiles.length) sharePayload.files = sharedFiles;
           await navigator.share(sharePayload);
           btnEl.classList.add('shared');
           btnEl.textContent = 'Shared ✓';
@@ -1273,16 +1553,48 @@
         if (err && err.name === 'AbortError') return;
       }
 
-      const fallbackClipboardText = `${title}\n\n${shareText}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(fallbackClipboardText);
+        await navigator.clipboard.writeText(`${title}\n\n${shareText}`);
       }
       btnEl.classList.add('shared');
-      btnEl.textContent = 'Link & Photo Copied ✓';
+      btnEl.textContent = 'Copied ✓';
       setTimeout(() => {
         btnEl.classList.remove('shared');
         btnEl.textContent = originalLabel;
       }, 2400);
+    }
+
+    function getWitnessState(key) {
+      try {
+        const raw = localStorage.getItem(`witness_${key}`);
+        return raw ? JSON.parse(raw) : { count: 0, liked: false };
+      } catch (_) {
+        return { count: 0, liked: false };
+      }
+    }
+
+    function saveWitnessState(key, state) {
+      try {
+        localStorage.setItem(`witness_${key}`, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function getLocalNotes(key) {
+      try {
+        const raw = localStorage.getItem(`notes_${key}`);
+        return raw ? JSON.parse(raw) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveLocalNote(key, noteObj) {
+      const existing = getLocalNotes(key);
+      existing.unshift(noteObj);
+      try {
+        localStorage.setItem(`notes_${key}`, JSON.stringify(existing));
+      } catch (_) {}
+      return existing;
     }
 
     function buildSlider(images, galleryItems) {
@@ -1318,10 +1630,7 @@
         dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
         dot.addEventListener('click', (e) => {
           e.stopPropagation();
-          track.scrollTo({
-            left: idx * track.clientWidth,
-            behavior: 'smooth'
-          });
+          track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
         });
         dotsWrap.appendChild(dot);
         return dot;
@@ -1407,14 +1716,20 @@
 
       if (!postsToShow.length) {
         feed.className = 'status';
-        feed.textContent = 'No stories found for this series yet.';
+        feed.textContent = 'No stories match your current filter or search.';
         return;
       }
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedStory = params.get('story') || window.location.hash.replace(/^#/, '');
+      const renderedArticles = [];
 
       postsToShow.forEach((post, index) => {
         const article = document.createElement('article');
         article.className = 'entry';
-        article.id = post.id ? `post-${post.id}` : `story-${index + 1}`;
+        const postKey = getPostKey(post, index);
+        article.id = postKey;
+        renderedArticles.push(article);
 
         const images = getPostImages(post);
         const galleryItems = images.map((url, i) => ({
@@ -1461,11 +1776,17 @@
           headRight.appendChild(pill);
         }
 
+        const quoteBtn = document.createElement('button');
+        quoteBtn.type = 'button';
+        quoteBtn.className = 'share-btn';
+        quoteBtn.textContent = 'Quote Card';
+        quoteBtn.addEventListener('click', () => downloadQuoteCard(post));
+
         const shareBtn = document.createElement('button');
         shareBtn.type = 'button';
         shareBtn.className = 'share-btn';
-        shareBtn.dataset.label = 'Share Post & Photo';
-        shareBtn.textContent = 'Share Post & Photo';
+        shareBtn.dataset.label = 'Share';
+        shareBtn.textContent = 'Share';
         shareBtn.setAttribute('aria-label', `Share ${post.title || 'this story'} and photo`);
 
         const shareUrl = getPostShareUrl(post, index);
@@ -1473,45 +1794,167 @@
           shareStoryAndPhoto(post, images, shareUrl, shareBtn);
         });
 
-        headRight.appendChild(shareBtn);
+        headRight.append(quoteBtn, shareBtn);
         head.appendChild(headRight);
 
+        const fullStoryText = (post.story || '').trim();
+        const readTimeLabel = getReadTime(fullStoryText);
         const formattedSeries = formatSeriesLabel(post.series);
-        const metaParts = [formattedSeries, post.location, post.taken_date].filter(Boolean);
+        const metaParts = [formattedSeries, post.location, post.taken_date, readTimeLabel].filter(Boolean);
         const meta = document.createElement('div');
         meta.className = 'meta';
         meta.textContent = metaParts.join(' • ');
 
-        const fullStoryText = (post.story || '').trim();
         const isLongStory = fullStoryText.length > STORY_PREVIEW_LIMIT;
+        const shouldAutoExpand = requestedStory === postKey;
 
         const storyWrap = document.createElement('div');
         storyWrap.className = 'story-wrap';
 
         const story = document.createElement('p');
         story.className = 'story';
-        story.textContent = isLongStory ? getShortExcerpt(fullStoryText) : fullStoryText;
+        story.textContent = (isLongStory && !shouldAutoExpand)
+          ? getShortExcerpt(fullStoryText)
+          : fullStoryText;
         storyWrap.appendChild(story);
 
+        const actionsRow = document.createElement('div');
+        actionsRow.className = 'story-actions-row';
+
         if (isLongStory) {
-          let expanded = false;
+          let expanded = shouldAutoExpand;
           const readMoreBtn = document.createElement('button');
           readMoreBtn.type = 'button';
           readMoreBtn.className = 'read-more-btn';
-          readMoreBtn.textContent = 'Read more ↓';
-          readMoreBtn.setAttribute('aria-expanded', 'false');
+          readMoreBtn.textContent = expanded ? 'Show less ↑' : 'Read more ↓';
+          readMoreBtn.setAttribute('aria-expanded', String(expanded));
+
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'next-story-btn';
+          nextBtn.textContent = 'Next Story ↓';
+          nextBtn.style.display = expanded ? 'inline-flex' : 'none';
+          nextBtn.addEventListener('click', () => {
+            const nextEl = renderedArticles[index + 1];
+            if (nextEl) {
+              nextEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+              scrollTopBtn.click();
+            }
+          });
 
           readMoreBtn.addEventListener('click', () => {
             expanded = !expanded;
             story.textContent = expanded ? fullStoryText : getShortExcerpt(fullStoryText);
             readMoreBtn.textContent = expanded ? 'Show less ↑' : 'Read more ↓';
             readMoreBtn.setAttribute('aria-expanded', String(expanded));
+            nextBtn.style.display = expanded ? 'inline-flex' : 'none';
           });
 
-          storyWrap.appendChild(readMoreBtn);
+          actionsRow.append(readMoreBtn, nextBtn);
+        }
+
+        if (actionsRow.children.length) {
+          storyWrap.appendChild(actionsRow);
         }
 
         article.append(head, meta, storyWrap);
+
+        // Witnessed reaction + Reader Note drawer
+        const engagementBar = document.createElement('div');
+        engagementBar.className = 'engagement-bar';
+
+        const witnessState = getWitnessState(postKey);
+        const witnessBtn = document.createElement('button');
+        witnessBtn.type = 'button';
+        witnessBtn.className = `witness-btn${witnessState.liked ? ' is-witnessed' : ''}`;
+        witnessBtn.textContent = `✦ Witnessed (${witnessState.count})`;
+        witnessBtn.addEventListener('click', () => {
+          const cur = getWitnessState(postKey);
+          const nextLiked = !cur.liked;
+          const nextCount = Math.max(0, cur.count + (nextLiked ? 1 : -1));
+          const updated = { count: nextCount, liked: nextLiked };
+          saveWitnessState(postKey, updated);
+          witnessBtn.classList.toggle('is-witnessed', nextLiked);
+          witnessBtn.textContent = `✦ Witnessed (${nextCount})`;
+        });
+
+        const localNotes = getLocalNotes(postKey);
+        const noteToggleBtn = document.createElement('button');
+        noteToggleBtn.type = 'button';
+        noteToggleBtn.className = 'note-toggle-btn';
+        noteToggleBtn.textContent = `Leave a Note (${localNotes.length})`;
+
+        const notesPanel = document.createElement('div');
+        notesPanel.className = 'notes-panel';
+
+        const notesList = document.createElement('div');
+        notesList.className = 'notes-list';
+
+        function paintNotes(listArr) {
+          notesList.innerHTML = '';
+          if (!listArr.length) {
+            const empty = document.createElement('div');
+            empty.className = 'note-item';
+            empty.textContent = 'No reader reflections yet. Leave a quiet note below.';
+            notesList.appendChild(empty);
+            return;
+          }
+          listArr.forEach((n) => {
+            const item = document.createElement('div');
+            item.className = 'note-item';
+            const author = document.createElement('div');
+            author.className = 'note-author';
+            author.textContent = n.name || 'Reader';
+            const body = document.createElement('div');
+            body.textContent = n.text;
+            item.append(author, body);
+            notesList.appendChild(item);
+          });
+        }
+        paintNotes(localNotes);
+
+        const noteForm = document.createElement('form');
+        noteForm.className = 'note-form';
+
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.className = 'note-input';
+        nameInput.placeholder = 'Your name (optional)';
+
+        const textInput = document.createElement('input');
+        textInput.type = 'text';
+        textInput.className = 'note-input';
+        textInput.placeholder = 'Write a brief reflection on this moment...';
+        textInput.required = true;
+
+        const submitNoteBtn = document.createElement('button');
+        submitNoteBtn.type = 'submit';
+        submitNoteBtn.className = 'read-more-btn';
+        submitNoteBtn.textContent = 'Post Note';
+
+        noteForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const cleanText = textInput.value.trim();
+          if (!cleanText) return;
+          const updatedNotes = saveLocalNote(postKey, {
+            name: nameInput.value.trim() || 'Passing Reader',
+            text: cleanText
+          });
+          paintNotes(updatedNotes);
+          noteToggleBtn.textContent = `Leave a Note (${updatedNotes.length})`;
+          textInput.value = '';
+        });
+
+        noteForm.append(nameInput, textInput, submitNoteBtn);
+        notesPanel.append(notesList, noteForm);
+
+        noteToggleBtn.addEventListener('click', () => {
+          notesPanel.classList.toggle('is-open');
+        });
+
+        engagementBar.append(witnessBtn, noteToggleBtn);
+        article.append(engagementBar, notesPanel);
 
         const photoCredit = (post.photographer_credit || '').trim();
         const writerCredit = (post.writer_credit || '').trim();
@@ -1552,6 +1995,31 @@
       });
 
       observeEntries();
+
+      if (requestedStory) {
+        const targetEl = document.getElementById(requestedStory);
+        if (targetEl) {
+          targetEl.classList.add('is-visible', 'is-highlighted');
+          setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 180);
+        }
+      }
+    }
+
+    function applyFiltersAndSearch() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = allPosts.filter((p) => {
+        const seriesMatch = activeSeries === 'all' || normalizeSeries(p.series) === activeSeries;
+        if (!seriesMatch) return false;
+        if (!q) return true;
+        const haystack = [p.title, p.series, p.location, p.taken_date, p.story, p.photographer_credit]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+      renderPosts(filtered);
     }
 
     function renderFilters(posts) {
@@ -1562,10 +2030,7 @@
         const key = normalizeSeries(p.series);
         if (!key || seenKeys.has(key)) continue;
         seenKeys.add(key);
-        seriesOptions.push({
-          key,
-          label: formatSeriesLabel(p.series)
-        });
+        seriesOptions.push({ key, label: formatSeriesLabel(p.series) });
       }
 
       if (!seriesOptions.length) {
@@ -1585,14 +2050,16 @@
         btn.addEventListener('click', () => {
           activeSeries = opt.key;
           renderFilters(allPosts);
-          const filtered = activeSeries === 'all'
-            ? allPosts
-            : allPosts.filter((p) => normalizeSeries(p.series) === activeSeries);
-          renderPosts(filtered);
+          applyFiltersAndSearch();
         });
         filtersEl.appendChild(btn);
       }
     }
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value || '';
+      applyFiltersAndSearch();
+    });
 
     const { data: posts, error } = await supabase
       .from('posts')
@@ -1609,7 +2076,7 @@
     } else {
       allPosts = posts;
       renderFilters(allPosts);
-      renderPosts(allPosts);
+      applyFiltersAndSearch();
     }
   </script>
 </body>
