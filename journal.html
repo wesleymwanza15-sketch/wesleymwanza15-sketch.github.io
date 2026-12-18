@@ -28,7 +28,8 @@
       "url": "https://wesleymwanza15-sketch.github.io/journal.html",
       "publisher": {
         "@type": "Organization",
-        "name": "phoenix view Media"
+        "name": "phoenix view Media",
+        "email": "benmwanza15@gmail.com"
       }
     }
   </script>
@@ -874,6 +875,33 @@
       font-weight: normal;
     }
 
+    .footer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .footer-link:hover {
+      border-bottom-color: var(--accent);
+      opacity: 0.9;
+    }
+
     .top-btn {
       background: rgba(20, 23, 30, 0.65);
       color: var(--text);
@@ -1063,8 +1091,15 @@
   <div id="feed" class="status">Loading stories...</div>
 
   <footer class="archive-footer">
-    <div>
-      <strong>phoenix view Media</strong> — Custom interactive visual stories &amp; archive.
+    <div class="footer-info">
+      <div>
+        <strong>phoenix view Media</strong> — Custom interactive visual stories &amp; archive.
+      </div>
+      <div class="footer-meta">
+        <span>&copy; 2026 phoenix view Media. All rights reserved.</span>
+        <span class="credit-sep" aria-hidden="true">•</span>
+        <span>Contact: <a class="footer-link" href="mailto:benmwanza15@gmail.com">benmwanza15@gmail.com</a></span>
+      </div>
     </div>
     <button type="button" class="top-btn" id="scroll-top-btn">↑ Back to Top</button>
   </footer>
