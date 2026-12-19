@@ -166,6 +166,7 @@
     .page-header,
     .controls-bar,
     #feed,
+    .subscribe-section,
     .archive-footer {
       position: relative;
       z-index: 2;
@@ -1050,8 +1051,100 @@
       100% { background-position: -200% 0; }
     }
 
+    /* Journal Alerts / Subscriber Intake */
+    .subscribe-section {
+      margin-top: 2.75rem;
+      padding: 1.35rem 1.25rem;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(214, 179, 112, 0.1), rgba(15, 17, 23, 0.58));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(214, 179, 112, 0.3);
+    }
+
+    .subscribe-kicker {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .subscribe-section h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: normal;
+      font-size: 1.45rem;
+      margin: 0 0 0.35rem;
+    }
+
+    .subscribe-copy {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 58ch;
+    }
+
+    .subscribe-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .subscribe-input {
+      flex: 1 1 240px;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(12, 14, 19, 0.72);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .subscribe-input:focus {
+      border-color: var(--accent);
+    }
+
+    .subscribe-btn {
+      padding: 0.65rem 1.3rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #111111;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .subscribe-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .subscribe-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .subscribe-status {
+      flex: 1 1 100%;
+      margin: 0.25rem 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .subscribe-status.is-success {
+      color: #9be7a8;
+    }
+
+    .subscribe-status.is-error {
+      color: #f2a297;
+    }
+
     .archive-footer {
-      margin-top: 3.5rem;
+      margin-top: 2rem;
       padding: 1.25rem 1.25rem;
       border-radius: 12px;
       background: rgba(15, 17, 23, 0.5);
@@ -1325,6 +1418,28 @@
     </div>
   </main>
 
+  <section id="journal-subscribe" class="subscribe-section" aria-label="Journal alerts subscription">
+    <div class="subscribe-kicker">Dispatches</div>
+    <h2>Journal Alerts</h2>
+    <p class="subscribe-copy">
+      Get an email note whenever a new phoenix view Media story is published in the archive.
+    </p>
+    <form class="subscribe-form" id="journal-subscribe-form" novalidate>
+      <label for="subscriber-email" class="sr-only">Email address</label>
+      <input
+        id="subscriber-email"
+        name="email"
+        type="email"
+        class="subscribe-input"
+        required
+        autocomplete="email"
+        placeholder="Enter your email address"
+      />
+      <button type="submit" class="subscribe-btn" id="subscribe-submit-btn">Subscribe</button>
+      <p class="subscribe-status" id="subscribe-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
   <footer class="archive-footer">
     <div class="footer-info">
       <div>
@@ -1573,6 +1688,11 @@
     const progressBar = document.getElementById('progress-bar');
     const scrollTopBtn = document.getElementById('scroll-top-btn');
 
+    const subscribeForm = document.getElementById('journal-subscribe-form');
+    const subscriberEmailInput = document.getElementById('subscriber-email');
+    const subscribeBtn = document.getElementById('subscribe-submit-btn');
+    const subscribeStatus = document.getElementById('subscribe-status');
+
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxCaption = document.getElementById('lightbox-caption');
@@ -1592,6 +1712,53 @@
     let sharedWitnessCounts = {};
     let sharedNotesByPost = {};
     let supabaseCommunityAvailable = false;
+
+    function setSubscribeFeedback(message, type = '') {
+      if (!subscribeStatus) return;
+      subscribeStatus.textContent = message;
+      subscribeStatus.className = `subscribe-status${type ? ` is-${type}` : ''}`;
+    }
+
+    subscribeForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = (subscriberEmailInput?.value || '').trim().toLowerCase();
+
+      if (!email || !subscriberEmailInput?.checkValidity()) {
+        setSubscribeFeedback('Please enter a valid email address.', 'error');
+        subscriberEmailInput?.focus();
+        return;
+      }
+
+      if (subscribeBtn) subscribeBtn.disabled = true;
+      setSubscribeFeedback('Subscribing...');
+
+      try {
+        const { error } = await supabase
+          .from('journal_subscribers')
+          .insert({
+            email,
+            channel: 'email',
+            is_active: true
+          });
+
+        if (error) {
+          if (error.code === '23505') {
+            setSubscribeFeedback('You are already subscribed to journal alerts.', 'success');
+          } else {
+            setSubscribeFeedback(`Could not subscribe: ${error.message}`, 'error');
+          }
+          return;
+        }
+
+        subscribeForm.reset();
+        setSubscribeFeedback('Subscribed. You will receive an alert when a new story is published.', 'success');
+      } catch (err) {
+        console.error('Subscription error:', err);
+        setSubscribeFeedback('Network error while subscribing. Please try again.', 'error');
+      } finally {
+        if (subscribeBtn) subscribeBtn.disabled = false;
+      }
+    });
 
     window.addEventListener('scroll', () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
