@@ -1645,8 +1645,8 @@
     </div>
   </div>
 
-  <audio id="ambient-audio" preload="none">
-    <source id="audio-source" src="audio/coraline-wade-my-little-sparrow.mp3.m4a" type="audio/mp4">
+  <audio id="ambient-audio" preload="metadata" loop>
+    <source id="audio-source" src="https://wesleymwanza15-sketch.github.io/audio/coraline-wade-my-little-sparrow.mp3.m4a" type="audio/mp4">
   </audio>
 
   <!-- IMMERSIVE FULL-SCREEN HERO SECTION -->
@@ -4864,7 +4864,7 @@
     downloadPressBtn?.addEventListener('click', triggerMediaKitDownload);
     downloadRateMediaKitBtn?.addEventListener('click', triggerMediaKitDownload);
 
-    // 13. Audio Soundtrack Engine
+    // 13. Audio Soundtrack Engine (matches journal.html GitHub Pages source + fallback)
     const audio = document.getElementById('ambient-audio');
     const audioSource = document.getElementById('audio-source');
     const audioToggleBtn = document.getElementById('audio-toggle-btn');
@@ -4874,11 +4874,24 @@
     const audioLabel = document.getElementById('audio-label');
     const toast = document.getElementById('toast');
 
+    const PRIMARY_TRACK_URL = 'https://wesleymwanza15-sketch.github.io/audio/coraline-wade-my-little-sparrow.mp3.m4a';
+    const FALLBACK_TRACK_URL = 'audio/coraline-wade-my-little-sparrow.mp3.m4a';
+
     const playlist = [
-      { title: "Coraline Wade - My Little Sparrow", src: "audio/coraline-wade-my-little-sparrow.mp3.m4a" }
+      {
+        title: 'Coraline Wade - My Little Sparrow',
+        src: PRIMARY_TRACK_URL,
+        fallbackSrc: FALLBACK_TRACK_URL
+      }
     ];
 
-    let trackIdx = 0, isPlaying = false, toastTimer = null;
+    let trackIdx = 0, isPlaying = false, toastTimer = null, usedFallback = false;
+
+    if (audio) {
+      audio.loop = true;
+      audio.preload = 'metadata';
+      audio.volume = 0.35;
+    }
 
     function showCustomToast(msg) {
       if (!toast) return;
@@ -4888,25 +4901,52 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
+    function setAudioSrc(url) {
+      if (!audio) return;
+      if (audioSource) {
+        audioSource.src = url;
+      }
+      audio.src = url;
+      audio.load();
+    }
+
     function loadTrack(idx, autoPlay = false) {
       trackIdx = ((idx % playlist.length) + playlist.length) % playlist.length;
       const track = playlist[trackIdx];
-      if (!audio || !audioSource) return;
-      audioSource.src = encodeURI(track.src);
-      audio.load();
-      if (audioLabel) audioLabel.textContent = track.title;
+      if (!audio) return;
+      usedFallback = false;
+      setAudioSrc(track.src);
+      if (audioLabel) audioLabel.textContent = autoPlay ? track.title : 'Soundtrack: Off';
 
       if (autoPlay) {
         audio.play().then(() => {
           isPlaying = true;
           if (audioIcon) audioIcon.textContent = '⏸️';
           audioToggleBtn?.classList.add('active-pulse');
+          if (audioLabel) audioLabel.textContent = track.title;
           showCustomToast(`🎵 ${track.title}`);
         }).catch(() => {
-          isPlaying = false;
-          if (audioIcon) audioIcon.textContent = '🎵';
-          audioToggleBtn?.classList.remove('active-pulse');
-          showCustomToast(`⚠️ Track unavailable: ${track.title}`);
+          if (!usedFallback && track.fallbackSrc) {
+            usedFallback = true;
+            setAudioSrc(track.fallbackSrc);
+            audio.play().then(() => {
+              isPlaying = true;
+              if (audioIcon) audioIcon.textContent = '⏸️';
+              audioToggleBtn?.classList.add('active-pulse');
+              if (audioLabel) audioLabel.textContent = track.title;
+              showCustomToast(`🎵 ${track.title}`);
+            }).catch(() => {
+              isPlaying = false;
+              if (audioIcon) audioIcon.textContent = '🎵';
+              audioToggleBtn?.classList.remove('active-pulse');
+              showCustomToast(`⚠️ Track unavailable: ${track.title}`);
+            });
+          } else {
+            isPlaying = false;
+            if (audioIcon) audioIcon.textContent = '🎵';
+            audioToggleBtn?.classList.remove('active-pulse');
+            showCustomToast(`⚠️ Track unavailable: ${track.title}`);
+          }
         });
       } else {
         if (audioIcon) audioIcon.textContent = '🎵';
@@ -4924,14 +4964,32 @@
         if (audioLabel) audioLabel.textContent = 'Soundtrack: Paused';
         showCustomToast('⏸️ Soundtrack Paused');
       } else {
+        const track = playlist[trackIdx];
+        if (!audio.currentSrc) {
+          setAudioSrc(track.src);
+        }
         audio.play().then(() => {
           isPlaying = true;
           if (audioIcon) audioIcon.textContent = '⏸️';
           audioToggleBtn.classList.add('active-pulse');
-          if (audioLabel) audioLabel.textContent = playlist[trackIdx].title;
-          showCustomToast(`🎵 ${playlist[trackIdx].title}`);
+          if (audioLabel) audioLabel.textContent = track.title;
+          showCustomToast(`🎵 ${track.title}`);
         }).catch(() => {
-          showCustomToast('⚠️ Audio file not found or blocked by browser');
+          if (!usedFallback && track.fallbackSrc) {
+            usedFallback = true;
+            setAudioSrc(track.fallbackSrc);
+            audio.play().then(() => {
+              isPlaying = true;
+              if (audioIcon) audioIcon.textContent = '⏸️';
+              audioToggleBtn.classList.add('active-pulse');
+              if (audioLabel) audioLabel.textContent = track.title;
+              showCustomToast(`🎵 ${track.title}`);
+            }).catch(() => {
+              showCustomToast('⚠️ Audio file not found or blocked by browser');
+            });
+          } else {
+            showCustomToast('⚠️ Audio file not found or blocked by browser');
+          }
         });
       }
     });
