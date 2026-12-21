@@ -380,10 +380,16 @@
     }
 
     .gallery-rail {
-      display: grid;
-      gap: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
       position: sticky;
       top: 4.8rem;
+    }
+
+    #frame-cards {
+      display: grid;
+      gap: 1.25rem;
     }
 
     .frame-card {
@@ -426,6 +432,7 @@
       padding: 1.5rem;
       background: #ebe4d6;
       border: 1px solid rgba(158, 118, 50, 0.25);
+      align-self: start;
     }
 
     .reflection-box h3 {
@@ -505,6 +512,9 @@
     .issue-canvas[data-lens="gallery"] .editorial-grid { grid-template-columns: 1fr; }
     .issue-canvas[data-lens="gallery"] .gallery-rail {
       position: static;
+    }
+
+    .issue-canvas[data-lens="gallery"] #frame-cards {
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     }
 
