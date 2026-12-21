@@ -625,7 +625,7 @@
 
   <audio
     id="bg-audio"
-    src="https://wesleymwanza15-sketch.github.io/audio/SINTUS_-_Nothing_Left_to_Say_-_Official_Visualizer_(128k).m4a"
+    src="https://wesleymwanza15-sketch.github.io/audio/SINTUS-Nothing-Left-to-Say-Visualizer-.mp3"
     preload="metadata"
     loop
     playsinline
@@ -839,7 +839,14 @@
     audioEl.addEventListener('play', syncAudioUi);
     audioEl.addEventListener('pause', syncAudioUi);
     audioEl.addEventListener('error', () => {
-      audioBtn.textContent = 'Audio Unavailable';
+      const code = audioEl.error?.code;
+      const reasons = {
+        1: 'Audio Aborted',
+        2: 'Network Error',
+        3: 'Decode Error',
+        4: 'Format Not Supported'
+      };
+      audioBtn.textContent = reasons[code] || 'Audio Unavailable';
       audioBtn.classList.remove('active-audio');
       audioBtn.setAttribute('aria-pressed', 'false');
     });
