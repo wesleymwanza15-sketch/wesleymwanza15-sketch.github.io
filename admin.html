@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Archive Admin — Publish & Manage Stories</title>
+  <title>Archive Admin — Publish & Manage Stories & Issues</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      max-width: 680px;
+      max-width: 720px;
       margin: 2rem auto;
       padding: 0 1.1rem 4rem;
       line-height: 1.5;
@@ -17,7 +17,6 @@
       min-height: 100vh;
     }
 
-    /* Full-screen hero background matching Phoenix View Media's lighter hero overlay */
     body::before {
       content: "";
       position: fixed;
@@ -99,10 +98,65 @@
 
     .topbar h1 {
       margin: 0;
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
     }
     .topbar button { width: auto; margin: 0; padding: 0.45rem 0.9rem; font-size: 0.85rem; }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mode-tab {
+      margin: 0;
+      padding: 0.68rem 0.9rem;
+      border-radius: 10px;
+      background: rgba(15, 18, 24, 0.52);
+      color: #e6e2d8;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.95rem;
+    }
+
+    .mode-tab.active {
+      background: #d6b370;
+      color: #141311;
+      border-color: #d6b370;
+    }
+
+    .section-card {
+      margin-top: 1.5rem;
+      padding: 1.3rem 1.1rem;
+      border-radius: 12px;
+      background: rgba(15, 18, 24, 0.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .section-card h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.25rem;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    .manage-hint {
+      color: #e0e4ec;
+      font-size: 0.9rem;
+      margin: 0 0 1rem;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .field-grid { grid-template-columns: 1fr; }
+    }
 
     .selected-preview {
       display: flex;
@@ -117,28 +171,6 @@
       object-fit: cover;
       border-radius: 6px;
       border: 1px solid rgba(255, 255, 255, 0.28);
-    }
-
-    #manage-posts {
-      margin-top: 2.5rem;
-      padding: 1.4rem 1.1rem;
-      border-radius: 12px;
-      background: rgba(15, 18, 24, 0.42);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    #manage-posts h2 {
-      margin: 0 0 0.35rem;
-      font-size: 1.25rem;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-    }
-
-    .manage-hint {
-      color: #e0e4ec;
-      font-size: 0.9rem;
-      margin: 0 0 1rem;
     }
 
     .post-row {
@@ -251,7 +283,7 @@
 </head>
 <body>
   <div class="topbar">
-    <h1>Story Uploader</h1>
+    <h1>Archive Admin</h1>
     <button id="logout-btn" class="hidden" type="button">Sign Out</button>
   </div>
 
@@ -267,81 +299,225 @@
     <div id="login-status" class="status"></div>
   </form>
 
-  <!-- Admin Upload View (Only visible after sign-in) -->
-  <form id="post-form" class="hidden">
-    <label>Photos (select one or more)
-      <input type="file" id="photo-input" accept="image/*" multiple required />
-    </label>
-    <div id="upload-preview" class="selected-preview"></div>
+  <!-- Dual-Tab Switcher (Visible after sign-in) -->
+  <div id="admin-tabs" class="mode-tabs hidden" role="tablist">
+    <button type="button" class="mode-tab active" data-tab="journal">Journal Stories</button>
+    <button type="button" class="mode-tab" data-tab="magazine">Magazine Issues</button>
+  </div>
 
-    <label>Title
-      <input type="text" id="title-input" placeholder="e.g., Morning Mist Over the Ridge" required />
-    </label>
-    <label>Location
-      <input type="text" id="location-input" placeholder="e.g., Chipata / Lusaka" />
-    </label>
-    <label>Date Taken
-      <input type="date" id="date-input" />
-    </label>
-    <label>Series / Tag
-      <input type="text" id="series-input" placeholder="e.g., City Series" />
-    </label>
-    <label>Photographer Credit
-      <input type="text" id="photographer-input" placeholder="e.g., Ben Wesley Mwanza (@Phoenix_view_bwm)" />
-    </label>
-    <label>Writer / Publisher Credit
-      <input type="text" id="writer-input" placeholder="e.g., Written & Published by phoenix_view_bwm media" />
-    </label>
-    <label>Story & Details
-      <textarea id="story-input" rows="6" placeholder="Write the story behind these frames..." required></textarea>
-    </label>
-    <button type="submit" id="publish-btn">Publish Post</button>
-    <div id="publish-status" class="status"></div>
-  </form>
+  <!-- ==================== JOURNAL WORKSPACE ==================== -->
+  <div id="journal-workspace" class="hidden">
+    <form id="post-form">
+      <label>Photos (select one or more)
+        <input type="file" id="photo-input" accept="image/*" multiple required />
+      </label>
+      <div id="upload-preview" class="selected-preview"></div>
 
-  <!-- Edit Story Panel -->
-  <form id="edit-form" class="edit-panel hidden">
-    <h3>Edit Published Story</h3>
-    <input type="hidden" id="edit-post-id" />
+      <label>Title
+        <input type="text" id="title-input" placeholder="e.g., Morning Mist Over the Ridge" required />
+      </label>
+      <div class="field-grid">
+        <label>Location
+          <input type="text" id="location-input" placeholder="e.g., Chipata / Lusaka" />
+        </label>
+        <label>Date Taken
+          <input type="date" id="date-input" />
+        </label>
+      </div>
+      <label>Series / Tag
+        <input type="text" id="series-input" placeholder="e.g., City Series" />
+      </label>
+      <div class="field-grid">
+        <label>Photographer Credit
+          <input type="text" id="photographer-input" placeholder="e.g., Ben Wesley Mwanza (@Phoenix_view_bwm)" />
+        </label>
+        <label>Writer / Publisher Credit
+          <input type="text" id="writer-input" placeholder="e.g., phoenix_view_bwm media" />
+        </label>
+      </div>
+      <label>Story & Details
+        <textarea id="story-input" rows="6" placeholder="Write the story behind these frames..." required></textarea>
+      </label>
+      <button type="submit" id="publish-btn">Publish Journal Post</button>
+      <div id="publish-status" class="status"></div>
+    </form>
 
-    <label>Title
-      <input type="text" id="edit-title" required />
-    </label>
-    <label>Location
-      <input type="text" id="edit-location" />
-    </label>
-    <label>Date Taken
-      <input type="date" id="edit-date" />
-    </label>
-    <label>Series / Tag
-      <input type="text" id="edit-series" />
-    </label>
-    <label>Photographer Credit
-      <input type="text" id="edit-photographer" placeholder="e.g., Ben Wesley Mwanza (@Phoenix_view_bwm)" />
-    </label>
-    <label>Writer / Publisher Credit
-      <input type="text" id="edit-writer" placeholder="e.g., Written & Published by phoenix_view_bwm media" />
-    </label>
-    <label>Story & Details
-      <textarea id="edit-story" rows="6" required></textarea>
-    </label>
-    <label>Replace or Add Photos (optional — leave empty to keep current photos)
-      <input type="file" id="edit-photo-input" accept="image/*" multiple />
-    </label>
+    <form id="edit-form" class="edit-panel hidden">
+      <h3>Edit Published Story</h3>
+      <input type="hidden" id="edit-post-id" />
 
-    <div class="edit-actions">
-      <button type="submit" id="save-edit-btn">Save Changes</button>
-      <button type="button" id="cancel-edit-btn" class="secondary-btn">Cancel</button>
-    </div>
-    <div id="edit-status" class="status"></div>
-  </form>
+      <label>Title
+        <input type="text" id="edit-title" required />
+      </label>
+      <div class="field-grid">
+        <label>Location
+          <input type="text" id="edit-location" />
+        </label>
+        <label>Date Taken
+          <input type="date" id="edit-date" />
+        </label>
+      </div>
+      <label>Series / Tag
+        <input type="text" id="edit-series" />
+      </label>
+      <div class="field-grid">
+        <label>Photographer Credit
+          <input type="text" id="edit-photographer" />
+        </label>
+        <label>Writer / Publisher Credit
+          <input type="text" id="edit-writer" />
+        </label>
+      </div>
+      <label>Story & Details
+        <textarea id="edit-story" rows="6" required></textarea>
+      </label>
+      <label>Replace or Add Photos (optional — leave empty to keep current photos)
+        <input type="file" id="edit-photo-input" accept="image/*" multiple />
+      </label>
 
-  <!-- Manage Published Stories (Only visible after sign-in) -->
-  <section id="manage-posts" class="hidden">
-    <h2>Published Stories</h2>
-    <p class="manage-hint">Edit details or photos, or delete any story that shouldn't be live.</p>
-    <div id="admin-posts-list" style="color: #e0e4ec;">Loading stories...</div>
-  </section>
+      <div class="edit-actions">
+        <button type="submit" id="save-edit-btn">Save Changes</button>
+        <button type="button" id="cancel-edit-btn" class="secondary-btn">Cancel</button>
+      </div>
+      <div id="edit-status" class="status"></div>
+    </form>
+
+    <section id="manage-posts" class="section-card">
+      <h2>Published Stories</h2>
+      <p class="manage-hint">Edit details or photos, or delete any story that shouldn't be live.</p>
+      <div id="admin-posts-list" style="color: #e0e4ec;">Loading stories...</div>
+    </section>
+  </div>
+
+  <!-- ==================== MAGAZINE WORKSPACE ==================== -->
+  <div id="magazine-workspace" class="hidden">
+    <form id="magazine-form">
+      <div class="field-grid">
+        <label>Slug (unique ID)
+          <input type="text" id="mag-slug" placeholder="e.g., vol03" required />
+        </label>
+        <label>Dropdown Label
+          <input type="text" id="mag-label" placeholder="e.g., Vol. 03 • Field Notes" required />
+        </label>
+      </div>
+      <div class="field-grid">
+        <label>Kicker
+          <input type="text" id="mag-kicker" value="WEEKLY OBSERVER" />
+        </label>
+        <label>Script Title
+          <input type="text" id="mag-script-title" value="African Archive" />
+        </label>
+      </div>
+      <div class="field-grid">
+        <label>Headline Lead
+          <input type="text" id="mag-headline-lead" placeholder="e.g., Carved" />
+        </label>
+        <label>Headline Italic
+          <input type="text" id="mag-headline-italic" placeholder="e.g., in Gold & Memory" />
+        </label>
+      </div>
+
+      <label>Hero Cover Image (upload file or paste URL)
+        <input type="file" id="mag-hero-file" accept="image/*" />
+        <input type="text" id="mag-hero-url" placeholder="https://... (auto-filled on upload)" />
+      </label>
+      <div class="field-grid">
+        <label>Upper Column Photo (upload or URL)
+          <input type="file" id="mag-upper-file" accept="image/*" />
+          <input type="text" id="mag-upper-url" placeholder="https://..." />
+        </label>
+        <label>Middle Spread Photo (upload or URL)
+          <input type="file" id="mag-middle-file" accept="image/*" />
+          <input type="text" id="mag-middle-url" placeholder="https://..." />
+        </label>
+      </div>
+
+      <label>Lead Paragraph (dropcap)
+        <textarea id="mag-lead-text" rows="4" placeholder="Opening editorial paragraph..."></textarea>
+      </label>
+      <label>Secondary Paragraph
+        <textarea id="mag-secondary-text" rows="3" placeholder="Second paragraph..."></textarea>
+      </label>
+      <label>Pull Quote
+        <input type="text" id="mag-pull-quote" placeholder="Short pull quote for the right column" />
+      </label>
+      <div class="field-grid">
+        <label>Subheading
+          <input type="text" id="mag-subhead" placeholder="e.g., The Beauty of Classical Facades" />
+        </label>
+        <label>Aside Title
+          <input type="text" id="mag-aside-title" value="To be a passing photographer..." />
+        </label>
+      </div>
+      <label>Subheading Paragraph
+        <textarea id="mag-subhead-text" rows="3" placeholder="Supporting paragraph..."></textarea>
+      </label>
+      <label>Aside Reflection
+        <textarea id="mag-aside-text" rows="3" placeholder="Closing reflection..."></textarea>
+      </label>
+      <div class="field-grid">
+        <label>Footer Strip Note
+          <input type="text" id="mag-strip-note" placeholder="Field notes from Southern Africa..." />
+        </label>
+        <label>Volume Folio Label
+          <input type="text" id="mag-vol-label" placeholder="VOL. 03 • CULTURAL LOOKBOOK" />
+        </label>
+      </div>
+
+      <button type="submit" id="mag-publish-btn">Publish Magazine Issue</button>
+      <div id="mag-status" class="status"></div>
+    </form>
+
+    <form id="mag-edit-form" class="edit-panel hidden">
+      <h3>Edit Magazine Issue</h3>
+      <input type="hidden" id="mag-edit-id" />
+      <div class="field-grid">
+        <label>Slug
+          <input type="text" id="mag-edit-slug" required />
+        </label>
+        <label>Dropdown Label
+          <input type="text" id="mag-edit-label" required />
+        </label>
+      </div>
+      <div class="field-grid">
+        <label>Headline Lead
+          <input type="text" id="mag-edit-headline-lead" />
+        </label>
+        <label>Headline Italic
+          <input type="text" id="mag-edit-headline-italic" />
+        </label>
+      </div>
+      <label>Lead Paragraph
+        <textarea id="mag-edit-lead-text" rows="4"></textarea>
+      </label>
+      <label>Pull Quote
+        <input type="text" id="mag-edit-pull-quote" />
+      </label>
+      <label>Subheading
+        <input type="text" id="mag-edit-subhead" />
+      </label>
+      <label>Subheading Paragraph
+        <textarea id="mag-edit-subhead-text" rows="3"></textarea>
+      </label>
+      <label>Aside Reflection
+        <textarea id="mag-edit-aside-text" rows="3"></textarea>
+      </label>
+      <label>Footer Strip Note
+        <input type="text" id="mag-edit-strip-note" />
+      </label>
+      <div class="edit-actions">
+        <button type="submit" id="mag-save-edit-btn">Save Issue Changes</button>
+        <button type="button" id="mag-cancel-edit-btn" class="secondary-btn">Cancel</button>
+      </div>
+      <div id="mag-edit-status" class="status"></div>
+    </form>
+
+    <section id="manage-issues" class="section-card">
+      <h2>Published Magazine Issues</h2>
+      <p class="manage-hint">Manage issues stored in <code>magazine_issues</code> for <code>magazine.html</code>.</p>
+      <div id="admin-issues-list" style="color: #e0e4ec;">Loading issues...</div>
+    </section>
+  </div>
 
   <script type="module">
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
@@ -351,20 +527,48 @@
     const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const loginForm = document.getElementById('login-form');
+    const loginStatus = document.getElementById('login-status');
+    const logoutBtn = document.getElementById('logout-btn');
+    const tabsEl = document.getElementById('admin-tabs');
+    const journalWorkspace = document.getElementById('journal-workspace');
+    const magazineWorkspace = document.getElementById('magazine-workspace');
+
+    // Journal elements
     const postForm = document.getElementById('post-form');
     const photoInput = document.getElementById('photo-input');
     const uploadPreview = document.getElementById('upload-preview');
     const editForm = document.getElementById('edit-form');
     const cancelEditBtn = document.getElementById('cancel-edit-btn');
     const editStatus = document.getElementById('edit-status');
-    const manageSection = document.getElementById('manage-posts');
     const listEl = document.getElementById('admin-posts-list');
-    const logoutBtn = document.getElementById('logout-btn');
-    const loginStatus = document.getElementById('login-status');
     const publishStatus = document.getElementById('publish-status');
     const publishBtn = document.getElementById('publish-btn');
 
+    // Magazine elements
+    const magazineForm = document.getElementById('magazine-form');
+    const magPublishBtn = document.getElementById('mag-publish-btn');
+    const magStatus = document.getElementById('mag-status');
+    const magEditForm = document.getElementById('mag-edit-form');
+    const magCancelEditBtn = document.getElementById('mag-cancel-edit-btn');
+    const magEditStatus = document.getElementById('mag-edit-status');
+    const issuesListEl = document.getElementById('admin-issues-list');
+
     let cachedPosts = [];
+    let cachedIssues = [];
+    let activeTab = 'journal';
+
+    function setActiveTab(tab) {
+      activeTab = tab;
+      tabsEl.querySelectorAll('.mode-tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      journalWorkspace.classList.toggle('hidden', tab !== 'journal');
+      magazineWorkspace.classList.toggle('hidden', tab !== 'magazine');
+    }
+
+    tabsEl.querySelectorAll('.mode-tab').forEach((btn) => {
+      btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+    });
 
     function extractStoragePath(imageUrl) {
       if (!imageUrl) return null;
@@ -394,39 +598,61 @@
       });
     }
 
-    async function uploadPhotoFiles(fileList) {
+    async function uploadSingleFile(rawFile, folder = 'posts') {
+      const compressed = await compressImage(rawFile);
+      const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const filePath = `${folder}/${fileName}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from('archive-photos')
+        .upload(filePath, compressed, {
+          contentType: 'image/jpeg',
+          cacheControl: '3600',
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data: publicUrlData } = supabase.storage
+        .from('archive-photos')
+        .getPublicUrl(filePath);
+
+      return publicUrlData.publicUrl;
+    }
+
+    async function uploadPhotoFiles(fileList, folder = 'posts') {
       const files = Array.from(fileList || []);
       const urls = [];
-
       for (const rawFile of files) {
-        const compressed = await compressImage(rawFile);
-        const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
-        const filePath = `posts/${fileName}`;
-
-        const { error: uploadError } = await supabase.storage
-          .from('archive-photos')
-          .upload(filePath, compressed, {
-            contentType: 'image/jpeg',
-            cacheControl: '3600',
-            upsert: false
-          });
-
-        if (uploadError) throw uploadError;
-
-        const { data: publicUrlData } = supabase.storage
-          .from('archive-photos')
-          .getPublicUrl(filePath);
-
-        urls.push(publicUrlData.publicUrl);
+        urls.push(await uploadSingleFile(rawFile, folder));
       }
-
       return urls;
     }
+
+    // Wire magazine file inputs to auto-fill their paired URL fields
+    [
+      ['mag-hero-file', 'mag-hero-url'],
+      ['mag-upper-file', 'mag-upper-url'],
+      ['mag-middle-file', 'mag-middle-url']
+    ].forEach(([fileId, urlId]) => {
+      const fileEl = document.getElementById(fileId);
+      const urlEl = document.getElementById(urlId);
+      fileEl.addEventListener('change', async () => {
+        const file = fileEl.files?.[0];
+        if (!file) return;
+        magStatus.textContent = `Uploading ${file.name}...`;
+        try {
+          urlEl.value = await uploadSingleFile(file, 'magazine');
+          magStatus.textContent = 'Image uploaded.';
+        } catch (err) {
+          magStatus.textContent = `Image upload failed: ${err.message}`;
+        }
+      });
+    });
 
     async function insertPostWithFallback(payload) {
       const { error } = await supabase.from('posts').insert([payload]).select();
       if (!error) return;
-
       if (error.message && error.message.includes('image_urls')) {
         const { image_urls, ...fallbackPayload } = payload;
         const { error: retryError } = await supabase.from('posts').insert([fallbackPayload]).select();
@@ -439,7 +665,6 @@
     async function updatePostWithFallback(id, payload) {
       const { error } = await supabase.from('posts').update(payload).eq('id', id).select();
       if (!error) return;
-
       if (error.message && error.message.includes('image_urls')) {
         const { image_urls, ...fallbackPayload } = payload;
         const { error: retryError } = await supabase.from('posts').update(fallbackPayload).eq('id', id).select();
@@ -494,7 +719,7 @@
         const newFiles = document.getElementById('edit-photo-input').files;
         if (newFiles && newFiles.length > 0) {
           editStatus.textContent = 'Uploading new photos...';
-          images = await uploadPhotoFiles(newFiles);
+          images = await uploadPhotoFiles(newFiles, 'posts');
         }
 
         const updatedFields = {
@@ -520,7 +745,6 @@
 
     async function loadAdminPosts() {
       listEl.textContent = 'Loading stories...';
-
       const { data: posts, error } = await supabase
         .from('posts')
         .select('*')
@@ -532,14 +756,12 @@
       }
 
       cachedPosts = posts || [];
-
       if (!cachedPosts.length) {
         listEl.textContent = 'No published stories yet.';
         return;
       }
 
       listEl.innerHTML = '';
-
       for (const post of cachedPosts) {
         const row = document.createElement('div');
         row.className = 'post-row';
@@ -587,19 +809,12 @@
         delBtn.type = 'button';
         delBtn.className = 'delete-btn';
         delBtn.textContent = 'Delete';
-
         delBtn.addEventListener('click', async () => {
-          const ok = window.confirm(`Delete "${post.title || 'this story'}"?`);
-          if (!ok) return;
-
+          if (!window.confirm(`Delete "${post.title || 'this story'}"?`)) return;
           delBtn.disabled = true;
           delBtn.textContent = 'Deleting...';
 
-          const { error: delError } = await supabase
-            .from('posts')
-            .delete()
-            .eq('id', post.id);
-
+          const { error: delError } = await supabase.from('posts').delete().eq('id', post.id);
           if (delError) {
             delBtn.disabled = false;
             delBtn.textContent = 'Delete';
@@ -615,7 +830,6 @@
           if (document.getElementById('edit-post-id').value === String(post.id)) {
             editForm.classList.add('hidden');
           }
-
           publishStatus.textContent = 'Post deleted.';
           await loadAdminPosts();
         });
@@ -626,17 +840,211 @@
       }
     }
 
+    // Magazine CRUD
+    function openMagEditPanel(issue) {
+      document.getElementById('mag-edit-id').value = issue.id;
+      document.getElementById('mag-edit-slug').value = issue.slug || '';
+      document.getElementById('mag-edit-label').value = issue.label || '';
+      document.getElementById('mag-edit-headline-lead').value = issue.headline_lead || '';
+      document.getElementById('mag-edit-headline-italic').value = issue.headline_italic || '';
+      document.getElementById('mag-edit-lead-text').value = issue.lead_text || '';
+      document.getElementById('mag-edit-pull-quote').value = issue.pull_quote || '';
+      document.getElementById('mag-edit-subhead').value = issue.subhead || '';
+      document.getElementById('mag-edit-subhead-text').value = issue.subhead_text || '';
+      document.getElementById('mag-edit-aside-text').value = issue.aside_text || '';
+      document.getElementById('mag-edit-strip-note').value = issue.strip_note || '';
+      magEditStatus.textContent = '';
+      magEditForm.classList.remove('hidden');
+      magEditForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    magCancelEditBtn.addEventListener('click', () => {
+      magEditForm.classList.add('hidden');
+      magEditForm.reset();
+      magEditStatus.textContent = '';
+    });
+
+    magEditForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const saveBtn = document.getElementById('mag-save-edit-btn');
+      saveBtn.disabled = true;
+      magEditStatus.textContent = 'Saving issue...';
+
+      try {
+        const id = document.getElementById('mag-edit-id').value;
+        const { error } = await supabase
+          .from('magazine_issues')
+          .update({
+            slug: document.getElementById('mag-edit-slug').value.trim(),
+            label: document.getElementById('mag-edit-label').value.trim(),
+            headline_lead: document.getElementById('mag-edit-headline-lead').value.trim() || null,
+            headline_italic: document.getElementById('mag-edit-headline-italic').value.trim() || null,
+            lead_text: document.getElementById('mag-edit-lead-text').value.trim() || null,
+            pull_quote: document.getElementById('mag-edit-pull-quote').value.trim() || null,
+            subhead: document.getElementById('mag-edit-subhead').value.trim() || null,
+            subhead_text: document.getElementById('mag-edit-subhead-text').value.trim() || null,
+            aside_text: document.getElementById('mag-edit-aside-text').value.trim() || null,
+            strip_note: document.getElementById('mag-edit-strip-note').value.trim() || null
+          })
+          .eq('id', id);
+
+        if (error) throw error;
+        magEditStatus.textContent = 'Issue updated!';
+        await loadAdminIssues();
+      } catch (err) {
+        magEditStatus.textContent = `Update failed: ${err.message}`;
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
+    async function loadAdminIssues() {
+      issuesListEl.textContent = 'Loading issues...';
+      const { data: issues, error } = await supabase
+        .from('magazine_issues')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        issuesListEl.textContent = `Could not load issues: ${error.message}`;
+        return;
+      }
+
+      cachedIssues = issues || [];
+      if (!cachedIssues.length) {
+        issuesListEl.textContent = 'No magazine issues in Supabase yet.';
+        return;
+      }
+
+      issuesListEl.innerHTML = '';
+      for (const issue of cachedIssues) {
+        const row = document.createElement('div');
+        row.className = 'post-row';
+
+        const info = document.createElement('div');
+        info.className = 'post-info';
+
+        if (issue.hero_img) {
+          const thumb = document.createElement('img');
+          thumb.src = issue.hero_img;
+          thumb.alt = issue.label || issue.slug;
+          thumb.className = 'post-thumb';
+          thumb.loading = 'lazy';
+          info.appendChild(thumb);
+        }
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'post-text';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'post-title';
+        titleEl.textContent = issue.label || issue.slug;
+
+        const metaEl = document.createElement('div');
+        metaEl.className = 'post-meta';
+        metaEl.textContent = `slug: ${issue.slug}`;
+
+        textWrap.append(titleEl, metaEl);
+        info.appendChild(textWrap);
+
+        const actions = document.createElement('div');
+        actions.className = 'row-actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'edit-btn';
+        editBtn.textContent = 'Edit';
+        editBtn.addEventListener('click', () => openMagEditPanel(issue));
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'delete-btn';
+        delBtn.textContent = 'Delete';
+        delBtn.addEventListener('click', async () => {
+          if (!window.confirm(`Delete magazine issue "${issue.label || issue.slug}"?`)) return;
+          delBtn.disabled = true;
+          delBtn.textContent = 'Deleting...';
+
+          const { error: delError } = await supabase
+            .from('magazine_issues')
+            .delete()
+            .eq('id', issue.id);
+
+          if (delError) {
+            delBtn.disabled = false;
+            delBtn.textContent = 'Delete';
+            magStatus.textContent = `Delete failed: ${delError.message}`;
+            return;
+          }
+
+          if (document.getElementById('mag-edit-id').value === String(issue.id)) {
+            magEditForm.classList.add('hidden');
+          }
+          magStatus.textContent = 'Issue deleted.';
+          await loadAdminIssues();
+        });
+
+        actions.append(editBtn, delBtn);
+        row.append(info, actions);
+        issuesListEl.appendChild(row);
+      }
+    }
+
+    magazineForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      magPublishBtn.disabled = true;
+      magStatus.textContent = 'Publishing magazine issue...';
+
+      try {
+        const payload = {
+          slug: document.getElementById('mag-slug').value.trim(),
+          label: document.getElementById('mag-label').value.trim(),
+          kicker: document.getElementById('mag-kicker').value.trim() || 'WEEKLY OBSERVER',
+          script_title: document.getElementById('mag-script-title').value.trim() || 'African Archive',
+          headline_lead: document.getElementById('mag-headline-lead').value.trim() || null,
+          headline_italic: document.getElementById('mag-headline-italic').value.trim() || null,
+          hero_img: document.getElementById('mag-hero-url').value.trim() || null,
+          upper_photo: document.getElementById('mag-upper-url').value.trim() || null,
+          middle_photo: document.getElementById('mag-middle-url').value.trim() || null,
+          lead_text: document.getElementById('mag-lead-text').value.trim() || null,
+          secondary_text: document.getElementById('mag-secondary-text').value.trim() || null,
+          pull_quote: document.getElementById('mag-pull-quote').value.trim() || null,
+          subhead: document.getElementById('mag-subhead').value.trim() || null,
+          subhead_text: document.getElementById('mag-subhead-text').value.trim() || null,
+          aside_title: document.getElementById('mag-aside-title').value.trim() || 'To be a passing photographer...',
+          aside_text: document.getElementById('mag-aside-text').value.trim() || null,
+          strip_note: document.getElementById('mag-strip-note').value.trim() || null,
+          vol_label: document.getElementById('mag-vol-label').value.trim() || null
+        };
+
+        const { error } = await supabase.from('magazine_issues').insert([payload]);
+        if (error) throw error;
+
+        magStatus.textContent = 'Published! Issue is now live on magazine.html.';
+        magazineForm.reset();
+        await loadAdminIssues();
+      } catch (err) {
+        magStatus.textContent = `Publish failed: ${err.message}`;
+      } finally {
+        magPublishBtn.disabled = false;
+      }
+    });
+
     function syncAuthUI(session) {
       const isLoggedIn = Boolean(session);
       loginForm.classList.toggle('hidden', isLoggedIn);
-      postForm.classList.toggle('hidden', !isLoggedIn);
-      manageSection.classList.toggle('hidden', !isLoggedIn);
+      tabsEl.classList.toggle('hidden', !isLoggedIn);
       logoutBtn.classList.toggle('hidden', !isLoggedIn);
 
       if (!isLoggedIn) {
+        journalWorkspace.classList.add('hidden');
+        magazineWorkspace.classList.add('hidden');
         editForm.classList.add('hidden');
+        magEditForm.classList.add('hidden');
       } else {
+        setActiveTab(activeTab);
         loadAdminPosts();
+        loadAdminIssues();
       }
     }
 
@@ -667,7 +1075,7 @@
       publishStatus.textContent = 'Preparing and uploading photos...';
 
       try {
-        const uploadedUrls = await uploadPhotoFiles(photoInput.files);
+        const uploadedUrls = await uploadPhotoFiles(photoInput.files, 'posts');
         if (!uploadedUrls.length) {
           throw new Error('Please choose at least one image.');
         }
