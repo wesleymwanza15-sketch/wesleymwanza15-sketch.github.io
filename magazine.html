@@ -382,6 +382,7 @@
 
     .frame-card {
       position: relative;
+      margin: 0;
       border-radius: 18px;
       overflow: hidden;
       background: #191613;
@@ -437,11 +438,53 @@
       color: #3d362e;
     }
 
+    .issue-pager {
+      margin: 0 clamp(1.3rem, 3.5vw, 2.8rem) 1.5rem;
+      padding: 1rem 1.2rem;
+      border-radius: 16px;
+      background: #f1ece2;
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .issue-pager button {
+      border-radius: 999px;
+      border: 1px solid rgba(23, 20, 17, 0.2);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.78rem;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+    }
+
+    .issue-pager button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .pager-meta {
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
     .issue-canvas[data-lens="noir"] { background: #100f0d; color: #f4efe6; }
-    .issue-canvas[data-lens="noir"] .chapter-nav {
+    .issue-canvas[data-lens="noir"] .chapter-nav,
+    .issue-canvas[data-lens="noir"] .issue-pager {
       background: #171512;
       color: #cbb894;
-      border-bottom-color: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    .issue-canvas[data-lens="noir"] .issue-pager button {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f4efe6;
+      border-color: rgba(255, 255, 255, 0.18);
     }
     .issue-canvas[data-lens="noir"] .chapter-links a,
     .issue-canvas[data-lens="noir"] .lead-quote,
@@ -490,6 +533,12 @@
       letter-spacing: 0.12em;
     }
 
+    .rights-line a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(158, 118, 50, 0.45);
+    }
+
     .lightbox {
       position: fixed;
       inset: 0;
@@ -502,6 +551,7 @@
       padding: 1.5rem;
       background: rgba(8, 7, 6, 0.94);
       backdrop-filter: blur(12px);
+      touch-action: pan-y;
     }
     .lightbox.open { display: flex; }
     .lightbox img {
@@ -544,6 +594,11 @@
     }
     .reveal.visible { opacity: 1; transform: none; }
 
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-slide, .frame-card img, .reveal { transition: none !important; }
+    }
+
     @media (max-width: 860px) {
       .editorial-grid { grid-template-columns: 1fr; }
       .gallery-rail { position: static; }
@@ -551,7 +606,7 @@
     }
 
     @media print {
-      .chrome, .progress-bar, .hero-actions, .lightbox { display: none !important; }
+      .chrome, .progress-bar, .hero-actions, .issue-pager, .lightbox { display: none !important; }
       body { background: #fff; padding: 0; }
       .issue-canvas { box-shadow: none; border-radius: 0; }
       .reveal { opacity: 1 !important; transform: none !important; }
@@ -586,7 +641,7 @@
 
   <main class="magazine-shell">
     <article class="issue-canvas" id="issue-canvas" data-lens="editorial">
-      <section class="hero-stage" aria-label="Cover slideshow">
+      <section class="hero-stage" id="hero-stage" aria-label="Cover slideshow">
         <div id="hero-slides"></div>
         <div class="hero-scrim"></div>
 
@@ -642,12 +697,22 @@
         </aside>
       </section>
 
+      <nav class="issue-pager" aria-label="Issue pagination">
+        <button type="button" id="prev-issue">← Previous Issue</button>
+        <span class="pager-meta" id="issue-date-meta">Archive Edition</span>
+        <button type="button" id="next-issue">Next Issue →</button>
+      </nav>
+
       <footer class="colophon">
         <span id="brand-corner">THE PASSING PHOTOGRAPHER • VISUAL STORIES</span>
         <span id="series-label">PHOENIX_VIEW_BWM MEDIA</span>
         <div class="rights-line">
           <span>© 2026 Phoenix View Media. All rights reserved.</span>
-          <span>Editorial &amp; Photography Archive</span>
+          <span>
+            <a href="https://phoenixviewbwm.wordpress.com" target="_blank" rel="noopener noreferrer">Portfolio</a>
+            ·
+            <a href="mailto:benmwanza15@gmail.com">benmwanza15@gmail.com</a>
+          </span>
         </div>
       </footer>
     </article>
@@ -682,6 +747,9 @@
         hero_img: 'https://wesleymwanza15-sketch.github.io/images/Blue_View.jpg',
         upper_photo: 'https://wesleymwanza15-sketch.github.io/images/20260407_140319.jpeg',
         middle_photo: 'https://wesleymwanza15-sketch.github.io/images/Vines_Under_The_Bridge.jpg',
+        hero_caption: 'Cover Plate • Threshold & Light',
+        upper_caption: 'Plate II • Craft & Surface',
+        middle_caption: 'Plate III • Field Archive',
         pull_quote: 'Every lintel, pigment, and shadow is a field note from the road.',
         lead_text: 'Weaving through sunlit markets and quiet courtyards, you begin to see that heritage is never still. Deep indigo shadows, gilded motifs, and weathered walls hold the pulse of generations.',
         secondary_text: 'On a solo road trip, you rarely come for monuments alone—you come for the pause between them where light turns a threshold into memory.',
@@ -695,7 +763,9 @@
       }
     };
 
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canvasEl = document.getElementById('issue-canvas');
+    const heroStage = document.getElementById('hero-stage');
     const issueSelect = document.getElementById('issue-select');
     const lensSelect = document.getElementById('lens-select');
     const readPill = document.getElementById('read-time');
@@ -706,15 +776,33 @@
     const lbEl = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
     const lbCaption = document.getElementById('lightbox-caption');
+    const prevIssueBtn = document.getElementById('prev-issue');
+    const nextIssueBtn = document.getElementById('next-issue');
+    const dateMetaEl = document.getElementById('issue-date-meta');
+    const toggleMotionBtn = document.getElementById('toggle-motion');
 
     let issuesMap = { ...FALLBACK };
+    let issueKeys = Object.keys(issuesMap);
+    let currentSlug = issueKeys[0];
     let slides = [];
     let slideIndex = 0;
     let lbIndex = 0;
     let autoTimer = null;
-    let motionEnabled = true;
+    let motionEnabled = !prefersReduced;
+    let hoverPaused = false;
+    let touchStartX = 0;
 
     const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v || ''; };
+
+    function isSafeUrl(url) {
+      if (!url) return false;
+      try {
+        const parsed = new URL(url, window.location.origin);
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      } catch {
+        return false;
+      }
+    }
 
     function mapDbLayoutToLens(style) {
       if (style === 'split_mist') return 'noir';
@@ -730,15 +818,39 @@
       return `${Math.max(1, Math.round(words / 200))} min read`;
     }
 
+    function formatDate(iso) {
+      if (!iso) return 'Archive Edition';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return 'Archive Edition';
+      return `Published ${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
+    }
+
     function syncQuerySlug(slug) {
       const url = new URL(window.location.href);
       url.searchParams.set('issue', slug);
       window.history.replaceState({}, '', url.toString());
     }
 
+    function updateMeta(issue) {
+      const title = `${issue.label || issue.headline_italic || 'Magazine'} — Phoenix View Media`;
+      document.title = title;
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      const ogImage = document.querySelector('meta[property="og:image"]');
+      const ogDesc = document.querySelector('meta[property="og:description"]');
+      if (ogTitle) ogTitle.setAttribute('content', title);
+      if (ogDesc && issue.strip_note) ogDesc.setAttribute('content', issue.strip_note);
+      if (ogImage && isSafeUrl(issue.hero_img)) ogImage.setAttribute('content', issue.hero_img);
+    }
+
+    function updatePager() {
+      const idx = issueKeys.indexOf(currentSlug);
+      prevIssueBtn.disabled = idx <= 0;
+      nextIssueBtn.disabled = idx < 0 || idx >= issueKeys.length - 1;
+    }
+
     function startSlideshow() {
       clearInterval(autoTimer);
-      if (!motionEnabled || slides.length < 2) return;
+      if (!motionEnabled || hoverPaused || slides.length < 2) return;
       autoTimer = setInterval(() => goToSlide((slideIndex + 1) % slides.length), 5200);
     }
 
@@ -749,8 +861,10 @@
     }
 
     function renderIssue(issue, slug) {
+      currentSlug = slug || currentSlug;
       if (slug) syncQuerySlug(slug);
-      document.title = `${issue.label || issue.headline_italic || 'Magazine'} — Phoenix View Media`;
+      updateMeta(issue);
+      updatePager();
 
       setText('kicker', issue.kicker || 'WEEKLY EDITION');
       setText('vol-label', issue.vol_label || issue.label || '');
@@ -767,6 +881,7 @@
       setText('aside-text', issue.aside_text || '');
       setText('brand-corner', (issue.brand_corner || 'THE PASSING PHOTOGRAPHER').replace(/\n/g, ' • '));
       setText('series-label', (issue.series_label || 'PHOENIX_VIEW_BWM MEDIA').replace(/\n/g, ' • '));
+      dateMetaEl.textContent = formatDate(issue.created_at);
       readPill.textContent = computeReadTime(issue);
 
       lensSelect.value = mapDbLayoutToLens(issue.layout_style);
@@ -774,22 +889,26 @@
 
       const issueLabel = issue.headline_italic || issue.label || 'Field Plate';
       slides = [
-        { src: issue.hero_img, label: `Cover • ${issueLabel}` },
-        { src: issue.upper_photo, label: `Plate II • ${issue.subhead || 'Detail'}` },
-        { src: issue.middle_photo, label: `Plate III • ${issue.vol_label || 'Archive'}` }
-      ].filter((s) => Boolean(s.src));
+        { src: issue.hero_img, label: issue.hero_caption || `Cover • ${issueLabel}` },
+        { src: issue.upper_photo, label: issue.upper_caption || `Plate II • ${issue.subhead || 'Detail'}` },
+        { src: issue.middle_photo, label: issue.middle_caption || `Plate III • ${issue.vol_label || 'Archive'}` }
+      ].filter((s) => isSafeUrl(s.src));
 
-      slidesEl.innerHTML = '';
-      dotsEl.innerHTML = '';
-      cardsEl.innerHTML = '';
+      slidesEl.replaceChildren();
+      dotsEl.replaceChildren();
+      cardsEl.replaceChildren();
 
       slides.forEach((item, i) => {
         const slide = document.createElement('div');
         slide.className = `hero-slide ${i === 0 ? 'active' : ''}`;
-        slide.innerHTML = `<img src="${item.src}" alt="${item.label}" />`;
+        const heroImg = document.createElement('img');
+        heroImg.src = item.src;
+        heroImg.alt = item.label;
+        slide.appendChild(heroImg);
         slidesEl.appendChild(slide);
 
         const dot = document.createElement('button');
+        dot.type = 'button';
         dot.className = `slide-dot ${i === 0 ? 'active' : ''}`;
         dot.setAttribute('aria-label', `Show frame ${i + 1}`);
         dot.addEventListener('click', () => { goToSlide(i); startSlideshow(); });
@@ -797,15 +916,24 @@
 
         const card = document.createElement('figure');
         card.className = 'frame-card';
-        card.innerHTML = `
-          <img src="${item.src}" alt="${item.label}" loading="lazy" />
-          <figcaption class="frame-caption"><span>${item.label}</span><span>Inspect ↗</span></figcaption>
-        `;
+        const cardImg = document.createElement('img');
+        cardImg.src = item.src;
+        cardImg.alt = item.label;
+        cardImg.loading = 'lazy';
+        const cap = document.createElement('figcaption');
+        cap.className = 'frame-caption';
+        const capLabel = document.createElement('span');
+        capLabel.textContent = item.label;
+        const capAction = document.createElement('span');
+        capAction.textContent = 'Inspect ↗';
+        cap.append(capLabel, capAction);
+        card.append(cardImg, cap);
         card.addEventListener('click', () => openLightbox(i));
         cardsEl.appendChild(card);
       });
 
       slideIndex = 0;
+      toggleMotionBtn.textContent = motionEnabled ? 'Pause Motion' : 'Resume Motion';
       startSlideshow();
     }
 
@@ -838,12 +966,23 @@
       renderLightbox();
     });
 
+    lbEl.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    lbEl.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) < 45 || !slides.length) return;
+      lbIndex = dx < 0 ? (lbIndex + 1) % slides.length : (lbIndex - 1 + slides.length) % slides.length;
+      renderLightbox();
+    }, { passive: true });
+
     window.addEventListener('keydown', (e) => {
       if (!lbEl.classList.contains('open')) return;
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') { lbIndex = (lbIndex - 1 + slides.length) % slides.length; renderLightbox(); }
       if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % slides.length; renderLightbox(); }
     });
+
+    heroStage.addEventListener('mouseenter', () => { hoverPaused = true; clearInterval(autoTimer); });
+    heroStage.addEventListener('mouseleave', () => { hoverPaused = false; startSlideshow(); });
 
     document.getElementById('prev-slide').addEventListener('click', () => {
       if (!slides.length) return;
@@ -855,9 +994,9 @@
       goToSlide((slideIndex + 1) % slides.length);
       startSlideshow();
     });
-    document.getElementById('toggle-motion').addEventListener('click', (e) => {
+    toggleMotionBtn.addEventListener('click', () => {
       motionEnabled = !motionEnabled;
-      e.currentTarget.textContent = motionEnabled ? 'Pause Motion' : 'Resume Motion';
+      toggleMotionBtn.textContent = motionEnabled ? 'Pause Motion' : 'Resume Motion';
       startSlideshow();
     });
 
@@ -875,8 +1014,24 @@
       }
     });
 
+    function selectIssueBySlug(slug) {
+      if (!issuesMap[slug]) return;
+      issueSelect.value = slug;
+      renderIssue(issuesMap[slug], slug);
+      canvasEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    prevIssueBtn.addEventListener('click', () => {
+      const idx = issueKeys.indexOf(currentSlug);
+      if (idx > 0) selectIssueBySlug(issueKeys[idx - 1]);
+    });
+    nextIssueBtn.addEventListener('click', () => {
+      const idx = issueKeys.indexOf(currentSlug);
+      if (idx >= 0 && idx < issueKeys.length - 1) selectIssueBySlug(issueKeys[idx + 1]);
+    });
+
     function populateSelect(keys, activeSlug) {
-      issueSelect.innerHTML = '';
+      issueSelect.replaceChildren();
       keys.forEach((slug) => {
         const opt = document.createElement('option');
         opt.value = slug;
@@ -900,9 +1055,8 @@
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
     const requestedSlug = new URLSearchParams(window.location.search).get('issue');
-    const initialKeys = Object.keys(issuesMap);
-    const startSlug = requestedSlug && issuesMap[requestedSlug] ? requestedSlug : initialKeys[0];
-    populateSelect(initialKeys, startSlug);
+    const startSlug = requestedSlug && issuesMap[requestedSlug] ? requestedSlug : issueKeys[0];
+    populateSelect(issueKeys, startSlug);
     renderIssue(issuesMap[startSlug], startSlug);
 
     const { data, error } = await supabase
@@ -912,12 +1066,15 @@
 
     if (!error && Array.isArray(data) && data.length) {
       const nextMap = {};
-      data.forEach((row) => { nextMap[row.slug] = row; });
-      issuesMap = nextMap;
-      const keys = Object.keys(issuesMap);
-      const chosen = requestedSlug && issuesMap[requestedSlug] ? requestedSlug : keys[0];
-      populateSelect(keys, chosen);
-      renderIssue(issuesMap[chosen], chosen);
+      data.forEach((row) => { if (row.slug) nextMap[row.slug] = row; });
+      const nextKeys = Object.keys(nextMap);
+      if (nextKeys.length) {
+        issuesMap = nextMap;
+        issueKeys = nextKeys;
+        const chosen = requestedSlug && issuesMap[requestedSlug] ? requestedSlug : issueKeys[0];
+        populateSelect(issueKeys, chosen);
+        renderIssue(issuesMap[chosen], chosen);
+      }
     }
   </script>
 </body>
