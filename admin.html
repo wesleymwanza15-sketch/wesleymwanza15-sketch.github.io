@@ -32,7 +32,7 @@
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
     }
 
-    input, textarea, button {
+    input, select, textarea, button {
       width: 100%;
       box-sizing: border-box;
       margin-top: 0.4rem;
@@ -48,12 +48,18 @@
       font-family: inherit;
     }
 
+    select option {
+      background: #14171f;
+      color: #f4f4f4;
+    }
+
     input::placeholder,
     textarea::placeholder {
       color: rgba(255, 255, 255, 0.68);
     }
 
     input:focus,
+    select:focus,
     textarea:focus {
       outline: none;
       border-color: rgba(230, 196, 126, 0.75);
@@ -400,6 +406,13 @@
           <input type="text" id="mag-label" placeholder="e.g., Vol. 03 • Field Notes" required />
         </label>
       </div>
+      <label>Layout Style
+        <select id="mag-layout-style">
+          <option value="observer" selected>Observer Spread (Paper + Hero + Folio)</option>
+          <option value="organic_wrap">Organic Wrap (White + Curved Photo Edge)</option>
+          <option value="split_mist">Split Mist (Top Photo + Dark Left Rail)</option>
+        </select>
+      </label>
       <div class="field-grid">
         <label>Kicker
           <input type="text" id="mag-kicker" value="WEEKLY OBSERVER" />
@@ -479,6 +492,13 @@
           <input type="text" id="mag-edit-label" required />
         </label>
       </div>
+      <label>Layout Style
+        <select id="mag-edit-layout-style">
+          <option value="observer">Observer Spread (Paper + Hero + Folio)</option>
+          <option value="organic_wrap">Organic Wrap (White + Curved Photo Edge)</option>
+          <option value="split_mist">Split Mist (Top Photo + Dark Left Rail)</option>
+        </select>
+      </label>
       <div class="field-grid">
         <label>Headline Lead
           <input type="text" id="mag-edit-headline-lead" />
@@ -845,6 +865,7 @@
       document.getElementById('mag-edit-id').value = issue.id;
       document.getElementById('mag-edit-slug').value = issue.slug || '';
       document.getElementById('mag-edit-label').value = issue.label || '';
+      document.getElementById('mag-edit-layout-style').value = issue.layout_style || 'observer';
       document.getElementById('mag-edit-headline-lead').value = issue.headline_lead || '';
       document.getElementById('mag-edit-headline-italic').value = issue.headline_italic || '';
       document.getElementById('mag-edit-lead-text').value = issue.lead_text || '';
@@ -877,6 +898,7 @@
           .update({
             slug: document.getElementById('mag-edit-slug').value.trim(),
             label: document.getElementById('mag-edit-label').value.trim(),
+            layout_style: document.getElementById('mag-edit-layout-style').value || 'observer',
             headline_lead: document.getElementById('mag-edit-headline-lead').value.trim() || null,
             headline_italic: document.getElementById('mag-edit-headline-italic').value.trim() || null,
             lead_text: document.getElementById('mag-edit-lead-text').value.trim() || null,
@@ -942,7 +964,7 @@
 
         const metaEl = document.createElement('div');
         metaEl.className = 'post-meta';
-        metaEl.textContent = `slug: ${issue.slug}`;
+        metaEl.textContent = `slug: ${issue.slug} • layout: ${issue.layout_style || 'observer'}`;
 
         textWrap.append(titleEl, metaEl);
         info.appendChild(textWrap);
@@ -999,6 +1021,7 @@
         const payload = {
           slug: document.getElementById('mag-slug').value.trim(),
           label: document.getElementById('mag-label').value.trim(),
+          layout_style: document.getElementById('mag-layout-style').value || 'observer',
           kicker: document.getElementById('mag-kicker').value.trim() || 'WEEKLY OBSERVER',
           script_title: document.getElementById('mag-script-title').value.trim() || 'African Archive',
           headline_lead: document.getElementById('mag-headline-lead').value.trim() || null,
