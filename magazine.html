@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magazine — The Passing Photographer Visual Stories</title>
+  <style>
+    :root {
+      --paper: #f3efe6;
+      --ink: #171512;
+      --muted: #5a5248;
+      --gold: #a97b34;
+      --panel: #8d7449;
+      --rule: rgba(23, 21, 18, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 1.25rem 0.9rem 3.5rem;
+      background: #141311;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .toolbar {
+      max-width: 920px;
+      margin: 0 auto 1rem;
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      background: #201d19;
+      color: #f3efe6;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.86rem;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .toolbar select,
+    .toolbar button,
+    .toolbar a {
+      padding: 0.42rem 0.78rem;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #2d2822;
+      color: #f3efe6;
+      font-size: 0.84rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .toolbar button.primary {
+      background: #d6b370;
+      color: #141311;
+      border-color: #d6b370;
+      font-weight: 600;
+    }
+
+    .source-pill {
+      font-size: 0.75rem;
+      color: #d6b370;
+      opacity: 0.9;
+    }
+
+    .sheet {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--paper);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 360px;
+      background: #1b1815;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) brightness(0.76);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 1.2rem 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(
+        180deg,
+        rgba(12, 10, 8, 0.52) 0%,
+        rgba(12, 10, 8, 0.18) 45%,
+        rgba(12, 10, 8, 0.84) 100%
+      );
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .kicker {
+      display: inline-block;
+      background: #fff;
+      color: #141311;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 0.32rem 0.65rem;
+      text-transform: uppercase;
+    }
+
+    .brand-corner {
+      text-align: right;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      line-height: 1.35;
+      text-transform: uppercase;
+      white-space: pre-line;
+      opacity: 0.92;
+    }
+
+    .hero-titles {
+      text-align: center;
+    }
+
+    .script-title {
+      font-family: "Brush Script MT", "Segoe Script", "Snell Roundhand", cursive;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      line-height: 1;
+      color: #f6e7c6;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    .main-headline {
+      margin: 0.15rem 0 0;
+      font-size: clamp(2.4rem, 6.8vw, 4.3rem);
+      line-height: 0.98;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    .main-headline em {
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .spread {
+      padding: 1.65rem 1.8rem 1.2rem;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 1.4rem 1.8rem;
+      align-items: start;
+    }
+
+    .lead-copy {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      line-height: 1.68;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-size: 3.4rem;
+      line-height: 0.85;
+      padding: 0.14rem 0.5rem 0.05rem 0;
+      color: var(--panel);
+      font-weight: 700;
+    }
+
+    .pull-quote {
+      margin: 0.2rem 0 1rem;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      line-height: 1.16;
+      color: #1f1b16;
+    }
+
+    .subhead {
+      margin: 1.25rem 0 0.45rem;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      line-height: 1.08;
+      font-weight: 400;
+    }
+
+    .photo-box {
+      margin: 0.65rem 0 1rem;
+      background: #ded7c8;
+      overflow: hidden;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .aside-card {
+      margin-top: 0.5rem;
+    }
+
+    .aside-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .aside-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+
+    .issue-footer {
+      padding: 0 1.8rem 1.8rem;
+    }
+
+    .strip-note {
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 0.45rem 0.2rem;
+      font-size: 0.95rem;
+      font-style: italic;
+      margin-bottom: 0.7rem;
+    }
+
+    .folio-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .folio-left {
+      background: var(--panel);
+      padding: 0.55rem 0.85rem;
+    }
+
+    .folio-right {
+      background: #735c37;
+      padding: 0.55rem 0.85rem;
+      white-space: pre-line;
+    }
+
+    @media (max-width: 720px) {
+      .spread {
+        grid-template-columns: 1fr;
+        padding: 1.2rem 1.1rem 0.9rem;
+      }
+      .issue-footer { padding: 0 1.1rem 1.2rem; }
+      .folio-bar { grid-template-columns: 1fr; }
+      .hero img { height: 320px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="journal.html">← Journal</a>
+      <label for="issue-select" class="sr-only">Select issue</label>
+      <select id="issue-select" aria-label="Select magazine issue"></select>
+      <span class="source-pill" id="source-pill">Fallback issue</span>
+    </div>
+    <div class="toolbar-group">
+      <button type="button" class="primary" id="print-btn">Save / Print PDF</button>
+    </div>
+  </div>
+
+  <article class="sheet" id="magazine-sheet">
+    <header class="hero">
+      <img id="hero-img" src="" alt="" />
+      <div class="hero-overlay">
+        <div class="hero-top">
+          <span class="kicker" id="kicker">WEEKLY OBSERVER</span>
+          <div class="brand-corner" id="brand-corner"></div>
+        </div>
+        <div class="hero-titles">
+          <div class="script-title" id="script-title">African Archive</div>
+          <h1 class="main-headline">
+            <span id="headline-lead">Carved</span>
+            <em id="headline-italic">in Gold &amp; Memory</em>
+          </h1>
+        </div>
+      </div>
+    </header>
+
+    <section class="spread">
+      <div>
+        <p class="lead-copy dropcap" id="lead-text"></p>
+        <p class="lead-copy" id="secondary-text"></p>
+        <h2 class="subhead" id="subhead"></h2>
+        <p class="lead-copy" id="subhead-text"></p>
+        <figure class="photo-box">
+          <img id="middle-photo" src="" alt="" />
+        </figure>
+      </div>
+
+      <div>
+        <blockquote class="pull-quote" id="pull-quote"></blockquote>
+        <figure class="photo-box">
+          <img id="upper-photo" src="" alt="" />
+        </figure>
+        <aside class="aside-card">
+          <h3 id="aside-title"></h3>
+          <p id="aside-text"></p>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="issue-footer">
+      <div class="strip-note" id="strip-note"></div>
+      <div class="folio-bar">
+        <div class="folio-left" id="vol-label"></div>
+        <div class="folio-right" id="series-label"></div>
+      </div>
+    </footer>
+  </article>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+    const SUPABASE_URL = 'https://xxwjpbydpcmkjgabfhyx.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_M62Q7HgZ4VMbnqafTyqtQw_vp4dgKob';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const FALLBACK_ISSUES = {
+      vol02: {
+        label: 'Vol. 02 • Carved in Gold & Memory',
+        kicker: 'WEEKLY OBSERVER',
+        brandCorner: 'THE PASSING PHOTOGRAPHER\nVISUAL STORIES',
+        scriptTitle: 'African Archive',
+        headlineLead: 'Carved',
+        headlineItalic: 'in Gold & Memory',
+        heroImg: 'https://wesleymwanza15-sketch.github.io/images/Blue_View.jpg',
+        heroAlt: 'African Archive — Carved in Gold & Memory',
+        leadText: 'Weaving through sunlit markets and quiet courtyards, you begin to see that heritage is never still. Deep indigo shadows, gilded motifs, and weathered walls hold the pulse of generations who built before we arrived.',
+        secondaryText: 'On a solo road trip, you rarely come for monuments alone—you come for the pause between them. A hand-painted portrait catches a sudden shaft of afternoon light, turning an ordinary corner into a threshold toward home, memory, and open horizons.',
+        subhead: 'The Beauty of Classical Facades',
+        subheadText: 'True craft survives because people keep returning to it. From braided textiles hanging in market stalls to time-worn timber, each surface invites you to slow down, listen closely, and travel with respect.',
+        pullQuote: 'Every lintel, pigment, and shadow is a field note from the road.',
+        upperPhoto: 'https://wesleymwanza15-sketch.github.io/images/20260407_140319.jpeg',
+        upperAlt: 'Market craft detail',
+        middlePhoto: 'https://wesleymwanza15-sketch.github.io/images/Vines_Under_The_Bridge.jpg',
+        middleAlt: 'Field frame',
+        asideTitle: 'To be a passing photographer...',
+        asideText: 'To be a passing photographer is to arrive as a guest and leave as a witness. You do not claim the frame; you borrow a fraction of grace from the streets, the artisans, and the quiet resilience of the land.',
+        stripNote: 'Field notes from Southern Africa — where craft, travel, and memory meet.',
+        volLabel: 'VOL. 02 • CULTURAL LOOKBOOK',
+        seriesLabel: 'THE PASSING PHOTOGRAPHER\nVISUAL STORIES'
+      }
+    };
+
+    const selectEl = document.getElementById('issue-select');
+    const sourcePill = document.getElementById('source-pill');
+    const printBtn = document.getElementById('print-btn');
+
+    let issuesMap = { ...FALLBACK_ISSUES };
+
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val || '';
+    }
+
+    function setImg(id, src, alt) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (src) {
+        el.src = src;
+        el.alt = alt || '';
+        el.parentElement && (el.parentElement.style.display = '');
+      } else if (el.parentElement) {
+        el.parentElement.style.display = 'none';
+      }
+    }
+
+    function renderIssue(issue) {
+      if (!issue) return;
+      setText('kicker', issue.kicker || 'WEEKLY OBSERVER');
+      setText('brand-corner', issue.brandCorner || 'THE PASSING PHOTOGRAPHER\nVISUAL STORIES');
+      setText('script-title', issue.scriptTitle || 'African Archive');
+      setText('headline-lead', issue.headlineLead || '');
+      setText('headline-italic', issue.headlineItalic || '');
+      setText('lead-text', issue.leadText || '');
+      setText('secondary-text', issue.secondaryText || '');
+      setText('subhead', issue.subhead || '');
+      setText('subhead-text', issue.subheadText || '');
+      setText('pull-quote', issue.pullQuote || '');
+      setText('aside-title', issue.asideTitle || 'To be a passing photographer...');
+      setText('aside-text', issue.asideText || '');
+      setText('strip-note', issue.stripNote || '');
+      setText('vol-label', issue.volLabel || '');
+      setText('series-label', issue.seriesLabel || 'THE PASSING PHOTOGRAPHER\nVISUAL STORIES');
+      setImg('hero-img', issue.heroImg, issue.heroAlt);
+      setImg('upper-photo', issue.upperPhoto, issue.upperAlt);
+      setImg('middle-photo', issue.middlePhoto, issue.middleAlt);
+    }
+
+    function mapRow(row) {
+      return {
+        label: row.label || row.slug,
+        kicker: row.kicker || 'WEEKLY OBSERVER',
+        brandCorner: row.brand_corner || 'THE PASSING PHOTOGRAPHER\nVISUAL STORIES',
+        scriptTitle: row.script_title || 'African Archive',
+        headlineLead: row.headline_lead || '',
+        headlineItalic: row.headline_italic || '',
+        heroImg: row.hero_img || '',
+        heroAlt: row.hero_alt || row.headline_italic || 'Magazine cover',
+        leadText: row.lead_text || '',
+        secondaryText: row.secondary_text || '',
+        subhead: row.subhead || '',
+        subheadText: row.subhead_text || '',
+        pullQuote: row.pull_quote || '',
+        upperPhoto: row.upper_photo || '',
+        upperAlt: row.upper_alt || '',
+        middlePhoto: row.middle_photo || '',
+        middleAlt: row.middle_alt || '',
+        asideTitle: row.aside_title || 'To be a passing photographer...',
+        asideText: row.aside_text || '',
+        stripNote: row.strip_note || '',
+        volLabel: row.vol_label || '',
+        seriesLabel: row.series_label || 'THE PASSING PHOTOGRAPHER\nVISUAL STORIES'
+      };
+    }
+
+    function populateDropdown(keys, activeSlug) {
+      selectEl.innerHTML = '';
+      keys.forEach((slug) => {
+        const opt = document.createElement('option');
+        opt.value = slug;
+        opt.textContent = issuesMap[slug].label || slug;
+        if (slug === activeSlug) opt.selected = true;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    selectEl.addEventListener('change', (e) => {
+      renderIssue(issuesMap[e.target.value]);
+    });
+
+    printBtn.addEventListener('click', () => window.print());
+
+    const initialKeys = Object.keys(issuesMap);
+    populateDropdown(initialKeys, initialKeys[0]);
+    renderIssue(issuesMap[initialKeys[0]]);
+
+    const { data, error } = await supabase
+      .from('magazine_issues')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (!error && Array.isArray(data) && data.length) {
+      const liveMap = {};
+      data.forEach((row) => {
+        liveMap[row.slug] = mapRow(row);
+      });
+      issuesMap = liveMap;
+      const keys = Object.keys(issuesMap);
+      populateDropdown(keys, keys[0]);
+      renderIssue(issuesMap[keys[0]]);
+      sourcePill.textContent = 'Live Supabase';
+    }
+  </script>
+</body>
+</html>
