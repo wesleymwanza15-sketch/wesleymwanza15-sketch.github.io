@@ -626,7 +626,7 @@
   <audio
     id="bg-audio"
     src="https://wesleymwanza15-sketch.github.io/audio/SINTUS_-_Nothing_Left_to_Say_-_Official_Visualizer_(128k).m4a"
-    preload="auto"
+    preload="metadata"
     loop
     playsinline
   ></audio>
@@ -647,7 +647,7 @@
           <option value="gallery">Gallery Grid</option>
         </select>
         <span class="read-pill" id="read-time">3 min read</span>
-        <button type="button" id="audio-btn" class="active-audio" aria-pressed="true">Sound On</button>
+        <button type="button" id="audio-btn" aria-pressed="false">Play Song</button>
         <button type="button" id="copy-link-btn">Copy Link</button>
         <button type="button" class="gold" id="print-btn">Export PDF</button>
       </div>
@@ -808,53 +808,42 @@
     let motionEnabled = !prefersReduced;
     let hoverPaused = false;
     let touchStartX = 0;
-    let userMuted = false;
 
     const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v || ''; };
 
     function syncAudioUi() {
-      const playing = !audioEl.paused && !userMuted;
-      audioBtn.textContent = playing ? 'Sound On' : 'Tap for Sound';
+      const playing = !audioEl.paused;
+      audioBtn.textContent = playing ? 'Pause Song' : 'Play Song';
       audioBtn.classList.toggle('active-audio', playing);
       audioBtn.setAttribute('aria-pressed', String(playing));
     }
 
-    async function tryAutoplayAudio() {
-      if (userMuted) return;
+    audioBtn.addEventListener('click', async () => {
+      if (!audioEl.paused) {
+        audioEl.pause();
+        syncAudioUi();
+        return;
+      }
       audioEl.volume = 0.55;
       try {
         await audioEl.play();
-        syncAudioUi();
       } catch {
-        syncAudioUi();
-        const unlock = async () => {
-          if (userMuted) return;
-          try {
-            await audioEl.play();
-            syncAudioUi();
-          } catch {}
-        };
-        window.addEventListener('pointerdown', unlock, { once: true });
-        window.addEventListener('keydown', unlock, { once: true });
+        audioBtn.textContent = 'Audio Unavailable';
+        audioBtn.classList.remove('active-audio');
+        audioBtn.setAttribute('aria-pressed', 'false');
+        return;
       }
-    }
-
-    audioBtn.addEventListener('click', async () => {
-      if (!audioEl.paused) {
-        userMuted = true;
-        audioEl.pause();
-        syncAudioUi();
-      } else {
-        userMuted = false;
-        try {
-          await audioEl.play();
-        } catch {}
-        syncAudioUi();
-      }
+      syncAudioUi();
     });
 
     audioEl.addEventListener('play', syncAudioUi);
     audioEl.addEventListener('pause', syncAudioUi);
+    audioEl.addEventListener('error', () => {
+      audioBtn.textContent = 'Audio Unavailable';
+      audioBtn.classList.remove('active-audio');
+      audioBtn.setAttribute('aria-pressed', 'false');
+    });
+    syncAudioUi();
 
     function isSafeUrl(url) {
       if (!url) return false;
@@ -928,6 +917,13 @@
       updateMeta(issue);
       updatePager();
 
+      const brandCorner = (issue.brand_corner || 'THE PASSING PHOTOGRAPHER • VISUAL STORIES')
+        .replace(/\n+/g, ' • ')
+        .trim();
+      const rawSeries = (issue.series_label || 'PHOENIX_VIEW_BWM MEDIA')
+        .replace(/\n+/g, ' • ')
+        .trim();
+
       setText('kicker', issue.kicker || 'WEEKLY EDITION');
       setText('vol-label', issue.vol_label || issue.label || '');
       setText('script-title', issue.script_title || 'African Archive');
@@ -941,8 +937,13 @@
       setText('subhead-text', issue.subhead_text || '');
       setText('aside-title', issue.aside_title || 'To be a passing photographer...');
       setText('aside-text', issue.aside_text || '');
-      setText('brand-corner', (issue.brand_corner || 'THE PASSING PHOTOGRAPHER').replace(/\n/g, ' • '));
-      setText('series-label', (issue.series_label || 'PHOENIX_VIEW_BWM MEDIA').replace(/\n/g, ' • '));
+      setText('brand-corner', brandCorner);
+      setText(
+        'series-label',
+        rawSeries.toLowerCase() === brandCorner.toLowerCase()
+          ? 'PHOENIX_VIEW_BWM MEDIA'
+          : rawSeries
+      );
       dateMetaEl.textContent = formatDate(issue.created_at);
       readPill.textContent = computeReadTime(issue);
 
@@ -1120,7 +1121,6 @@
     const startSlug = requestedSlug && issuesMap[requestedSlug] ? requestedSlug : issueKeys[0];
     populateSelect(issueKeys, startSlug);
     renderIssue(issuesMap[startSlug], startSlug);
-    tryAutoplayAudio();
 
     const { data, error } = await supabase
       .from('magazine_issues')
