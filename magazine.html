@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Magazine — The Passing Photographer Visual Stories</title>
+  <title>Magazine — The Passing Photographer Visual Magazine</title>
   <style>
     :root {
       --paper: #f3efe6;
@@ -11,7 +11,6 @@
       --muted: #5a5248;
       --gold: #a97b34;
       --panel: #8d7449;
-      --rule: rgba(23, 21, 18, 0.22);
     }
 
     * { box-sizing: border-box; }
@@ -40,12 +39,7 @@
       font-size: 0.86rem;
     }
 
-    .toolbar-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-    }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 
     .toolbar select,
     .toolbar button,
@@ -67,11 +61,7 @@
       font-weight: 600;
     }
 
-    .source-pill {
-      font-size: 0.75rem;
-      color: #d6b370;
-      opacity: 0.9;
-    }
+    .source-pill { font-size: 0.75rem; color: #d6b370; }
 
     .sheet {
       max-width: 920px;
@@ -81,204 +71,120 @@
       overflow: hidden;
     }
 
-    .hero {
-      position: relative;
-      min-height: 360px;
-      background: #1b1815;
-      color: #fff;
-      overflow: hidden;
-    }
-
-    .hero img {
-      width: 100%;
-      height: 410px;
-      object-fit: cover;
-      display: block;
-      filter: contrast(1.06) brightness(0.76);
-    }
-
+    /* ---------- OBSERVER (DEFAULT) ---------- */
+    .hero { position: relative; min-height: 360px; background: #1b1815; color: #fff; overflow: hidden; }
+    .hero img { width: 100%; height: 410px; object-fit: cover; display: block; filter: contrast(1.06) brightness(0.76); }
     .hero-overlay {
-      position: absolute;
-      inset: 0;
-      padding: 1.2rem 1.4rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: linear-gradient(
-        180deg,
-        rgba(12, 10, 8, 0.52) 0%,
-        rgba(12, 10, 8, 0.18) 45%,
-        rgba(12, 10, 8, 0.84) 100%
-      );
+      position: absolute; inset: 0; padding: 1.2rem 1.4rem 1.5rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: linear-gradient(180deg, rgba(12,10,8,0.52) 0%, rgba(12,10,8,0.18) 45%, rgba(12,10,8,0.84) 100%);
     }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
     .kicker {
-      display: inline-block;
-      background: #fff;
-      color: #141311;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      padding: 0.32rem 0.65rem;
-      text-transform: uppercase;
+      display: inline-block; background: #fff; color: #141311;
+      font-family: system-ui, sans-serif; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.14em; padding: 0.32rem 0.65rem; text-transform: uppercase;
     }
-
     .brand-corner {
-      text-align: right;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      line-height: 1.35;
-      text-transform: uppercase;
-      white-space: pre-line;
-      opacity: 0.92;
+      text-align: right; font-family: system-ui, sans-serif; font-size: 0.7rem;
+      letter-spacing: 0.12em; line-height: 1.35; text-transform: uppercase; white-space: pre-line;
     }
-
-    .hero-titles {
-      text-align: center;
-    }
-
+    .hero-titles { text-align: center; }
     .script-title {
-      font-family: "Brush Script MT", "Segoe Script", "Snell Roundhand", cursive;
-      font-size: clamp(2.1rem, 5vw, 3.2rem);
-      line-height: 1;
-      color: #f6e7c6;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1; color: #f6e7c6;
     }
-
-    .main-headline {
-      margin: 0.15rem 0 0;
-      font-size: clamp(2.4rem, 6.8vw, 4.3rem);
-      line-height: 0.98;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
-    }
-
-    .main-headline em {
-      font-weight: 400;
-      font-style: italic;
-    }
+    .main-headline { margin: 0.15rem 0 0; font-size: clamp(2.4rem, 6.8vw, 4.3rem); line-height: 0.98; font-weight: 700; }
+    .main-headline em { font-weight: 400; font-style: italic; }
 
     .spread {
       padding: 1.65rem 1.8rem 1.2rem;
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 1.4rem 1.8rem;
-      align-items: start;
+      display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 1.4rem 1.8rem; align-items: start;
     }
-
-    .lead-copy {
-      margin: 0 0 1rem;
-      font-size: 1rem;
-      line-height: 1.68;
-    }
-
+    .lead-copy { margin: 0 0 1rem; font-size: 1rem; line-height: 1.68; }
     .dropcap::first-letter {
-      float: left;
-      font-size: 3.4rem;
-      line-height: 0.85;
-      padding: 0.14rem 0.5rem 0.05rem 0;
-      color: var(--panel);
-      font-weight: 700;
+      float: left; font-size: 3.4rem; line-height: 0.85; padding: 0.14rem 0.5rem 0.05rem 0;
+      color: var(--panel); font-weight: 700;
     }
+    .pull-quote { margin: 0.2rem 0 1rem; font-size: clamp(1.35rem, 2.5vw, 1.85rem); line-height: 1.16; }
+    .subhead { margin: 1.25rem 0 0.45rem; font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.08; font-weight: 400; }
+    .photo-box { margin: 0.65rem 0 1rem; background: #ded7c8; overflow: hidden; }
+    .photo-box img { width: 100%; height: 230px; object-fit: cover; display: block; }
+    .aside-card h3 { margin: 0 0 0.45rem; font-size: 1.05rem; font-style: italic; color: var(--gold); }
+    .aside-card p { margin: 0; font-size: 0.94rem; line-height: 1.62; color: var(--muted); }
 
-    .pull-quote {
-      margin: 0.2rem 0 1rem;
-      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
-      line-height: 1.16;
-      color: #1f1b16;
-    }
-
-    .subhead {
-      margin: 1.25rem 0 0.45rem;
-      font-size: clamp(1.55rem, 3vw, 2.15rem);
-      line-height: 1.08;
-      font-weight: 400;
-    }
-
-    .photo-box {
-      margin: 0.65rem 0 1rem;
-      background: #ded7c8;
-      overflow: hidden;
-    }
-
-    .photo-box img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .aside-card {
-      margin-top: 0.5rem;
-    }
-
-    .aside-card h3 {
-      margin: 0 0 0.45rem;
-      font-size: 1.05rem;
-      font-style: italic;
-      color: var(--gold);
-    }
-
-    .aside-card p {
-      margin: 0;
-      font-size: 0.94rem;
-      line-height: 1.62;
-      color: var(--muted);
-    }
-
-    .issue-footer {
-      padding: 0 1.8rem 1.8rem;
-    }
-
+    .issue-footer { padding: 0 1.8rem 1.8rem; }
     .strip-note {
-      border-top: 1.5px solid var(--ink);
-      border-bottom: 1.5px solid var(--ink);
-      padding: 0.45rem 0.2rem;
-      font-size: 0.95rem;
-      font-style: italic;
-      margin-bottom: 0.7rem;
+      border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink);
+      padding: 0.45rem 0.2rem; font-size: 0.95rem; font-style: italic; margin-bottom: 0.7rem;
     }
-
     .folio-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.76rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #fff;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+      font-family: system-ui, sans-serif; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: #fff;
     }
+    .folio-left { background: var(--panel); padding: 0.55rem 0.85rem; }
+    .folio-right { background: #735c37; padding: 0.55rem 0.85rem; white-space: pre-line; }
 
-    .folio-left {
-      background: var(--panel);
-      padding: 0.55rem 0.85rem;
+    /* ---------- ORGANIC WRAP ---------- */
+    .sheet[data-layout="organic_wrap"] { background: #ffffff; color: #121212; }
+    .sheet[data-layout="organic_wrap"] .hero { min-height: auto; background: #fff; color: #121212; padding: 1.6rem 1.8rem 0.6rem; }
+    .sheet[data-layout="organic_wrap"] .hero img { display: none; }
+    .sheet[data-layout="organic_wrap"] .hero-overlay { position: static; background: none; padding: 0; }
+    .sheet[data-layout="organic_wrap"] .hero-top {
+      border: 1.5px solid #121212; border-radius: 999px; padding: 0.35rem 0.9rem; align-items: center; margin-bottom: 1.2rem;
     }
+    .sheet[data-layout="organic_wrap"] .kicker { background: #121212; color: #fff; border-radius: 999px; }
+    .sheet[data-layout="organic_wrap"] .brand-corner { color: #121212; }
+    .sheet[data-layout="organic_wrap"] .script-title { display: none; }
+    .sheet[data-layout="organic_wrap"] .hero-titles { text-align: right; }
+    .sheet[data-layout="organic_wrap"] .main-headline { font-size: clamp(2.5rem, 6vw, 4.1rem); color: #121212; }
+    .sheet[data-layout="organic_wrap"] .spread { display: block; padding: 0.8rem 1.8rem 1.8rem; }
+    .sheet[data-layout="organic_wrap"] .pull-quote {
+      float: left; width: 230px; margin: 0 1.2rem 0.8rem 0; font-size: 0.95rem; font-style: italic; color: #3a3a3a;
+    }
+    .sheet[data-layout="organic_wrap"] .photo-box {
+      float: left; width: 320px; margin: 0 1.5rem 1rem 0;
+      border-radius: 0 140px 140px 0; border: 6px solid #fff; box-shadow: 0 0 0 1.5px #121212;
+      shape-outside: ellipse(62% 52% at 15% 50%);
+    }
+    .sheet[data-layout="organic_wrap"] .photo-box img { height: 220px; }
+    .sheet[data-layout="organic_wrap"] .aside-card { clear: both; padding-top: 1rem; border-top: 1px solid #ddd; }
+    .sheet[data-layout="organic_wrap"] .issue-footer { display: none; }
 
-    .folio-right {
-      background: #735c37;
-      padding: 0.55rem 0.85rem;
-      white-space: pre-line;
+    /* ---------- SPLIT MIST ---------- */
+    .sheet[data-layout="split_mist"] { background: #f4f2ed; }
+    .sheet[data-layout="split_mist"] .hero { min-height: 340px; }
+    .sheet[data-layout="split_mist"] .hero img { height: 380px; filter: contrast(1.05); }
+    .sheet[data-layout="split_mist"] .hero-overlay { display: none; }
+    .sheet[data-layout="split_mist"] .spread {
+      display: grid; grid-template-columns: minmax(250px, 0.82fr) 1.18fr; gap: 0; padding: 0;
     }
+    .sheet[data-layout="split_mist"] .spread > div:last-child {
+      order: -1; background: #0d0e10; color: #f4f2ed; padding: 2rem 1.7rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .sheet[data-layout="split_mist"] .spread > div:first-child { padding: 2rem 1.8rem; }
+    .sheet[data-layout="split_mist"] .pull-quote {
+      font-family: system-ui, sans-serif; font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #fff;
+      border-bottom: 3px solid #fff; padding-bottom: 0.9rem; margin-bottom: 1.2rem;
+    }
+    .sheet[data-layout="split_mist"] .photo-box { display: none; }
+    .sheet[data-layout="split_mist"] .aside-card h3 { color: #d6b370; }
+    .sheet[data-layout="split_mist"] .aside-card p { color: #d6d3cb; }
+    .sheet[data-layout="split_mist"] .issue-footer { padding: 0; }
+    .sheet[data-layout="split_mist"] .folio-bar { grid-template-columns: 1fr; gap: 0; }
+    .sheet[data-layout="split_mist"] .folio-left { display: none; }
+    .sheet[data-layout="split_mist"] .folio-right { background: #0d0e10; }
 
     @media (max-width: 720px) {
-      .spread {
-        grid-template-columns: 1fr;
-        padding: 1.2rem 1.1rem 0.9rem;
-      }
-      .issue-footer { padding: 0 1.1rem 1.2rem; }
+      .spread,
+      .sheet[data-layout="split_mist"] .spread { grid-template-columns: 1fr; padding: 1.2rem 1.1rem 0.9rem; }
+      .sheet[data-layout="split_mist"] .spread > div:last-child { order: 0; }
+      .sheet[data-layout="organic_wrap"] .photo-box,
+      .sheet[data-layout="organic_wrap"] .pull-quote { float: none; width: 100%; margin: 0 0 1rem; border-radius: 0; shape-outside: none; }
       .folio-bar { grid-template-columns: 1fr; }
-      .hero img { height: 320px; }
+      .hero img { height: 300px; }
     }
 
     @media print {
@@ -292,7 +198,6 @@
   <div class="toolbar">
     <div class="toolbar-group">
       <a href="journal.html">← Journal</a>
-      <label for="issue-select" class="sr-only">Select issue</label>
       <select id="issue-select" aria-label="Select magazine issue"></select>
       <span class="source-pill" id="source-pill">Fallback issue</span>
     </div>
@@ -301,7 +206,7 @@
     </div>
   </div>
 
-  <article class="sheet" id="magazine-sheet">
+  <article class="sheet" id="magazine-sheet" data-layout="observer">
     <header class="hero">
       <img id="hero-img" src="" alt="" />
       <div class="hero-overlay">
@@ -360,6 +265,7 @@
 
     const FALLBACK_ISSUES = {
       vol02: {
+        layoutStyle: 'observer',
         label: 'Vol. 02 • Carved in Gold & Memory',
         kicker: 'WEEKLY OBSERVER',
         brandCorner: 'THE PASSING PHOTOGRAPHER\nVISUAL STORIES',
@@ -367,24 +273,22 @@
         headlineLead: 'Carved',
         headlineItalic: 'in Gold & Memory',
         heroImg: 'https://wesleymwanza15-sketch.github.io/images/Blue_View.jpg',
-        heroAlt: 'African Archive — Carved in Gold & Memory',
-        leadText: 'Weaving through sunlit markets and quiet courtyards, you begin to see that heritage is never still. Deep indigo shadows, gilded motifs, and weathered walls hold the pulse of generations who built before we arrived.',
-        secondaryText: 'On a solo road trip, you rarely come for monuments alone—you come for the pause between them. A hand-painted portrait catches a sudden shaft of afternoon light, turning an ordinary corner into a threshold toward home, memory, and open horizons.',
+        leadText: 'Weaving through sunlit markets and quiet courtyards, you begin to see that heritage is never still.',
+        secondaryText: 'On a solo road trip, you rarely come for monuments alone—you come for the pause between them.',
         subhead: 'The Beauty of Classical Facades',
-        subheadText: 'True craft survives because people keep returning to it. From braided textiles hanging in market stalls to time-worn timber, each surface invites you to slow down, listen closely, and travel with respect.',
+        subheadText: 'True craft survives because people keep returning to it.',
         pullQuote: 'Every lintel, pigment, and shadow is a field note from the road.',
         upperPhoto: 'https://wesleymwanza15-sketch.github.io/images/20260407_140319.jpeg',
-        upperAlt: 'Market craft detail',
         middlePhoto: 'https://wesleymwanza15-sketch.github.io/images/Vines_Under_The_Bridge.jpg',
-        middleAlt: 'Field frame',
         asideTitle: 'To be a passing photographer...',
-        asideText: 'To be a passing photographer is to arrive as a guest and leave as a witness. You do not claim the frame; you borrow a fraction of grace from the streets, the artisans, and the quiet resilience of the land.',
+        asideText: 'To be a passing photographer is to arrive as a guest and leave as a witness.',
         stripNote: 'Field notes from Southern Africa — where craft, travel, and memory meet.',
         volLabel: 'VOL. 02 • CULTURAL LOOKBOOK',
         seriesLabel: 'THE PASSING PHOTOGRAPHER\nVISUAL STORIES'
       }
     };
 
+    const sheetEl = document.getElementById('magazine-sheet');
     const selectEl = document.getElementById('issue-select');
     const sourcePill = document.getElementById('source-pill');
     const printBtn = document.getElementById('print-btn');
@@ -410,6 +314,11 @@
 
     function renderIssue(issue) {
       if (!issue) return;
+      const layout = ['observer', 'organic_wrap', 'split_mist'].includes(issue.layoutStyle)
+        ? issue.layoutStyle
+        : 'observer';
+      sheetEl.dataset.layout = layout;
+
       setText('kicker', issue.kicker || 'WEEKLY OBSERVER');
       setText('brand-corner', issue.brandCorner || 'THE PASSING PHOTOGRAPHER\nVISUAL STORIES');
       setText('script-title', issue.scriptTitle || 'African Archive');
@@ -425,13 +334,14 @@
       setText('strip-note', issue.stripNote || '');
       setText('vol-label', issue.volLabel || '');
       setText('series-label', issue.seriesLabel || 'THE PASSING PHOTOGRAPHER\nVISUAL STORIES');
-      setImg('hero-img', issue.heroImg, issue.heroAlt);
-      setImg('upper-photo', issue.upperPhoto, issue.upperAlt);
-      setImg('middle-photo', issue.middlePhoto, issue.middleAlt);
+      setImg('hero-img', issue.heroImg, issue.headlineItalic);
+      setImg('upper-photo', issue.upperPhoto, issue.subhead);
+      setImg('middle-photo', issue.middlePhoto, issue.label);
     }
 
     function mapRow(row) {
       return {
+        layoutStyle: row.layout_style || 'observer',
         label: row.label || row.slug,
         kicker: row.kicker || 'WEEKLY OBSERVER',
         brandCorner: row.brand_corner || 'THE PASSING PHOTOGRAPHER\nVISUAL STORIES',
@@ -439,16 +349,13 @@
         headlineLead: row.headline_lead || '',
         headlineItalic: row.headline_italic || '',
         heroImg: row.hero_img || '',
-        heroAlt: row.hero_alt || row.headline_italic || 'Magazine cover',
         leadText: row.lead_text || '',
         secondaryText: row.secondary_text || '',
         subhead: row.subhead || '',
         subheadText: row.subhead_text || '',
         pullQuote: row.pull_quote || '',
         upperPhoto: row.upper_photo || '',
-        upperAlt: row.upper_alt || '',
         middlePhoto: row.middle_photo || '',
-        middleAlt: row.middle_alt || '',
         asideTitle: row.aside_title || 'To be a passing photographer...',
         asideText: row.aside_text || '',
         stripNote: row.strip_note || '',
@@ -468,10 +375,7 @@
       });
     }
 
-    selectEl.addEventListener('change', (e) => {
-      renderIssue(issuesMap[e.target.value]);
-    });
-
+    selectEl.addEventListener('change', (e) => renderIssue(issuesMap[e.target.value]));
     printBtn.addEventListener('click', () => window.print());
 
     const initialKeys = Object.keys(issuesMap);
@@ -485,9 +389,7 @@
 
     if (!error && Array.isArray(data) && data.length) {
       const liveMap = {};
-      data.forEach((row) => {
-        liveMap[row.slug] = mapRow(row);
-      });
+      data.forEach((row) => { liveMap[row.slug] = mapRow(row); });
       issuesMap = liveMap;
       const keys = Object.keys(issuesMap);
       populateDropdown(keys, keys[0]);
