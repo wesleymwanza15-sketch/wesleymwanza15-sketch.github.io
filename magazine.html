@@ -128,6 +128,12 @@
       background: rgba(201, 162, 93, 0.16);
     }
 
+    .controls button.active-audio {
+      border-color: var(--gold);
+      background: rgba(201, 162, 93, 0.22);
+      color: #f6e7c6;
+    }
+
     .controls button.gold {
       background: linear-gradient(135deg, #e5c98e, #b98f46);
       color: #12100d;
@@ -617,6 +623,14 @@
 <body>
   <div class="progress-bar" id="progress-bar"></div>
 
+  <audio
+    id="bg-audio"
+    src="https://wesleymwanza15-sketch.github.io/audio/SINTUS_-_Nothing_Left_to_Say_-_Official_Visualizer_(128k).m4a"
+    preload="auto"
+    loop
+    playsinline
+  ></audio>
+
   <header class="chrome">
     <div class="chrome-inner">
       <a class="brand-mark" href="journal.html">
@@ -633,6 +647,7 @@
           <option value="gallery">Gallery Grid</option>
         </select>
         <span class="read-pill" id="read-time">3 min read</span>
+        <button type="button" id="audio-btn" class="active-audio" aria-pressed="true">Sound On</button>
         <button type="button" id="copy-link-btn">Copy Link</button>
         <button type="button" class="gold" id="print-btn">Export PDF</button>
       </div>
@@ -770,6 +785,8 @@
     const lensSelect = document.getElementById('lens-select');
     const readPill = document.getElementById('read-time');
     const copyLinkBtn = document.getElementById('copy-link-btn');
+    const audioEl = document.getElementById('bg-audio');
+    const audioBtn = document.getElementById('audio-btn');
     const slidesEl = document.getElementById('hero-slides');
     const dotsEl = document.getElementById('slide-dots');
     const cardsEl = document.getElementById('frame-cards');
@@ -791,8 +808,53 @@
     let motionEnabled = !prefersReduced;
     let hoverPaused = false;
     let touchStartX = 0;
+    let userMuted = false;
 
     const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v || ''; };
+
+    function syncAudioUi() {
+      const playing = !audioEl.paused && !userMuted;
+      audioBtn.textContent = playing ? 'Sound On' : 'Tap for Sound';
+      audioBtn.classList.toggle('active-audio', playing);
+      audioBtn.setAttribute('aria-pressed', String(playing));
+    }
+
+    async function tryAutoplayAudio() {
+      if (userMuted) return;
+      audioEl.volume = 0.55;
+      try {
+        await audioEl.play();
+        syncAudioUi();
+      } catch {
+        syncAudioUi();
+        const unlock = async () => {
+          if (userMuted) return;
+          try {
+            await audioEl.play();
+            syncAudioUi();
+          } catch {}
+        };
+        window.addEventListener('pointerdown', unlock, { once: true });
+        window.addEventListener('keydown', unlock, { once: true });
+      }
+    }
+
+    audioBtn.addEventListener('click', async () => {
+      if (!audioEl.paused) {
+        userMuted = true;
+        audioEl.pause();
+        syncAudioUi();
+      } else {
+        userMuted = false;
+        try {
+          await audioEl.play();
+        } catch {}
+        syncAudioUi();
+      }
+    });
+
+    audioEl.addEventListener('play', syncAudioUi);
+    audioEl.addEventListener('pause', syncAudioUi);
 
     function isSafeUrl(url) {
       if (!url) return false;
@@ -1058,6 +1120,7 @@
     const startSlug = requestedSlug && issuesMap[requestedSlug] ? requestedSlug : issueKeys[0];
     populateSelect(issueKeys, startSlug);
     renderIssue(issuesMap[startSlug], startSlug);
+    tryAutoplayAudio();
 
     const { data, error } = await supabase
       .from('magazine_issues')
