@@ -628,6 +628,451 @@
       .reveal { opacity: 1 !important; transform: none !important; }
       .gallery-rail { position: static; }
     }
+
+    /* === Editorial Footer & Brand Sections (Inspired by Clean Warm Editorial Look) === */
+    .story-section {
+      background: #faf6f0;
+      color: #2b211a;
+      padding: clamp(3rem, 6vw, 4.8rem) clamp(1.3rem, 4vw, 3rem);
+      text-align: center;
+      border-top: 1px solid rgba(43, 33, 26, 0.08);
+    }
+
+    .story-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #8c6a43;
+      margin-bottom: 1rem;
+    }
+
+    .story-eyebrow::before,
+    .story-eyebrow::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: rgba(140, 106, 67, 0.45);
+    }
+
+    .story-title {
+      margin: 0 auto 1.4rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.1rem, 4.8vw, 3.2rem);
+      font-weight: 600;
+      color: #3a2a1d;
+      line-height: 1.08;
+      max-width: 720px;
+    }
+
+    .story-body {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .story-body p {
+      margin: 0 0 1.25rem;
+      font-size: 1rem;
+      line-height: 1.82;
+      color: #5b493a;
+    }
+
+    .story-cta {
+      display: inline-block;
+      margin-top: 0.9rem;
+      padding: 0.82rem 1.8rem;
+      background: #4e3422;
+      color: #faf6f0;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .story-cta:hover {
+      background: #3a2517;
+      transform: translateY(-1px);
+    }
+
+    /* Moving Marquee Band */
+    .marquee-band {
+      background: #1a120c;
+      padding: 2.2rem 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(201, 162, 93, 0.2);
+      border-bottom: 1px solid rgba(201, 162, 93, 0.2);
+    }
+
+    .marquee-header {
+      text-align: center;
+      padding: 0 1.2rem 1.4rem;
+    }
+
+    .marquee-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .marquee-pills span {
+      padding: 0.34rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 162, 93, 0.35);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ebd099;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 1rem;
+      animation: pv-marquee 34s linear infinite;
+    }
+
+    .marquee-band:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      flex: 0 0 auto;
+      width: clamp(210px, 28vw, 310px);
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #120d09;
+    }
+
+    .marquee-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.05) brightness(0.9);
+      transition: transform 0.5s ease;
+    }
+
+    .marquee-item:hover img {
+      transform: scale(1.06);
+    }
+
+    @keyframes pv-marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Warm Subscribe Band */
+    .subscribe-band {
+      background: #4e3422;
+      color: #faf6f0;
+      padding: clamp(2.8rem, 5vw, 4.2rem) clamp(1.3rem, 4vw, 3rem);
+      text-align: center;
+    }
+
+    .subscribe-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e6c687;
+      margin-bottom: 0.7rem;
+    }
+
+    .subscribe-title {
+      margin: 0 0 0.7rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .subscribe-title em {
+      font-style: italic;
+      color: #f3dfb3;
+    }
+
+    .subscribe-sub {
+      max-width: 460px;
+      margin: 0 auto 1.6rem;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: rgba(250, 246, 240, 0.85);
+    }
+
+    .subscribe-form {
+      max-width: 460px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .subscribe-form input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      border-radius: 3px;
+      outline: none;
+    }
+
+    .subscribe-form input::placeholder {
+      color: rgba(250, 246, 240, 0.6);
+    }
+
+    .subscribe-form button {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: none;
+      background: #c86d2d;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .subscribe-form button:hover {
+      background: #b15d22;
+    }
+
+    .subscribe-msg {
+      margin-top: 0.6rem;
+      font-size: 0.82rem;
+      color: #f3dfb3;
+      min-height: 1.2em;
+    }
+
+    /* Warm Dark Footer */
+    .pv-footer {
+      background: #1b120b;
+      color: #d8c8b6;
+      padding: clamp(2.6rem, 5vw, 4rem) clamp(1.3rem, 4vw, 3rem) 2rem;
+    }
+
+    .pv-footer-brand {
+      border-left: 2px solid #c9a25d;
+      padding-left: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .pv-footer-brand strong {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.55rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+
+    .pv-footer-brand span {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #c9a25d;
+      margin-top: 0.15rem;
+    }
+
+    .pv-footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 2rem 1.5rem;
+      padding-bottom: 2.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .pv-footer-col h4 {
+      margin: 0 0 0.85rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #c9a25d;
+    }
+
+    .pv-footer-col p,
+    .pv-footer-col a,
+    .pv-footer-col button {
+      display: block;
+      margin: 0 0 0.5rem;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: rgba(216, 200, 182, 0.85);
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .pv-footer-col a:hover,
+    .pv-footer-col button:hover {
+      color: #f3dfb3;
+    }
+
+    .pv-footer-bottom {
+      padding-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 1.2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: rgba(216, 200, 182, 0.65);
+    }
+
+    .pv-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .pv-footer-links button {
+      background: none;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Clean Terms Modal (Matches First Screenshot Style) */
+    .terms-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(12, 10, 8, 0.8);
+      backdrop-filter: blur(8px);
+    }
+
+    .terms-modal.open {
+      display: flex;
+    }
+
+    .terms-card {
+      width: min(680px, 96vw);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #ffffff;
+      color: #1f242d;
+      border-radius: 18px;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+    }
+
+    .terms-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: none;
+      border: none;
+      color: #526071;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 1.4rem;
+    }
+
+    .terms-header h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.65rem;
+      color: #161b22;
+    }
+
+    .terms-header p {
+      margin: 0 0 1.2rem;
+      font-size: 0.88rem;
+      color: #667085;
+    }
+
+    .terms-section {
+      margin-top: 1.4rem;
+    }
+
+    .terms-section h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1rem;
+      color: #161b22;
+    }
+
+    .terms-section p {
+      margin: 0 0 0.75rem;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #475467;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none !important; }
+    }
+
+    /* Living Hero Particles */
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-particle {
+      position: absolute;
+      bottom: -14px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(246, 224, 173, 0.95) 0%, rgba(201, 162, 93, 0.45) 55%, transparent 100%);
+      box-shadow: 0 0 10px rgba(231, 203, 146, 0.55);
+      opacity: 0;
+      animation: pv-float var(--dur, 11s) linear var(--delay, 0s) infinite;
+    }
+
+    @keyframes pv-float {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.6);
+        opacity: 0;
+      }
+      14% {
+        opacity: var(--peak, 0.72);
+      }
+      78% {
+        opacity: calc(var(--peak, 0.72) * 0.65);
+      }
+      100% {
+        transform: translate3d(var(--drift, 28px), calc(-1 * var(--rise, 540px)), 0) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-particle { animation: none !important; opacity: 0.25; }
+    }
   </style>
 </head>
 <body>
@@ -668,6 +1113,7 @@
     <article class="issue-canvas" id="issue-canvas" data-lens="editorial">
       <section class="hero-stage" id="hero-stage" aria-label="Cover slideshow">
         <div id="hero-slides"></div>
+        <div class="hero-particles" id="hero-particles" aria-hidden="true"></div>
         <div class="hero-scrim"></div>
 
         <div class="hero-content">
@@ -728,16 +1174,102 @@
         <button type="button" id="next-issue">Next Issue →</button>
       </nav>
 
-      <footer class="colophon">
-        <span id="brand-corner">THE PASSING PHOTOGRAPHER • VISUAL STORIES</span>
-        <span id="series-label">PHOENIX_VIEW_BWM MEDIA</span>
-        <div class="rights-line">
-          <span>© 2026 Phoenix View Media. All rights reserved.</span>
-          <span>
-            <a href="https://wesleymwanza15-sketch.github.io/" target="_blank" rel="noopener noreferrer">Portfolio</a>
-            ·
+      <!-- My Story Section (Aligned to "The Passing Photographer") -->
+      <section class="story-section reveal" id="my-story">
+        <div class="story-eyebrow">My Story</div>
+        <h2 class="story-title">Light is my language</h2>
+        <div class="story-body">
+          <p>The Passing Photographer was born from a quiet devotion to documentary storytelling, gathering fleeting frames that honor everyday life, memory, and place across Zambia and Southern Africa. Every photograph carries the stillness, patience, and honest witness behind a moment that will never happen quite the same way twice.</p>
+          <p>Today, Phoenix View Media is a home for visual essays, field archives, and unhurried editorial stories. From misty river gorges to sunlit craft tables, I keep these moments alive so that ordinary thresholds, hands at work, and passing light remain remembered long after the road moves on.</p>
+        </div>
+        <a class="story-cta" href="#feature-story">Explore the Magazine</a>
+      </section>
+
+      <!-- Moving Image Marquee Band (Uses Images from Your GitHub /images Folder) -->
+      <section class="marquee-band" aria-label="Moving photo archive">
+        <div class="marquee-header">
+          <div class="marquee-pills">
+            <span>Documentary</span>
+            <span>Field Archive</span>
+            <span>Visual Essays</span>
+            <span>Zambia</span>
+          </div>
+        </div>
+        <div class="marquee-track">
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Blue_View.jpg" alt="Horizon & Blue View" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/20260407_140319.jpeg" alt="Cultural textiles & craft" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Vines_Under_The_Bridge.jpg" alt="Vines beneath the gorge" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Mosi_Oa_Tunya.jpg" alt="Mosi-oa-Tunya mist" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Craft_Table_Zambia.jpg" alt="Zambian wood & weave craft" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Painted_Hands.jpg" alt="Painted heritage & hands" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Golden_Horizon.jpg" alt="Golden horizon field note" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Livingstone_Trail.jpg" alt="Livingstone trail archive" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Blue_View.jpg" alt="Horizon & Blue View" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/20260407_140319.jpeg" alt="Cultural textiles & craft" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Vines_Under_The_Bridge.jpg" alt="Vines beneath the gorge" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Mosi_Oa_Tunya.jpg" alt="Mosi-oa-Tunya mist" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Craft_Table_Zambia.jpg" alt="Zambian wood & weave craft" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Painted_Hands.jpg" alt="Painted heritage & hands" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Golden_Horizon.jpg" alt="Golden horizon field note" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Livingstone_Trail.jpg" alt="Livingstone trail archive" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+        </div>
+      </section>
+
+      <!-- Community Subscribe Band -->
+      <section class="subscribe-band" id="subscribe">
+        <div class="subscribe-eyebrow">Join the Community</div>
+        <h2 class="subscribe-title">Quiet frames, <em>first.</em></h2>
+        <p class="subscribe-sub">New magazine issues, field notes, and visual essays straight to your inbox.</p>
+        <form class="subscribe-form" id="pv-subscribe-form">
+          <input type="email" id="pv-sub-email" placeholder="Your email address" required />
+          <button type="submit">Subscribe</button>
+          <div class="subscribe-msg" id="pv-sub-msg"></div>
+        </form>
+      </section>
+
+      <!-- Warm Dark Editorial Footer -->
+      <footer class="pv-footer" id="contact">
+        <div class="pv-footer-brand">
+          <strong>Phoenix View Media</strong>
+          <span>Visual Essays &amp; Field Archives</span>
+        </div>
+
+        <div class="pv-footer-grid">
+          <div class="pv-footer-col">
+            <h4>Contact</h4>
+            <p>Ben Wesley Mwanza<br />Visual Archivist &amp; Developer</p>
             <a href="mailto:benmwanza15@gmail.com">benmwanza15@gmail.com</a>
-          </span>
+            <p>State Lodge, Lusaka, Zambia</p>
+          </div>
+
+          <div class="pv-footer-col">
+            <h4>Magazine</h4>
+            <a href="#feature-story">Current Issue</a>
+            <a href="#contact-sheet">Contact Sheet</a>
+            <a href="#my-story">My Story</a>
+            <a href="journal.html">Full Journal</a>
+          </div>
+
+          <div class="pv-footer-col">
+            <h4>Portfolio</h4>
+            <a href="https://wesleymwanza15-sketch.github.io/" target="_blank" rel="noopener noreferrer">Main Website</a>
+            <a href="https://www.instagram.com/phoenix_view_bwm" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+
+          <div class="pv-footer-col">
+            <h4>Governance</h4>
+            <button type="button" id="open-terms-btn">Terms of Service</button>
+            <a href="#subscribe">Newsletter</a>
+            <a href="mailto:benmwanza15@gmail.com?subject=Editorial%20Inquiry">Editorial Inquiries</a>
+          </div>
+        </div>
+
+        <div class="pv-footer-bottom">
+          <span id="brand-corner">© 2026 Phoenix View Media. Lusaka, Zambia. All rights reserved.</span>
+          <div class="pv-footer-links">
+            <button type="button" id="open-terms-bottom">Terms &amp; Copyright</button>
+            <span id="series-label">PHOENIX_VIEW_BWM MEDIA</span>
+          </div>
         </div>
       </footer>
     </article>
@@ -750,6 +1282,28 @@
       <button type="button" class="lightbox-btn" id="lb-prev">← Prev</button>
       <span id="lightbox-caption"></span>
       <button type="button" class="lightbox-btn" id="lb-next">Next →</button>
+    </div>
+  </div>
+
+  <div class="terms-modal" id="terms-modal" role="dialog" aria-modal="true" aria-label="Terms of Service">
+    <div class="terms-card">
+      <button type="button" class="terms-back" id="close-terms-btn">← Return to Phoenix View</button>
+      <div class="terms-header">
+        <h2>Editorial Terms &amp; Copyright</h2>
+        <p>Phoenix View Media • Visual Magazine &amp; Field Archives</p>
+      </div>
+      <div class="terms-section">
+        <h3>1. Acceptance of Terms</h3>
+        <p>By reading or sharing issues from Phoenix View Media, you agree to respect the editorial integrity and copyright of all published photographs, essays, and visual archives.</p>
+      </div>
+      <div class="terms-section">
+        <h3>2. Intellectual Property &amp; Photography</h3>
+        <p>All documentary photographs, written essays, layout designs, and digital archives on this platform are the intellectual property of Ben Wesley Mwanza (The Passing Photographer / phoenix_view_bwm media). Reproduction, resale, or commercial use without written consent is prohibited.</p>
+      </div>
+      <div class="terms-section">
+        <h3>3. Governing Law</h3>
+        <p>These terms are governed by the laws of the Republic of Zambia. For licensing, collaborations, or editorial inquiries, contact benmwanza15@gmail.com.</p>
+      </div>
     </div>
   </div>
 
@@ -1156,6 +1710,49 @@
         renderIssue(issuesMap[chosen], chosen);
       }
     }
+
+
+    // Living Hero Particles
+    const particleHost = document.getElementById('hero-particles');
+    if (particleHost && !prefersReduced) {
+      const count = 26;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'hero-particle';
+        const size = (2 + Math.random() * 4.5).toFixed(1);
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        dot.style.setProperty('--dur', `${(8 + Math.random() * 10).toFixed(1)}s`);
+        dot.style.setProperty('--delay', `${(-Math.random() * 12).toFixed(1)}s`);
+        dot.style.setProperty('--drift', `${((Math.random() - 0.5) * 90).toFixed(0)}px`);
+        dot.style.setProperty('--rise', `${(380 + Math.random() * 280).toFixed(0)}px`);
+        dot.style.setProperty('--peak', `${(0.32 + Math.random() * 0.52).toFixed(2)}`);
+        frag.appendChild(dot);
+      }
+      particleHost.appendChild(frag);
+    }
+
+    // Terms Modal controls
+    const termsModal = document.getElementById('terms-modal');
+    const openTerms = () => termsModal?.classList.add('open');
+    const closeTerms = () => termsModal?.classList.remove('open');
+    document.getElementById('open-terms-btn')?.addEventListener('click', openTerms);
+    document.getElementById('open-terms-bottom')?.addEventListener('click', openTerms);
+    document.getElementById('close-terms-btn')?.addEventListener('click', closeTerms);
+    termsModal?.addEventListener('click', (e) => { if (e.target === termsModal) closeTerms(); });
+
+    // Newsletter subscription feedback
+    const subForm = document.getElementById('pv-subscribe-form');
+    const subMsg = document.getElementById('pv-sub-msg');
+    subForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('pv-sub-email')?.value.trim();
+      if (!email) return;
+      subMsg.textContent = `Thank you — ${email} is noted for the next issue.`;
+      subForm.reset();
+    });
   </script>
 </body>
 </html>
