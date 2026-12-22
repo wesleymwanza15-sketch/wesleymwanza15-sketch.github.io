@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PHOENIX VIEW — Luxury Visual Magazine</title>
+  <link rel="canonical" href="https://wesleymwanza15-sketch.github.io/magazine.html" />
   <meta name="description" content="Editorial visual essays and field archives published by Phoenix View Media." />
   <meta property="og:title" content="PHOENIX VIEW — Visual Magazine" />
   <meta property="og:description" content="Editorial visual essays and field archives published by Phoenix View Media." />
+  <meta property="og:url" content="https://wesleymwanza15-sketch.github.io/magazine.html" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://wesleymwanza15-sketch.github.io/images/Blue_View.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1202,6 +1204,71 @@
         display: none;
       }
     }
+
+    /* Beyond-Now Editorial Polish */
+    .issue-canvas[data-lens="noir"] {
+      border-color: rgba(201, 162, 93, 0.22);
+      box-shadow: 0 38px 120px rgba(0, 0, 0, 0.85);
+    }
+    .issue-canvas[data-lens="noir"] .lead-quote {
+      font-style: italic;
+      color: #f3e6c8;
+      border-left-color: rgba(201, 162, 93, 0.65);
+    }
+    .issue-canvas[data-lens="noir"] .issue-pill,
+    .issue-canvas[data-lens="noir"] .script-kicker {
+      letter-spacing: 0.22em;
+    }
+
+    .frame-meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(241, 236, 226, 0.72);
+      border-top: 1px solid var(--hairline);
+    }
+    .issue-canvas[data-lens="noir"] .frame-meta-strip {
+      background: #161411;
+      color: #b7ad9c;
+      border-top-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .marquee-item {
+      position: relative;
+    }
+    .marquee-tag {
+      position: absolute;
+      left: 0.65rem;
+      bottom: 0.65rem;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(16, 12, 9, 0.78);
+      border: 1px solid rgba(231, 203, 146, 0.42);
+      color: #f3dfb3;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+
+    .lightbox-meta {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(243, 223, 179, 0.72);
+      text-align: center;
+    }
+
+    .hero-slide.active img {
+      transform: translate3d(0, var(--hero-parallax, 0px), 0) scale(1.03);
+    }
   </style>
 </head>
 <body>
@@ -1217,13 +1284,13 @@
 
   <header class="chrome">
     <div class="chrome-inner">
-      <a class="brand-mark" href="journal.html">
+      <a class="brand-mark" href="https://wesleymwanza15-sketch.github.io/journal.html">
         <strong>PHOENIX VIEW</strong>
         <span>Visual Magazine</span>
       </a>
 
       <div class="controls">
-        <a href="journal.html">Journal</a>
+        <a href="https://wesleymwanza15-sketch.github.io/journal.html">Journal</a>
         <select id="issue-select" aria-label="Select issue"></select>
         <select id="lens-select" aria-label="Switch luxury lens">
           <option value="editorial">Ivory Salon</option>
@@ -1233,6 +1300,7 @@
         <span class="read-pill" id="read-time">3 min read</span>
         <button type="button" id="audio-btn" aria-pressed="false">Play Song</button>
         <button type="button" id="copy-link-btn">Copy Link</button>
+        <button type="button" id="copy-cite-btn">Cite Issue</button>
         <button type="button" class="gold" id="print-btn">Export PDF</button>
       </div>
     </div>
@@ -1337,22 +1405,18 @@
           </div>
         </div>
         <div class="marquee-track">
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Blue_View.jpg" alt="Horizon & Blue View" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/20260407_140319.jpeg" alt="Cultural textiles & craft" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Vines_Under_The_Bridge.jpg" alt="Vines beneath the gorge" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Mosi_Oa_Tunya.jpg" alt="Mosi-oa-Tunya mist" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Craft_Table_Zambia.jpg" alt="Zambian wood & weave craft" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Painted_Hands.jpg" alt="Painted heritage & hands" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Golden_Horizon.jpg" alt="Golden horizon field note" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Livingstone_Trail.jpg" alt="Livingstone trail archive" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Blue_View.jpg" alt="Horizon & Blue View" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/20260407_140319.jpeg" alt="Cultural textiles & craft" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Vines_Under_The_Bridge.jpg" alt="Vines beneath the gorge" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Mosi_Oa_Tunya.jpg" alt="Mosi-oa-Tunya mist" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Craft_Table_Zambia.jpg" alt="Zambian wood & weave craft" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Painted_Hands.jpg" alt="Painted heritage & hands" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Golden_Horizon.jpg" alt="Golden horizon field note" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
-          <div class="marquee-item"><img src="https://wesleymwanza15-sketch.github.io/images/Livingstone_Trail.jpg" alt="Livingstone trail archive" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /></div>
+          <div class="marquee-item" tabindex="0"><img src="https://wesleymwanza15-sketch.github.io/images/Blue_View.jpg" alt="Horizon & Blue View" loading="eager" onerror="this.closest('.marquee-item').style.display='none'" /><span class="marquee-tag">Horizon</span></div>
+          <div class="marquee-item" tabindex="0"><img src="https://wesleymwanza15-sketch.github.io/images/Culture%20.jpg" alt="Culture" loading="eager" onerror="this.closest('.marquee-item').style.display='none'" /><span class="marquee-tag">Culture</span></div>
+          <div class="marquee-item" tabindex="0"><img src="https://wesleymwanza15-sketch.github.io/images/Zambian%20craft.jpeg" alt="Zambian craft" loading="eager" onerror="this.closest('.marquee-item').style.display='none'" /><span class="marquee-tag">Zambian Craft</span></div>
+          <div class="marquee-item" tabindex="0"><img src="https://wesleymwanza15-sketch.github.io/images/Vines_Under_The_Bridge.jpg" alt="Vines beneath the gorge" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /><span class="marquee-tag">Gorge</span></div>
+          <div class="marquee-item" tabindex="0"><img src="https://wesleymwanza15-sketch.github.io/images/Travelers.jpeg" alt="Travelers" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /><span class="marquee-tag">Travelers</span></div>
+          <div class="marquee-item" tabindex="0"><img src="https://wesleymwanza15-sketch.github.io/images/Craft.jpeg" alt="Craft" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /><span class="marquee-tag">Craft</span></div>
+          <div class="marquee-item" tabindex="0"><img src="https://wesleymwanza15-sketch.github.io/images/Blue_View.jpg" alt="Horizon & Blue View" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /><span class="marquee-tag">Horizon</span></div>
+          <div class="marquee-item" tabindex="0"><img src="https://wesleymwanza15-sketch.github.io/images/Culture%20.jpg" alt="Culture" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /><span class="marquee-tag">Culture</span></div>
+          <div class="marquee-item" tabindex="0"><img src="https://wesleymwanza15-sketch.github.io/images/Zambian%20craft.jpeg" alt="Zambian craft" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /><span class="marquee-tag">Zambian Craft</span></div>
+          <div class="marquee-item" tabindex="0"><img src="https://wesleymwanza15-sketch.github.io/images/Vines_Under_The_Bridge.jpg" alt="Vines beneath the gorge" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /><span class="marquee-tag">Gorge</span></div>
+          <div class="marquee-item" tabindex="0"><img src="https://wesleymwanza15-sketch.github.io/images/Travelers.jpeg" alt="Travelers" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /><span class="marquee-tag">Travelers</span></div>
+          <div class="marquee-item" tabindex="0"><img src="https://wesleymwanza15-sketch.github.io/images/Craft.jpeg" alt="Craft" loading="lazy" onerror="this.closest('.marquee-item').style.display='none'" /><span class="marquee-tag">Craft</span></div>
         </div>
       </section>
 
@@ -1385,10 +1449,11 @@
 
           <div class="pv-footer-col">
             <h4>Magazine</h4>
+            <a href="https://wesleymwanza15-sketch.github.io/magazine.html">Magazine Home</a>
             <a href="#feature-story">Current Issue</a>
             <a href="#contact-sheet">Contact Sheet</a>
             <a href="#my-story">My Story</a>
-            <a href="journal.html">Full Journal</a>
+            <a href="https://wesleymwanza15-sketch.github.io/journal.html">Full Journal</a>
           </div>
 
           <div class="pv-footer-col">
@@ -1422,6 +1487,7 @@
     <div class="lightbox-bar">
       <button type="button" class="lightbox-btn" id="lb-prev">← Prev</button>
       <span id="lightbox-caption"></span>
+      <div class="lightbox-meta" id="lightbox-meta"></div>
       <button type="button" class="lightbox-btn" id="lb-next">Next →</button>
     </div>
   </div>
@@ -1529,9 +1595,15 @@
         syncAudioUi();
         return;
       }
-      audioEl.volume = 0.55;
+      audioEl.volume = 0.04;
       try {
         await audioEl.play();
+        let v = 0.04;
+        const fade = setInterval(() => {
+          v = Math.min(0.55, v + 0.06);
+          audioEl.volume = v;
+          if (v >= 0.55 || audioEl.paused) clearInterval(fade);
+        }, 90);
       } catch {
         audioBtn.textContent = 'Audio Unavailable';
         audioBtn.classList.remove('active-audio');
@@ -1702,7 +1774,10 @@
         const capAction = document.createElement('span');
         capAction.textContent = 'Inspect ↗';
         cap.append(capLabel, capAction);
-        card.append(cardImg, cap);
+        const metaStrip = document.createElement('div');
+        metaStrip.className = 'frame-meta-strip';
+        metaStrip.innerHTML = `<span>PLATE 0${i + 1}</span><span>${issue.vol_label || 'ZAMBIA ARCHIVE'}</span>`;
+        card.append(cardImg, cap, metaStrip);
         card.addEventListener('click', () => openLightbox(i));
         cardsEl.appendChild(card);
       });
@@ -1718,6 +1793,8 @@
       lbImg.src = item.src;
       lbImg.alt = item.label;
       lbCaption.textContent = `${item.label} (${lbIndex + 1}/${slides.length})`;
+      const lbMeta = document.getElementById('lightbox-meta');
+      if (lbMeta) lbMeta.textContent = `Plate 0${lbIndex + 1} • ${issuesMap[currentSlug]?.label || 'Phoenix View Archive'}`;
     }
 
     function openLightbox(idx) {
@@ -1789,6 +1866,20 @@
       }
     });
 
+    const copyCiteBtn = document.getElementById('copy-cite-btn');
+    copyCiteBtn?.addEventListener('click', async () => {
+      const active = issuesMap[currentSlug] || {};
+      const citation = `Ben Wesley Mwanza (The Passing Photographer). "${active.label || currentSlug}." Phoenix View Media, ${window.location.href}`;
+      try {
+        await navigator.clipboard.writeText(citation);
+        const prev = copyCiteBtn.textContent;
+        copyCiteBtn.textContent = 'Cited';
+        setTimeout(() => { copyCiteBtn.textContent = prev; }, 1600);
+      } catch {
+        copyCiteBtn.textContent = 'Ready';
+      }
+    });
+
     function selectIssueBySlug(slug) {
       if (!issuesMap[slug]) return;
       issueSelect.value = slug;
@@ -1822,6 +1913,13 @@
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
       document.getElementById('progress-bar').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      if (!prefersReduced && heroStage) {
+        const p = Math.min(46, Math.max(0, window.scrollY * 0.14));
+        heroStage.style.setProperty('--hero-parallax', `${p.toFixed(1)}px`);
+      }
+      if (audioNotice?.classList.contains('open') && window.scrollY > 240) {
+        hideAudioNotice();
+      }
     }, { passive: true });
 
     const io = new IntersectionObserver((entries) => {
@@ -1844,11 +1942,14 @@
       data.forEach((row) => { if (row.slug) nextMap[row.slug] = row; });
       const nextKeys = Object.keys(nextMap);
       if (nextKeys.length) {
+        const chosen = requestedSlug && nextMap[requestedSlug] ? requestedSlug : nextKeys[0];
+        const unchanged = JSON.stringify(issuesMap[chosen] || {}) === JSON.stringify(nextMap[chosen] || {});
         issuesMap = nextMap;
         issueKeys = nextKeys;
-        const chosen = requestedSlug && issuesMap[requestedSlug] ? requestedSlug : issueKeys[0];
         populateSelect(issueKeys, chosen);
-        renderIssue(issuesMap[chosen], chosen);
+        if (!unchanged || chosen !== currentSlug) {
+          renderIssue(issuesMap[chosen], chosen);
+        }
       }
     }
 
