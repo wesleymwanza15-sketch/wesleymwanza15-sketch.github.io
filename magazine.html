@@ -1270,6 +1270,80 @@
       transform: translate3d(0, var(--hero-parallax, 0px), 0) scale(1.03);
     }
 
+    /* === Recognition & Awards Strip === */
+    .awards-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem 1.5rem;
+      padding: 1.15rem clamp(1.3rem, 3.5vw, 2.8rem);
+      background: linear-gradient(90deg, #1b150e 0%, #261d12 50%, #1b150e 100%);
+      border-top: 1px solid rgba(201, 162, 93, 0.35);
+      border-bottom: 1px solid rgba(201, 162, 93, 0.35);
+      color: #f4efe6;
+    }
+    .awards-strip-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1.1rem;
+    }
+    .awards-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e7cb92;
+      white-space: nowrap;
+    }
+    .awards-kicker::before {
+      content: "★";
+      font-size: 0.78rem;
+      color: var(--gold);
+    }
+    .awards-copy {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.08rem, 2vw, 1.32rem);
+      line-height: 1.25;
+      color: #fff;
+    }
+    .awards-copy strong {
+      font-weight: 600;
+      color: #f6e7c6;
+    }
+    .awards-handle {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: rgba(244, 239, 230, 0.78);
+    }
+    .awards-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(231, 203, 146, 0.55);
+      background: rgba(201, 162, 93, 0.14);
+      color: #f6e7c6;
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: all 0.22s ease;
+    }
+    .awards-link:hover {
+      background: rgba(201, 162, 93, 0.28);
+      border-color: #f3dfb3;
+      transform: translateY(-1px);
+    }
+
     /* === Nat Geo-Inspired Editorial Additions === */
     .ng-section {
       padding: clamp(2.6rem, 5vw, 4rem) clamp(1.3rem, 3.5vw, 2.8rem);
@@ -1574,21 +1648,30 @@
         <button type="button" id="next-issue">Next Issue →</button>
       </nav>
 
+      <!-- Recognition & Awards Strip -->
+      <aside class="awards-strip reveal" id="recognition-awards" aria-label="Recognition and Awards">
+        <div class="awards-strip-left">
+          <span class="awards-kicker">Recognition &amp; Awards</span>
+          <span class="awards-copy"><strong>ViewBug Awards</strong> — Most Popular Photo in 2026 <span class="awards-handle">(@benmwanza)</span></span>
+        </div>
+        <a class="awards-link" href="https://awards.viewbug.com/benmwanza" target="_blank" rel="noopener noreferrer">View Award ↗</a>
+      </aside>
+
       <!-- Plate of the Day (Nat Geo-Inspired Visual Anchor) -->
       <section class="ng-section reveal" id="plate-of-the-day" aria-label="Plate of the Day">
         <div class="ng-kicker">Plate of the Day</div>
         <div class="potd-grid">
-          <div class="potd-frame" id="potd-trigger" role="button" tabindex="0" aria-label="Inspect Plate of the Day">
-            <img id="potd-img" src="https://wesleymwanza15-sketch.github.io/images/Culture%20.jpg" alt="Plate of the Day" loading="lazy" />
-            <span class="potd-badge">How I Got the Shot</span>
+          <div class="potd-frame" id="potd-trigger" role="button" tabindex="0" aria-label="Inspect Plate of the Day — Horizon.jpg">
+            <img id="potd-img" src="https://wesleymwanza15-sketch.github.io/images/Horizon.jpg" alt="Horizon — Chadiza Forest Cathedral Hills at dawn" loading="lazy" />
+            <span class="potd-badge">How I Got the Shot • ViewBug 2026</span>
           </div>
           <div class="potd-copy">
-            <h3 id="potd-title">Rhythm, Pigment &amp; Morning Light</h3>
-            <p id="potd-note">Arriving before the midday glare lets movement, color, and natural dust sit softly in the frame. Every documentary plate begins by standing still long enough for the scene to forget the camera.</p>
+            <h3 id="potd-title">Horizon — First Light Over the Cathedral Hills</h3>
+            <p id="potd-note">Shot at dawn from the summit of the Cathedral Hills in Chadiza Forest during a three-month solo camping trek spanning 700 miles. After a night of rain, the sky broke open just as first light skimmed the wet ridge—warm amber and gold piercing cool, rain-washed indigo mist while the forest floor still held the stillness of the storm.</p>
             <div class="potd-meta">
-              <span><strong>Location</strong> <span id="potd-loc">Zambia</span></span>
-              <span><strong>Series</strong> <span id="potd-series">Field Archive</span></span>
-              <span><strong>Format</strong> Field Note</span>
+              <span><strong>Location</strong> <span id="potd-loc">Chadiza Forest, Cathedral Hills</span></span>
+              <span><strong>Award</strong> <span id="potd-series">ViewBug Most Popular Photo 2026</span></span>
+              <span><strong>File</strong> Horizon.jpg</span>
             </div>
           </div>
         </div>
@@ -2038,20 +2121,7 @@
         cardsEl.appendChild(card);
       });
 
-      // Sync Plate of the Day with the active issue
-      const potdImg = document.getElementById('potd-img');
-      const potdTitle = document.getElementById('potd-title');
-      const potdNote = document.getElementById('potd-note');
-      const potdLoc = document.getElementById('potd-loc');
-      const potdSeries = document.getElementById('potd-series');
-      if (potdImg && isSafeUrl(issue.hero_img)) {
-        potdImg.src = issue.hero_img;
-        potdImg.alt = issue.hero_caption || issue.label || 'Plate of the Day';
-      }
-      if (potdTitle) potdTitle.textContent = issue.hero_caption || `${issue.headline_lead || ''} ${issue.headline_italic || ''}`.trim() || 'Plate of the Day';
-      if (potdNote && issue.aside_text) potdNote.textContent = issue.aside_text;
-      if (potdLoc) potdLoc.textContent = issue.strip_note ? 'Southern Africa' : 'Lusaka, Zambia';
-      if (potdSeries) potdSeries.textContent = issue.vol_label || 'Field Archive';
+      // Plate of the Day stays pinned to the ViewBug 2026 winning frame (Horizon.jpg)
 
       slideIndex = 0;
       toggleMotionBtn.textContent = motionEnabled ? 'Pause Motion' : 'Resume Motion';
@@ -2076,9 +2146,17 @@
 
     function closeLightbox() { lbEl.classList.remove('open'); }
 
-    document.getElementById('potd-trigger')?.addEventListener('click', () => openLightbox(0));
+    function openPotdLightbox() {
+      lbImg.src = 'https://wesleymwanza15-sketch.github.io/images/Horizon.jpg';
+      lbImg.alt = 'Horizon — Chadiza Forest Cathedral Hills at dawn';
+      lbCaption.textContent = 'Horizon.jpg — ViewBug Awards: Most Popular Photo 2026 (@benmwanza)';
+      const lbMeta = document.getElementById('lightbox-meta');
+      if (lbMeta) lbMeta.textContent = 'Chadiza Forest, Cathedral Hills • Dawn after rain • 700-mile solo camping trek';
+      lbEl.classList.add('open');
+    }
+    document.getElementById('potd-trigger')?.addEventListener('click', openPotdLightbox);
     document.getElementById('potd-trigger')?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(0); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPotdLightbox(); }
     });
 
     document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
