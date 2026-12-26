@@ -10,7 +10,7 @@
   <meta property="og:description" content="Editorial visual essays and field archives published by Phoenix View Media." />
   <meta property="og:url" content="https://wesleymwanza15-sketch.github.io/magazine.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://wesleymwanza15-sketch.github.io/images/Blue_View.jpg" />
+  <meta property="og:image" content="https://wesleymwanza15-sketch.github.io/images/Horizon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -37,7 +37,7 @@
         var(--bg);
       color: var(--ivory);
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      padding: 0 0 4.5rem;
+      padding: 0;
       overflow-x: hidden;
     }
 
@@ -1618,6 +1618,7 @@
         <div class="chapter-links">
           <a href="#feature-story">Feature</a>
           <a href="#contact-sheet">Contact Sheet</a>
+          <a href="#recognition-awards">Awards</a>
           <a href="#plate-of-the-day">Plate of the Day</a>
           <a href="#field-beats">Field Index</a>
           <a href="#witness-note">Witness Note</a>
@@ -2357,12 +2358,27 @@
       arrowStyle.textContent = '.audio-notice::before { right: var(--arrow-right, 132px); }';
       document.head.appendChild(arrowStyle);
 
-      setTimeout(() => {
-        if (!audioEl.paused) return;
-        positionNoticeArrow();
-        audioNotice.classList.add('open');
-        audioBtn.classList.add('pulse-cue');
-      }, 650);
+      const noticeKey = 'pv_audio_notice_dismissed_at';
+      const lastDismissed = Number(localStorage.getItem(noticeKey) || 0);
+      const dayMs = 24 * 60 * 60 * 1000;
+      const shouldShowNotice = !lastDismissed || (Date.now() - lastDismissed > dayMs);
+
+      if (shouldShowNotice) {
+        setTimeout(() => {
+          if (!audioEl.paused) return;
+          positionNoticeArrow();
+          audioNotice.classList.add('open');
+          audioBtn.classList.add('pulse-cue');
+        }, 650);
+      }
+
+      const origHide = hideAudioNotice;
+      audioNoticeClose?.addEventListener('click', () => {
+        localStorage.setItem(noticeKey, String(Date.now()));
+      });
+      audioNoticeDismiss?.addEventListener('click', () => {
+        localStorage.setItem(noticeKey, String(Date.now()));
+      });
 
       window.addEventListener('resize', positionNoticeArrow, { passive: true });
       window.addEventListener('scroll', positionNoticeArrow, { passive: true });
@@ -2375,6 +2391,29 @@
       });
       audioEl.addEventListener('play', hideAudioNotice);
     }
+
+    // Make marquee items interactive (click or Enter opens in lightbox)
+    document.querySelectorAll('.marquee-item').forEach((item) => {
+      const img = item.querySelector('img');
+      const tag = item.querySelector('.marquee-tag')?.textContent?.trim() || 'Archive Plate';
+      if (!img) return;
+      item.style.cursor = 'zoom-in';
+      const openMarqueePlate = () => {
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || tag;
+        lbCaption.textContent = `${tag} — ${img.alt || 'Phoenix View Archive'}`;
+        const lbMeta = document.getElementById('lightbox-meta');
+        if (lbMeta) lbMeta.textContent = 'Moving Archive • Field Plate';
+        lbEl.classList.add('open');
+      };
+      item.addEventListener('click', openMarqueePlate);
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openMarqueePlate();
+        }
+      });
+    });
 
     // Terms Modal controls
     const termsModal = document.getElementById('terms-modal');
@@ -2423,8 +2462,9 @@
         }
       } catch (err) {
         console.error('Newsletter subscription error:', err);
+        const detail = err?.message || err?.code || 'Unknown error';
         if (subMsg) {
-          subMsg.textContent = 'Could not save your subscription right now. Please try again or email benmwanza15@gmail.com.';
+          subMsg.textContent = `Signup failed (${detail}). Please try again or email benmwanza15@gmail.com.`;
         }
       } finally {
         if (subSubmitBtn) {
