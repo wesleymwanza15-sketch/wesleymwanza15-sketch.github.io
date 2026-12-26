@@ -2385,15 +2385,53 @@
     document.getElementById('close-terms-btn')?.addEventListener('click', closeTerms);
     termsModal?.addEventListener('click', (e) => { if (e.target === termsModal) closeTerms(); });
 
-    // Newsletter subscription feedback
+    // Newsletter subscription -> Supabase (with duplicate & offline handling)
     const subForm = document.getElementById('pv-subscribe-form');
     const subMsg = document.getElementById('pv-sub-msg');
-    subForm?.addEventListener('submit', (e) => {
+    const subEmailInput = document.getElementById('pv-sub-email');
+    const subSubmitBtn = subForm?.querySelector('button[type="submit"]');
+
+    subForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = document.getElementById('pv-sub-email')?.value.trim();
+      const email = subEmailInput?.value.trim().toLowerCase();
       if (!email) return;
-      subMsg.textContent = `Thank you — ${email} is noted for the next issue.`;
-      subForm.reset();
+
+      if (subSubmitBtn) {
+        subSubmitBtn.disabled = true;
+        subSubmitBtn.textContent = 'Subscribing...';
+      }
+      if (subMsg) subMsg.textContent = '';
+
+      try {
+        const { error: insertError } = await supabase
+          .from('newsletter_subscribers')
+          .insert([{
+            email,
+            source: 'magazine.html',
+            issue_slug: currentSlug || null
+          }]);
+
+        if (insertError) {
+          if (insertError.code === '23505') {
+            if (subMsg) subMsg.textContent = `${email} is already on the list for upcoming issues.`;
+          } else {
+            throw insertError;
+          }
+        } else {
+          if (subMsg) subMsg.textContent = `Thank you — ${email} is subscribed for upcoming issues.`;
+          subForm.reset();
+        }
+      } catch (err) {
+        console.error('Newsletter subscription error:', err);
+        if (subMsg) {
+          subMsg.textContent = 'Could not save your subscription right now. Please try again or email benmwanza15@gmail.com.';
+        }
+      } finally {
+        if (subSubmitBtn) {
+          subSubmitBtn.disabled = false;
+          subSubmitBtn.textContent = 'Subscribe';
+        }
+      }
     });
   </script>
 </body>
